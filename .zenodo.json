@@ -1,0 +1,51 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Matroid Reconstruction Fails: Explicit Non-Isomorphic Matroids with Identical Deletion and Contraction Decks (Lean 4 Formalization)",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering all 6/6 proved main results (100%) and all 6/6 abstract claims (100%) of the companion Draft 2 preprint (187 compared theorems in Challenge.lean / Solution.lean; 221 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only). Secondary Proposition 8 (large-scale n = 8..12 exhaustive censuses) remains externally certified, and Conjecture 7 (rank-3 minor-reconstructibility) remains open. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "matroid reconstruction",
+    "Oxley Problem 15.4.3",
+    "sparse paving matroids",
+    "edge reconstruction",
+    "Greenwell's theorem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/matroid-reconstruction-fails",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.2307/2037710",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/acprof:oso/9780198566946.001.0001",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1017/CBO9780511629563.010",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "10.1016/0012-365X(95)00227-N",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+}

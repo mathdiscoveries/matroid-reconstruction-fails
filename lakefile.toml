@@ -1,0 +1,23 @@
+name = "matroid_reconstruction_fails"
+version = "0.1.0"
+defaultTargets = ["MatroidReconst", "MatroidReconst.PaperDraft2", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "MatroidReconst"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

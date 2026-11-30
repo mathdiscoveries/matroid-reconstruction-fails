@@ -1,0 +1,877 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Matroid Reconstruction Fails: Explicit Non-Isomorphic Matroids with Identical Deletion and Contraction Decks"
+  description: >-
+    Refutes Oxley Problem 15.4.3 (Brylawski 1986; Miller's Minor Reconstruction Conjecture) with
+    non-isomorphic rank-4 sparse paving matroids M_1, N on 8 elements (63 bases, 7 non-bases) having
+    isomorphic deletions and contractions at every element e. Proves general sparse paving basis
+    exchange and the 1-point 4-cycle invariant separating M_1 from M_2; proves M_1 is representable
+    over Q and every characteristic-zero field via 8 integer points in Z^3 on 7 affine planes while
+    M_2 is non-representable over every field; proves minor-reconstructibility (n >= 2) for rank <=
+    2, corank <= 2, or loops/coloops, truncation invariance (rank >= 2, n >= 2), Greenwell's 1971
+    theorem, and that rank-3 minor-reconstructibility implies Harary's Edge Reconstruction
+    Conjecture (no isolated vertices, >= 4 edges); and proves exact minimum size n = 8 (2 <= n <= 7
+    reconstructible) plus three rank-4 failing pairs on Fin 8 (|Aut| = 1, 4, 32, 8, 3, 3, point-
+    transitive A/B, U_{3,8} truncations, duality). Pure-kernel Lean 4.35 + Mathlib (6/6
+    main/abstract claims, 187 compared theorems, zero sorry/native_decide, standard axioms).
+    Unrefereed AI-assisted work: https://mathdiscoveries.org/results/matroid-reconstruction-fails.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C60", "68V20"]
+
+sources:
+  - title: "Matroid Reconstruction Fails: Explicit Non-Isomorphic Matroids with Identical Deletion and Contraction Decks"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/matroid-reconstruction-fails"
+    type: paper
+    location: "https://mathdiscoveries.org/results/matroid-reconstruction-fails"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 2 preprint. Covers 6/6 proved main results and 6/6 abstract claims (100%)
+      in pure-kernel Lean 4 (187 compared theorems in this repository; 221 audited declarations in
+      MatroidReconst/VerifyDraft2.lean). Secondary Proposition 8 (large-scale exhaustive uniqueness
+      counts on n = 8..12) remains externally certified, and Conjecture 7 (rank-3
+      minor-reconstructibility) stays open. Generated and checked by AI research agents built and
+      directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+
+  - title: "Reconstructing graphs"
+    authors:
+      - "D. L. Greenwell"
+    id: "https://doi.org/10.2307/2037710"
+    type: paper
+    location: "https://doi.org/10.2307/2037710"
+    relationship: independently-proves
+    note: "Self-contained pure-kernel Lean 4 proof in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck) showing that for finite simple graphs with no isolated vertices and at least 4 edges, the edge-deleted deck determines both absence of isolated vertices and the vertex-deleted deck."
+
+  - title: "Matroid Theory (2nd edition)"
+    authors:
+      - "James Oxley"
+    id: "https://doi.org/10.1093/acprof:oso/9780198566946.001.0001"
+    type: book
+    location: "https://doi.org/10.1093/acprof:oso/9780198566946.001.0001"
+    relationship: background
+    note: "Source of Problem 15.4.3 (p. 592) and March 2020 errata refining the problem to matroids on at least two elements."
+
+  - title: "Appendix of matroid cryptomorphisms"
+    authors:
+      - "Thomas Brylawski"
+    id: "https://doi.org/10.1017/CBO9780511629563.010"
+    type: other
+    location: "https://doi.org/10.1017/CBO9780511629563.010"
+    relationship: background
+    note: "Historical attribution cited in Oxley Problem 15.4.3 for raising the minor-reconstruction question (Brylawski 1986)."
+
+  - title: "On the reconstruction of matroids"
+    authors:
+      - "William P. Miller"
+    id: "https://doi.org/10.1016/0012-365X(95)00227-N"
+    type: paper
+    location: "https://doi.org/10.1016/0012-365X(95)00227-N"
+    relationship: background
+    note: "Historical statement of the Minor Reconstruction Conjecture (M3) (Miller 1997)."
+
+status:
+  scope: >-
+    All 187 compared theorems in comparator.json (and all MatroidReconst modules in this
+    repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero
+    native_decide, and only standard axioms [propext, Classical.choice, Quot.sound]; all 221 public
+    declarations (202/202 public theorems plus 19 audited definitions) of the companion manuscript
+    snapshot are axiom-audited in MatroidReconst/VerifyDraft2.lean and the downloadable verification
+    archive at mathdiscoveries.org. sorry_count does not count the sorry bodies of the statements
+    in Challenge.lean, which Solution.lean proves. Secondary Proposition 8 (large-scale n = 8..12
+    exhaustive censuses) remains outside Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent cross-family OpenAI review agent audited statement fidelity across all 6 proved main claims and the abstract."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 6 proved main results or 6 abstract claims (all graded exact in independent cross-family audit); secondary Proposition 8 (exhaustive uniqueness counts on n = 8..9 across 385,367 matroids and rank-3 census across 32,209,426 matroids for n <= 12) remains discharged by external compute-scale census artifacts outside Lean, and Conjecture 7 (general rank-3 minor-reconstructibility) remains open."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 6 proved main claims and the abstract passed independent blind read-only cross-family
+    statement-fidelity audits (OpenAI auditor against Anthropic version 1 core and Google version 2
+    Max-Lean formalizers; 6/6 exact) and axiom verification across all 187 compared theorems in
+    Palomar CI plus 221/221 declarations in MatroidReconst/VerifyDraft2.lean and the companion
+    verification archive. No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "MatroidReconst"
+  statements:
+    - source: "thm_main"
+      lean: "MatroidReconst.oxley_15_4_3_refuted"
+      module: "Solution"
+      status: proved
+    - source: "lem_sparse_paving"
+      lean: "MatroidReconst.IsSparsePaving.exchangeProperty"
+      module: "Solution"
+      status: proved
+    - source: "lem_four_cycle"
+      lean: "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle"
+      module: "Solution"
+      status: proved
+    - source: "prop_representability"
+      lean: "MatroidReconst.paper_prop1_representability"
+      module: "Solution"
+      status: proved
+    - source: "prop_rank2_trunc"
+      lean: "MatroidReconst.paper_prop2_rank2_trunc_erc"
+      module: "Solution"
+      status: proved
+    - source: "prop_census"
+      lean: "MatroidReconst.paper_prop3_min_size_and_n8_pairs"
+      module: "Solution"
+      status: proved
+    - source: "MatroidIso.mapSetEquiv_eq"
+      lean: "MatroidReconst.MatroidIso.mapSetEquiv_eq"
+      module: "Solution"
+      status: proved
+    - source: "MatroidIso.isBase_iff"
+      lean: "MatroidReconst.MatroidIso.isBase_iff"
+      module: "Solution"
+      status: proved
+    - source: "MatroidIso.eRank_eq"
+      lean: "MatroidReconst.MatroidIso.eRank_eq"
+      module: "Solution"
+      status: proved
+    - source: "MatroidIso.isLoop_iff"
+      lean: "MatroidReconst.MatroidIso.isLoop_iff"
+      module: "Solution"
+      status: proved
+    - source: "MatroidIso.loops_encard_eq"
+      lean: "MatroidReconst.MatroidIso.loops_encard_eq"
+      module: "Solution"
+      status: proved
+    - source: "MatroidIso.ext"
+      lean: "MatroidReconst.MatroidIso.ext"
+      module: "Solution"
+      status: proved
+    - source: "mapEquiv_delete"
+      lean: "MatroidReconst.mapEquiv_delete"
+      module: "Solution"
+      status: proved
+    - source: "mapEquiv_dual"
+      lean: "MatroidReconst.mapEquiv_dual"
+      module: "Solution"
+      status: proved
+    - source: "mapEquiv_contract"
+      lean: "MatroidReconst.mapEquiv_contract"
+      module: "Solution"
+      status: proved
+    - source: "mapEquiv_deleteElem"
+      lean: "MatroidReconst.mapEquiv_deleteElem"
+      module: "Solution"
+      status: proved
+    - source: "mapEquiv_contractElem"
+      lean: "MatroidReconst.mapEquiv_contractElem"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_maximality"
+      lean: "MatroidReconst.sparsePavingMatroid_maximality"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_ground"
+      lean: "MatroidReconst.sparsePavingMatroid_ground"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_isBase_coe"
+      lean: "MatroidReconst.sparsePavingMatroid_isBase_coe"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_isBase_iff"
+      lean: "MatroidReconst.sparsePavingMatroid_isBase_iff"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_eRank"
+      lean: "MatroidReconst.sparsePavingMatroid_eRank"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_not_isColoop"
+      lean: "MatroidReconst.sparsePavingMatroid_not_isColoop"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_coindep_singleton"
+      lean: "MatroidReconst.sparsePavingMatroid_coindep_singleton"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_deleteElem_isBase_coe"
+      lean: "MatroidReconst.sparsePavingMatroid_deleteElem_isBase_coe"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_not_isLoop"
+      lean: "MatroidReconst.sparsePavingMatroid_not_isLoop"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_indep_singleton"
+      lean: "MatroidReconst.sparsePavingMatroid_indep_singleton"
+      module: "Solution"
+      status: proved
+    - source: "sparsePavingMatroid_contractElem_isBase_coe"
+      lean: "MatroidReconst.sparsePavingMatroid_contractElem_isBase_coe"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_deleteElem_ground_image"
+      lean: "MatroidReconst.sparsePaving_deleteElem_ground_image"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_deleteElem_isBase_image"
+      lean: "MatroidReconst.sparsePaving_deleteElem_isBase_image"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_contractElem_ground_image"
+      lean: "MatroidReconst.sparsePaving_contractElem_ground_image"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_contractElem_isBase_image"
+      lean: "MatroidReconst.sparsePaving_contractElem_isBase_image"
+      module: "Solution"
+      status: proved
+    - source: "H₁_card"
+      lean: "MatroidReconst.H₁_card"
+      module: "Solution"
+      status: proved
+    - source: "H₂_card"
+      lean: "MatroidReconst.H₂_card"
+      module: "Solution"
+      status: proved
+    - source: "H₁_isSparsePaving"
+      lean: "MatroidReconst.H₁_isSparsePaving"
+      module: "Solution"
+      status: proved
+    - source: "H₂_isSparsePaving"
+      lean: "MatroidReconst.H₂_isSparsePaving"
+      module: "Solution"
+      status: proved
+    - source: "M₁_ground"
+      lean: "MatroidReconst.M₁_ground"
+      module: "Solution"
+      status: proved
+    - source: "M₂_ground"
+      lean: "MatroidReconst.M₂_ground"
+      module: "Solution"
+      status: proved
+    - source: "M₁_eRank"
+      lean: "MatroidReconst.M₁_eRank"
+      module: "Solution"
+      status: proved
+    - source: "M₂_eRank"
+      lean: "MatroidReconst.M₂_eRank"
+      module: "Solution"
+      status: proved
+    - source: "M₁_bases_card"
+      lean: "MatroidReconst.M₁_bases_card"
+      module: "Solution"
+      status: proved
+    - source: "M₂_bases_card"
+      lean: "MatroidReconst.M₂_bases_card"
+      module: "Solution"
+      status: proved
+    - source: "H₁_exists_base_avoiding"
+      lean: "MatroidReconst.H₁_exists_base_avoiding"
+      module: "Solution"
+      status: proved
+    - source: "H₂_exists_base_avoiding"
+      lean: "MatroidReconst.H₂_exists_base_avoiding"
+      module: "Solution"
+      status: proved
+    - source: "H₁_exists_base_containing"
+      lean: "MatroidReconst.H₁_exists_base_containing"
+      module: "Solution"
+      status: proved
+    - source: "H₂_exists_base_containing"
+      lean: "MatroidReconst.H₂_exists_base_containing"
+      module: "Solution"
+      status: proved
+    - source: "M₁_no_loops"
+      lean: "MatroidReconst.M₁_no_loops"
+      module: "Solution"
+      status: proved
+    - source: "M₂_no_loops"
+      lean: "MatroidReconst.M₂_no_loops"
+      module: "Solution"
+      status: proved
+    - source: "M₁_no_coloops"
+      lean: "MatroidReconst.M₁_no_coloops"
+      module: "Solution"
+      status: proved
+    - source: "M₂_no_coloops"
+      lean: "MatroidReconst.M₂_no_coloops"
+      module: "Solution"
+      status: proved
+    - source: "sPerm_left"
+      lean: "MatroidReconst.sPerm_left"
+      module: "Solution"
+      status: proved
+    - source: "sPerm_right"
+      lean: "MatroidReconst.sPerm_right"
+      module: "Solution"
+      status: proved
+    - source: "N_ground"
+      lean: "MatroidReconst.N_ground"
+      module: "Solution"
+      status: proved
+    - source: "N_eRank"
+      lean: "MatroidReconst.N_eRank"
+      module: "Solution"
+      status: proved
+    - source: "hasOnePtFourCycle_H₂"
+      lean: "MatroidReconst.hasOnePtFourCycle_H₂"
+      module: "Solution"
+      status: proved
+    - source: "not_hasOnePtFourCycle_H₁"
+      lean: "MatroidReconst.not_hasOnePtFourCycle_H₁"
+      module: "Solution"
+      status: proved
+    - source: "M₁_not_iso_M₂"
+      lean: "MatroidReconst.M₁_not_iso_M₂"
+      module: "Solution"
+      status: proved
+    - source: "M₁_not_iso_N"
+      lean: "MatroidReconst.M₁_not_iso_N"
+      module: "Solution"
+      status: proved
+    - source: "N_deleteElem_eq_mapEquiv"
+      lean: "MatroidReconst.N_deleteElem_eq_mapEquiv"
+      module: "Solution"
+      status: proved
+    - source: "N_contractElem_eq_mapEquiv"
+      lean: "MatroidReconst.N_contractElem_eq_mapEquiv"
+      module: "Solution"
+      status: proved
+    - source: "det4_eq_matrix_det"
+      lean: "MatroidReconst.det4_eq_matrix_det"
+      module: "Solution"
+      status: proved
+    - source: "map_det4"
+      lean: "MatroidReconst.map_det4"
+      module: "Solution"
+      status: proved
+    - source: "linearIndependent_fin4_iff_det4_ne_zero"
+      lean: "MatroidReconst.linearIndependent_fin4_iff_det4_ne_zero"
+      module: "Solution"
+      status: proved
+    - source: "m1VecZ_det4_zero_iff"
+      lean: "MatroidReconst.m1VecZ_det4_zero_iff"
+      module: "Solution"
+      status: proved
+    - source: "m1PointZ_seven_planes"
+      lean: "MatroidReconst.m1PointZ_seven_planes"
+      module: "Solution"
+      status: proved
+    - source: "exists_base_of_card_le_three_M₁"
+      lean: "MatroidReconst.exists_base_of_card_le_three_M₁"
+      module: "Solution"
+      status: proved
+    - source: "m1Vec_linearIndependent_quad_iff"
+      lean: "MatroidReconst.m1Vec_linearIndependent_quad_iff"
+      module: "Solution"
+      status: proved
+    - source: "M₁_isVectorRep_charZero"
+      lean: "MatroidReconst.M₁_isVectorRep_charZero"
+      module: "Solution"
+      status: proved
+    - source: "M₁_representable_over_rat"
+      lean: "MatroidReconst.M₁_representable_over_rat"
+      module: "Solution"
+      status: proved
+    - source: "M₂_not_isVectorRep"
+      lean: "MatroidReconst.M₂_not_isVectorRep"
+      module: "Solution"
+      status: proved
+    - source: "M₂_not_representable_over_any_field"
+      lean: "MatroidReconst.M₂_not_representable_over_any_field"
+      module: "Solution"
+      status: proved
+    - source: "prop_representability_complete"
+      lean: "MatroidReconst.prop_representability_complete"
+      module: "Solution"
+      status: proved
+    - source: "HasAlignedDeck.dual"
+      lean: "MatroidReconst.HasAlignedDeck.dual"
+      module: "Solution"
+      status: proved
+    - source: "deleteElem_eRank_of_not_isColoop"
+      lean: "MatroidReconst.deleteElem_eRank_of_not_isColoop"
+      module: "Solution"
+      status: proved
+    - source: "contractElem_eRank_add_one_of_not_isLoop"
+      lean: "MatroidReconst.contractElem_eRank_add_one_of_not_isLoop"
+      module: "Solution"
+      status: proved
+    - source: "deleteElem_eRank_add_one_of_isColoop"
+      lean: "MatroidReconst.deleteElem_eRank_add_one_of_isColoop"
+      module: "Solution"
+      status: proved
+    - source: "contractElem_eRank_add_one_of_isColoop"
+      lean: "MatroidReconst.contractElem_eRank_add_one_of_isColoop"
+      module: "Solution"
+      status: proved
+    - source: "deleteElem_eRank_of_isLoop"
+      lean: "MatroidReconst.deleteElem_eRank_of_isLoop"
+      module: "Solution"
+      status: proved
+    - source: "contractElem_eRank_of_isLoop"
+      lean: "MatroidReconst.contractElem_eRank_of_isLoop"
+      module: "Solution"
+      status: proved
+    - source: "eRank_eq_coe_toNat"
+      lean: "MatroidReconst.eRank_eq_coe_toNat"
+      module: "Solution"
+      status: proved
+    - source: "card_rank_cases"
+      lean: "MatroidReconst.card_rank_cases"
+      module: "Solution"
+      status: proved
+    - source: "eRank_eq_zero_of_forall_isLoop"
+      lean: "MatroidReconst.eRank_eq_zero_of_forall_isLoop"
+      module: "Solution"
+      status: proved
+    - source: "eRank_eq_card_of_forall_isColoop"
+      lean: "MatroidReconst.eRank_eq_card_of_forall_isColoop"
+      module: "Solution"
+      status: proved
+    - source: "HasAlignedDeck.eRank_eq"
+      lean: "MatroidReconst.HasAlignedDeck.eRank_eq"
+      module: "Solution"
+      status: proved
+    - source: "HasAlignedDeck.isLoop_iff"
+      lean: "MatroidReconst.HasAlignedDeck.isLoop_iff"
+      module: "Solution"
+      status: proved
+    - source: "HasAlignedDeck.isColoop_iff"
+      lean: "MatroidReconst.HasAlignedDeck.isColoop_iff"
+      module: "Solution"
+      status: proved
+    - source: "minor_reconstructible_of_exists_isLoop"
+      lean: "MatroidReconst.minor_reconstructible_of_exists_isLoop"
+      module: "Solution"
+      status: proved
+    - source: "minor_reconstructible_of_exists_isColoop"
+      lean: "MatroidReconst.minor_reconstructible_of_exists_isColoop"
+      module: "Solution"
+      status: proved
+    - source: "parallelClass_encard_add_loops"
+      lean: "MatroidReconst.parallelClass_encard_add_loops"
+      module: "Solution"
+      status: proved
+    - source: "minor_reconstructible_of_eRank_le_two"
+      lean: "MatroidReconst.minor_reconstructible_of_eRank_le_two"
+      module: "Solution"
+      status: proved
+    - source: "minor_reconstructible_of_corank_le_two"
+      lean: "MatroidReconst.minor_reconstructible_of_corank_le_two"
+      module: "Solution"
+      status: proved
+    - source: "one_le_two_enat"
+      lean: "MatroidReconst.one_le_two_enat"
+      module: "Solution"
+      status: proved
+    - source: "truncate_indep_empty"
+      lean: "MatroidReconst.truncate_indep_empty"
+      module: "Solution"
+      status: proved
+    - source: "truncate_indep_aug"
+      lean: "MatroidReconst.truncate_indep_aug"
+      module: "Solution"
+      status: proved
+    - source: "truncate_indep_maximal"
+      lean: "MatroidReconst.truncate_indep_maximal"
+      module: "Solution"
+      status: proved
+    - source: "truncate_ground"
+      lean: "MatroidReconst.truncate_ground"
+      module: "Solution"
+      status: proved
+    - source: "truncate_indep_iff"
+      lean: "MatroidReconst.truncate_indep_iff"
+      module: "Solution"
+      status: proved
+    - source: "truncate_deleteElem_of_isColoop"
+      lean: "MatroidReconst.truncate_deleteElem_of_isColoop"
+      module: "Solution"
+      status: proved
+    - source: "one_le_contractElem_eRank"
+      lean: "MatroidReconst.one_le_contractElem_eRank"
+      module: "Solution"
+      status: proved
+    - source: "HasAlignedDeck.truncate"
+      lean: "MatroidReconst.HasAlignedDeck.truncate"
+      module: "Solution"
+      status: proved
+    - source: "card_edgeFinset_induce_add_degree"
+      lean: "MatroidReconst.card_edgeFinset_induce_add_degree"
+      module: "Solution"
+      status: proved
+    - source: "spanSubCount_iso_eq"
+      lean: "MatroidReconst.spanSubCount_iso_eq"
+      module: "Solution"
+      status: proved
+    - source: "kelly_spanSubCount"
+      lean: "MatroidReconst.kelly_spanSubCount"
+      module: "Solution"
+      status: proved
+    - source: "spanSubCount_eq_of_edgeDeck"
+      lean: "MatroidReconst.spanSubCount_eq_of_edgeDeck"
+      module: "Solution"
+      status: proved
+    - source: "vertexSubCount_iso_eq"
+      lean: "MatroidReconst.vertexSubCount_iso_eq"
+      module: "Solution"
+      status: proved
+    - source: "kelly_vertexSubCount"
+      lean: "MatroidReconst.kelly_vertexSubCount"
+      module: "Solution"
+      status: proved
+    - source: "greenwell_vertexDeck_of_noIsolated"
+      lean: "MatroidReconst.greenwell_vertexDeck_of_noIsolated"
+      module: "Solution"
+      status: proved
+    - source: "greenwell_noIsolated_of_edgeDeck"
+      lean: "MatroidReconst.greenwell_noIsolated_of_edgeDeck"
+      module: "Solution"
+      status: proved
+    - source: "greenwell_1971_vertexDeck_of_edgeDeck"
+      lean: "MatroidReconst.greenwell_1971_vertexDeck_of_edgeDeck"
+      module: "Solution"
+      status: proved
+    - source: "lineOfEdge_card"
+      lean: "MatroidReconst.lineOfEdge_card"
+      module: "Solution"
+      status: proved
+    - source: "lineOfEdge_injective"
+      lean: "MatroidReconst.lineOfEdge_injective"
+      module: "Solution"
+      status: proved
+    - source: "graphLines_isSparsePaving"
+      lean: "MatroidReconst.graphLines_isSparsePaving"
+      module: "Solution"
+      status: proved
+    - source: "graphMatroid_ground"
+      lean: "MatroidReconst.graphMatroid_ground"
+      module: "Solution"
+      status: proved
+    - source: "graphMatroid_eRank"
+      lean: "MatroidReconst.graphMatroid_eRank"
+      module: "Solution"
+      status: proved
+    - source: "graphIso_of_graphMatroidIso"
+      lean: "MatroidReconst.graphIso_of_graphMatroidIso"
+      module: "Solution"
+      status: proved
+    - source: "graphMatroid_alignedDeck"
+      lean: "MatroidReconst.graphMatroid_alignedDeck"
+      module: "Solution"
+      status: proved
+    - source: "Rank3MinorReconstructible.of_equiv"
+      lean: "MatroidReconst.Rank3MinorReconstructible.of_equiv"
+      module: "Solution"
+      status: proved
+    - source: "rank3_reconstructible_implies_vertex_edge_reconstructible"
+      lean: "MatroidReconst.rank3_reconstructible_implies_vertex_edge_reconstructible"
+      module: "Solution"
+      status: proved
+    - source: "rank3_reconstructible_implies_ERC"
+      lean: "MatroidReconst.rank3_reconstructible_implies_ERC"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_iso_card_nonBases_eq"
+      lean: "MatroidReconst.sparsePaving_iso_card_nonBases_eq"
+      module: "Solution"
+      status: proved
+    - source: "IsSparsePaving.iso_preserves_hasIsolatedOnePtVertex"
+      lean: "MatroidReconst.IsSparsePaving.iso_preserves_hasIsolatedOnePtVertex"
+      module: "Solution"
+      status: proved
+    - source: "IsSparsePaving.iso_preserves_hasOnePtDegGeThree"
+      lean: "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtDegGeThree"
+      module: "Solution"
+      status: proved
+    - source: "M₁_M₂_hasAlignedDeck"
+      lean: "MatroidReconst.M₁_M₂_hasAlignedDeck"
+      module: "Solution"
+      status: proved
+    - source: "M₁_aut_card"
+      lean: "MatroidReconst.M₁_aut_card"
+      module: "Solution"
+      status: proved
+    - source: "M₂_aut_card"
+      lean: "MatroidReconst.M₂_aut_card"
+      module: "Solution"
+      status: proved
+    - source: "H_A_card"
+      lean: "MatroidReconst.H_A_card"
+      module: "Solution"
+      status: proved
+    - source: "H_B_card"
+      lean: "MatroidReconst.H_B_card"
+      module: "Solution"
+      status: proved
+    - source: "H_A_isSparsePaving"
+      lean: "MatroidReconst.H_A_isSparsePaving"
+      module: "Solution"
+      status: proved
+    - source: "H_B_isSparsePaving"
+      lean: "MatroidReconst.H_B_isSparsePaving"
+      module: "Solution"
+      status: proved
+    - source: "matroidA_eRank"
+      lean: "MatroidReconst.matroidA_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidB_eRank"
+      lean: "MatroidReconst.matroidB_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidA_bases_card"
+      lean: "MatroidReconst.matroidA_bases_card"
+      module: "Solution"
+      status: proved
+    - source: "matroidB_bases_card"
+      lean: "MatroidReconst.matroidB_bases_card"
+      module: "Solution"
+      status: proved
+    - source: "H_A_exists_base_avoiding"
+      lean: "MatroidReconst.H_A_exists_base_avoiding"
+      module: "Solution"
+      status: proved
+    - source: "H_B_exists_base_avoiding"
+      lean: "MatroidReconst.H_B_exists_base_avoiding"
+      module: "Solution"
+      status: proved
+    - source: "H_A_exists_base_containing"
+      lean: "MatroidReconst.H_A_exists_base_containing"
+      module: "Solution"
+      status: proved
+    - source: "H_B_exists_base_containing"
+      lean: "MatroidReconst.H_B_exists_base_containing"
+      module: "Solution"
+      status: proved
+    - source: "matroidA_matroidB_hasAlignedDeck"
+      lean: "MatroidReconst.matroidA_matroidB_hasAlignedDeck"
+      module: "Solution"
+      status: proved
+    - source: "hasOnePtFourCycle_H_A"
+      lean: "MatroidReconst.hasOnePtFourCycle_H_A"
+      module: "Solution"
+      status: proved
+    - source: "not_hasOnePtFourCycle_H_B"
+      lean: "MatroidReconst.not_hasOnePtFourCycle_H_B"
+      module: "Solution"
+      status: proved
+    - source: "matroidA_not_iso_matroidB"
+      lean: "MatroidReconst.matroidA_not_iso_matroidB"
+      module: "Solution"
+      status: proved
+    - source: "matroidA_pointTransitive"
+      lean: "MatroidReconst.matroidA_pointTransitive"
+      module: "Solution"
+      status: proved
+    - source: "matroidB_pointTransitive"
+      lean: "MatroidReconst.matroidB_pointTransitive"
+      module: "Solution"
+      status: proved
+    - source: "matroidA_aut_card"
+      lean: "MatroidReconst.matroidA_aut_card"
+      module: "Solution"
+      status: proved
+    - source: "matroidB_aut_card"
+      lean: "MatroidReconst.matroidB_aut_card"
+      module: "Solution"
+      status: proved
+    - source: "H_C_card"
+      lean: "MatroidReconst.H_C_card"
+      module: "Solution"
+      status: proved
+    - source: "H_D_card"
+      lean: "MatroidReconst.H_D_card"
+      module: "Solution"
+      status: proved
+    - source: "H_C_isSparsePaving"
+      lean: "MatroidReconst.H_C_isSparsePaving"
+      module: "Solution"
+      status: proved
+    - source: "H_D_isSparsePaving"
+      lean: "MatroidReconst.H_D_isSparsePaving"
+      module: "Solution"
+      status: proved
+    - source: "matroidC_eRank"
+      lean: "MatroidReconst.matroidC_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidD_eRank"
+      lean: "MatroidReconst.matroidD_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidC_bases_card"
+      lean: "MatroidReconst.matroidC_bases_card"
+      module: "Solution"
+      status: proved
+    - source: "matroidD_bases_card"
+      lean: "MatroidReconst.matroidD_bases_card"
+      module: "Solution"
+      status: proved
+    - source: "H_C_exists_base_avoiding"
+      lean: "MatroidReconst.H_C_exists_base_avoiding"
+      module: "Solution"
+      status: proved
+    - source: "H_D_exists_base_avoiding"
+      lean: "MatroidReconst.H_D_exists_base_avoiding"
+      module: "Solution"
+      status: proved
+    - source: "H_C_exists_base_containing"
+      lean: "MatroidReconst.H_C_exists_base_containing"
+      module: "Solution"
+      status: proved
+    - source: "H_D_exists_base_containing"
+      lean: "MatroidReconst.H_D_exists_base_containing"
+      module: "Solution"
+      status: proved
+    - source: "sCD_left"
+      lean: "MatroidReconst.sCD_left"
+      module: "Solution"
+      status: proved
+    - source: "sCD_right"
+      lean: "MatroidReconst.sCD_right"
+      module: "Solution"
+      status: proved
+    - source: "matroidC_matroidD_hasAlignedDeck"
+      lean: "MatroidReconst.matroidC_matroidD_hasAlignedDeck"
+      module: "Solution"
+      status: proved
+    - source: "matroidC_aut_card"
+      lean: "MatroidReconst.matroidC_aut_card"
+      module: "Solution"
+      status: proved
+    - source: "matroidD_aut_card"
+      lean: "MatroidReconst.matroidD_aut_card"
+      module: "Solution"
+      status: proved
+    - source: "hasIsolatedOnePtVertex_H_D"
+      lean: "MatroidReconst.hasIsolatedOnePtVertex_H_D"
+      module: "Solution"
+      status: proved
+    - source: "not_hasIsolatedOnePtVertex_H_C"
+      lean: "MatroidReconst.not_hasIsolatedOnePtVertex_H_C"
+      module: "Solution"
+      status: proved
+    - source: "not_hasIsolatedOnePtVertex_H₁"
+      lean: "MatroidReconst.not_hasIsolatedOnePtVertex_H₁"
+      module: "Solution"
+      status: proved
+    - source: "not_hasIsolatedOnePtVertex_H₂"
+      lean: "MatroidReconst.not_hasIsolatedOnePtVertex_H₂"
+      module: "Solution"
+      status: proved
+    - source: "hasOnePtDegGeThree_H_C"
+      lean: "MatroidReconst.hasOnePtDegGeThree_H_C"
+      module: "Solution"
+      status: proved
+    - source: "not_hasOnePtDegGeThree_H₁"
+      lean: "MatroidReconst.not_hasOnePtDegGeThree_H₁"
+      module: "Solution"
+      status: proved
+    - source: "not_hasOnePtDegGeThree_H₂"
+      lean: "MatroidReconst.not_hasOnePtDegGeThree_H₂"
+      module: "Solution"
+      status: proved
+    - source: "matroidC_not_iso_matroidD"
+      lean: "MatroidReconst.matroidC_not_iso_matroidD"
+      module: "Solution"
+      status: proved
+    - source: "six_n8_matroids_pairwise_nonIso"
+      lean: "MatroidReconst.six_n8_matroids_pairwise_nonIso"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_fin8_rank4_indep_of_card_le_three"
+      lean: "MatroidReconst.sparsePaving_fin8_rank4_indep_of_card_le_three"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_fin8_rank4_one_le_eRank"
+      lean: "MatroidReconst.sparsePaving_fin8_rank4_one_le_eRank"
+      module: "Solution"
+      status: proved
+    - source: "sparsePaving_fin8_rank4_truncate_uniform"
+      lean: "MatroidReconst.sparsePaving_fin8_rank4_truncate_uniform"
+      module: "Solution"
+      status: proved
+    - source: "M₁_one_le_eRank"
+      lean: "MatroidReconst.M₁_one_le_eRank"
+      module: "Solution"
+      status: proved
+    - source: "M₂_one_le_eRank"
+      lean: "MatroidReconst.M₂_one_le_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidA_one_le_eRank"
+      lean: "MatroidReconst.matroidA_one_le_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidB_one_le_eRank"
+      lean: "MatroidReconst.matroidB_one_le_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidC_one_le_eRank"
+      lean: "MatroidReconst.matroidC_one_le_eRank"
+      module: "Solution"
+      status: proved
+    - source: "matroidD_one_le_eRank"
+      lean: "MatroidReconst.matroidD_one_le_eRank"
+      module: "Solution"
+      status: proved
+    - source: "six_n8_matroids_truncate_eq_U38"
+      lean: "MatroidReconst.six_n8_matroids_truncate_eq_U38"
+      module: "Solution"
+      status: proved
+    - source: "failingPair_dual_iff"
+      lean: "MatroidReconst.failingPair_dual_iff"
+      module: "Solution"
+      status: proved
+    - source: "dual_eRank_add_eRank"
+      lean: "MatroidReconst.dual_eRank_add_eRank"
+      module: "Solution"
+      status: proved
+    - source: "all_matroids_le_7_minor_reconstructible"
+      lean: "MatroidReconst.all_matroids_le_7_minor_reconstructible"
+      module: "Solution"
+      status: proved
+    - source: "oxley_15_4_3_min_ground_size_eq_8"
+      lean: "MatroidReconst.oxley_15_4_3_min_ground_size_eq_8"
+      module: "Solution"
+      status: proved
+    - source: "prop_rank2_trunc_erc_complete"
+      lean: "MatroidReconst.prop_rank2_trunc_erc_complete"
+      module: "Solution"
+      status: proved
+    - source: "prop_census_min_size_and_n8_pairs"
+      lean: "MatroidReconst.prop_census_min_size_and_n8_pairs"
+      module: "Solution"
+      status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib."
