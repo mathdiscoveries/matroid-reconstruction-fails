@@ -20,3 +20,10 @@ lake build Challenge Solution
 ```
 
 Secondary Proposition 8 (large-scale exhaustive uniqueness counts on $n = 8 \dots 12$) remains externally certified outside Lean, and Conjecture 7 (rank-$3$ minor-reconstructibility) remains open. No human mathematician has yet refereed the proof.
+
+## Prior Work and Antecedents
+
+- **D. L. Greenwell**, *"Reconstructing graphs"* (`https://doi.org/10.2307/2037710`) — Self-contained pure-kernel Lean 4 proof in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck) showing that for finite simple graphs with no isolated vertices and at least 4 edges, the edge-deleted deck determines both absence of...
+- **James Oxley**, *"Matroid Theory (2nd edition)"* (`https://doi.org/10.1093/acprof:oso/9780198566946.001.0001`) — Source of Problem 15.4.3 (p. 592) and March 2020 errata refining the problem to matroids on at least two elements.
+- **Thomas Brylawski**, *"Appendix of matroid cryptomorphisms"* (`https://doi.org/10.1017/CBO9780511629563.010`) — Historical attribution cited in Oxley Problem 15.4.3 for raising the minor-reconstruction question (Brylawski 1986).
+- **William P. Miller**, *"On the reconstruction of matroids"* (`https://doi.org/10.1016/0012-365X(95)00227-N`) — Historical statement of the Minor Reconstruction Conjecture (M3) (Miller 1997).
