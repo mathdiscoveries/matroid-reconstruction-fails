@@ -41,7 +41,7 @@ sources:
       in pure-kernel Lean 4 (187 compared theorems in this repository; 221 audited declarations in
       MatroidReconst/VerifyDraft2.lean). Secondary Proposition 8 (large-scale exhaustive uniqueness
       counts on n = 8..12) remains externally certified, and Conjecture 7 (rank-3
-      minor-reconstructibility) stays open. Generated and checked by AI research agents built and
+      minor-reconstructibility) stays open. Generated and checked by AI systems built and
       directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
 
   - title: "Reconstructing graphs"
@@ -51,7 +51,7 @@ sources:
     type: paper
     location: "https://doi.org/10.2307/2037710"
     relationship: independently-proves
-    note: "Self-contained pure-kernel Lean 4 proof in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck) showing that for finite simple graphs with no isolated vertices and at least 4 edges, the edge-deleted deck determines both absence of isolated vertices and the vertex-deleted deck."
+    note: "Self-contained pure-kernel Lean 4 proof in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck) showing that for finite simple graphs with no isolated vertices and at least 4 edges, the edge-deleted deck determines both absence of isolated vertices and the vertex-deleted deck. Historical reference: D. L. Greenwell (1971), Proc. Amer. Math. Soc. 30, 431-433 (DOI 10.2307/2037710; Zbl 0205.28502)."
 
   - title: "Matroid Theory (2nd edition)"
     authors:
@@ -80,6 +80,7 @@ sources:
     relationship: background
     note: "Historical statement of the Minor Reconstruction Conjecture (M3) (Miller 1997)."
 
+
 status:
   scope: >-
     All 187 compared theorems in comparator.json (and all MatroidReconst modules in this
@@ -98,15 +99,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent cross-family OpenAI review agent audited statement fidelity across all 6 proved main claims and the abstract."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; an independent cross-family OpenAI review agent audited statement fidelity across all 6 proved main claims and the abstract."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 6 proved main results or 6 abstract claims (all graded exact in independent cross-family audit); secondary Proposition 8 (exhaustive uniqueness counts on n = 8..9 across 385,367 matroids and rank-3 census across 32,209,426 matroids for n <= 12) remains discharged by external compute-scale census artifacts outside Lean, and Conjecture 7 (general rank-3 minor-reconstructibility) remains open."

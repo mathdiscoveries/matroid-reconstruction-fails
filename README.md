@@ -5,6 +5,8 @@ Pure-kernel Lean 4.35 + Mathlib formalization covering **all 6 of 6 proved main 
 - **Companion preprint, interactive Lean 4 Proof Blueprint, and verification archive:** https://mathdiscoveries.org/results/matroid-reconstruction-fails
 - **Author:** Tyler B. Hughes (AI-assisted mathematical research and formalization; unrefereed)
 
+> **Metric transparency note:** Of the `187` entries in `comparator.json`, **170** are substantive compared mathematical theorems and **17** are structure/definition-field proof obligations required by `Challenge.lean` definitions (e.g., symmetry, looplessness, or equivalence inverse fields).
+
 ## Highlights
 
 - **Refutation of Oxley Problem 15.4.3 (`oxley_15_4_3_refuted`):** Explicit non-isomorphic rank-4 sparse paving matroids $M_1, N$ on $8$ elements ($63$ bases, $7$ non-bases) satisfying $M_1 \setminus \{e\} \cong N \setminus \{e\}$ and $M_1 / \{e\} \cong N / \{e\}$ for every $e \in \operatorname{Fin} 8$.
@@ -23,7 +25,7 @@ Secondary Proposition 8 (large-scale exhaustive uniqueness counts on $n = 8 \dot
 
 ## Prior Work and Antecedents
 
-- **D. L. Greenwell**, *"Reconstructing graphs"* (`https://doi.org/10.2307/2037710`) — Self-contained pure-kernel Lean 4 proof in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck) showing that for finite simple graphs with no isolated vertices and at least 4 edges, the edge-deleted deck determines both absence of...
-- **James Oxley**, *"Matroid Theory (2nd edition)"* (`https://doi.org/10.1093/acprof:oso/9780198566946.001.0001`) — Source of Problem 15.4.3 (p. 592) and March 2020 errata refining the problem to matroids on at least two elements.
-- **Thomas Brylawski**, *"Appendix of matroid cryptomorphisms"* (`https://doi.org/10.1017/CBO9780511629563.010`) — Historical attribution cited in Oxley Problem 15.4.3 for raising the minor-reconstruction question (Brylawski 1986).
-- **William P. Miller**, *"On the reconstruction of matroids"* (`https://doi.org/10.1016/0012-365X(95)00227-N`) — Historical statement of the Minor Reconstruction Conjecture (M3) (Miller 1997).
+- **D. L. Greenwell**, *"Reconstructing graphs"* ([doi:10.2307/2037710](https://doi.org/10.2307/2037710)) — Self-contained pure-kernel Lean 4 proof in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck) showing that for finite simple graphs with no isolated vertices and at least 4 edges, the edge-deleted deck determines both absence of isolated vertices and the vertex-deleted deck. Historical reference: D. L. Greenwell (1971), Proc. Amer. Math. Soc. 30, 431-433 (DOI 10.2307/2037710; Zbl 0205.28502).
+- **James Oxley**, *"Matroid Theory (2nd edition)"* ([doi:10.1093/acprof:oso/9780198566946.001.0001](https://doi.org/10.1093/acprof:oso/9780198566946.001.0001)) — Source of Problem 15.4.3 (p. 592) and March 2020 errata refining the problem to matroids on at least two elements.
+- **Thomas Brylawski**, *"Appendix of matroid cryptomorphisms"* ([doi:10.1017/CBO9780511629563.010](https://doi.org/10.1017/CBO9780511629563.010)) — Historical attribution cited in Oxley Problem 15.4.3 for raising the minor-reconstruction question (Brylawski 1986).
+- **William P. Miller**, *"On the reconstruction of matroids"* ([doi:10.1016/0012-365X(95](https://doi.org/10.1016/0012-365X(95)) — Historical statement of the Minor Reconstruction Conjecture (M3) (Miller 1997).
