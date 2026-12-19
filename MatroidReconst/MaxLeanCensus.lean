@@ -69,7 +69,7 @@ private theorem MatroidIso.closure_singleton_eq_iff {α β : Type*} {K₁ : Matr
   rw [hEq, hind]
 
 theorem MatroidIso.rank2Sig_eq {α β : Type*} [Fintype α] [Fintype β]
-    {K₁ : Matroid α} {K₂ : Matroid β} (e : MatroidIso K₁ K₂) :
+    {K₁ : Matroid α} {K₂ : Matroid β} (e : K₁ ≃i K₂) :
     rank2Sig K₁ = rank2Sig K₂ := by
   classical
   unfold rank2Sig
@@ -929,7 +929,7 @@ minor-reconstructible from its aligned single-element deletion and contraction d
 theorem all_matroids_le_7_minor_reconstructible (n : ℕ) (hn2 : 2 ≤ n) (hn7 : n ≤ 7)
     (M N : Matroid (Fin n)) (hM : M.E = Set.univ) (hN : N.E = Set.univ)
     (s : Fin n ≃ Fin n) (hdeck : HasAlignedDeck M N s) :
-    Nonempty (MatroidIso M N) := by
+    Nonempty (M ≃i N) := by
   have hcard2 : 2 ≤ Fintype.card (Fin n) := by simpa using hn2
   have hrEq : M.eRank = N.eRank := hdeck.eRank_eq hM hN hcard2
   have hMfin : M.eRank = (M.eRank.toNat : ℕ∞) := eRank_eq_coe_toNat M
@@ -993,9 +993,9 @@ is minor-reconstructible, whereas non-isomorphic matroids with aligned minor dec
 theorem oxley_15_4_3_min_ground_size_eq_8 :
     (∀ n : ℕ, 2 ≤ n → n < 8 →
       ∀ (M N : Matroid (Fin n)), M.E = Set.univ → N.E = Set.univ →
-        ∀ s : Fin n ≃ Fin n, HasAlignedDeck M N s → Nonempty (MatroidIso M N)) ∧
+        ∀ s : Fin n ≃ Fin n, HasAlignedDeck M N s → Nonempty (M ≃i N)) ∧
     (∃ (M N : Matroid (Fin 8)), M.E = Set.univ ∧ N.E = Set.univ ∧
-      (∃ s : Fin 8 ≃ Fin 8, HasAlignedDeck M N s) ∧ ¬ Nonempty (MatroidIso M N)) :=
+      (∃ s : Fin 8 ≃ Fin 8, HasAlignedDeck M N s) ∧ ¬ Nonempty (M ≃i N)) :=
   ⟨fun n hn2 hn8 M N hM hN s hdeck =>
     all_matroids_le_7_minor_reconstructible n hn2 (by omega) M N hM hN s hdeck,
    M₁, M₂, M₁_ground, M₂_ground, ⟨sPerm, M₁_M₂_hasAlignedDeck⟩, M₁_not_iso_M₂⟩

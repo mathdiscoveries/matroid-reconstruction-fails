@@ -1,6 +1,6 @@
 name = "matroid_reconstruction_fails"
 version = "0.1.0"
-defaultTargets = ["MatroidReconst", "MatroidReconst.PaperDraft2", "Challenge", "Solution"]
+defaultTargets = ["MatroidReconst", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false

@@ -244,11 +244,13 @@ theorem graphLines_isSparsePaving {V : Type*} [Fintype V] [DecidableEq V]
       have h2 : e₁.1.toFinset ∩ e₂.1.toFinset = e₂.1.toFinset :=
         Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by omega)
       exact htoNe (h1.symm.trans h2)
-    calc (lineOfEdge G e₁ ∩ lineOfEdge G e₂).card
-        ≤ ((e₁.1.toFinset ∩ e₂.1.toFinset).map ⟨Sum.inl, Sum.inl_injective⟩).card :=
-          Finset.card_le_card hsub
-      _ = (e₁.1.toFinset ∩ e₂.1.toFinset).card := Finset.card_map _
-      _ ≤ 1 := hinter_le1
+    have hcard_le : (lineOfEdge G e₁ ∩ lineOfEdge G e₂).card ≤ 1 :=
+      calc (lineOfEdge G e₁ ∩ lineOfEdge G e₂).card
+          ≤ ((e₁.1.toFinset ∩ e₂.1.toFinset).map ⟨Sum.inl, Sum.inl_injective⟩).card :=
+            Finset.card_le_card hsub
+        _ = (e₁.1.toFinset ∩ e₂.1.toFinset).card := Finset.card_map _
+        _ ≤ 1 := hinter_le1
+    omega
   exists_base := by
     have h1 : 1 < G.edgeFinset.card := by omega
     obtain ⟨e₁, he₁, e₂, he₂, hne⟩ := Finset.one_lt_card.mp h1
@@ -456,7 +458,7 @@ theorem graphIso_of_graphMatroidIso {V W : Type*} [Fintype V] [Fintype W]
     [DecidableEq V] [DecidableEq W]
     {G : SimpleGraph V} {H : SimpleGraph W} [DecidableRel G.Adj] [DecidableRel H.Adj]
     (hG : 2 ≤ G.edgeFinset.card) (hH : 2 ≤ H.edgeFinset.card)
-    (φ : MatroidIso (graphMatroid G hG) (graphMatroid H hH)) :
+    (φ : graphMatroid G hG ≃i graphMatroid H hH) :
     Nonempty (G ≃g H) := by
   classical
   let f : (V ⊕ G.edgeFinset) ≃ (W ⊕ H.edgeFinset) := φ.toEquivUniv rfl rfl
@@ -1723,15 +1725,14 @@ def Rank3MinorReconstructible : Prop :=
     M.E = Set.univ → N.E = Set.univ → M.eRank = 3 →
     HasAlignedDeck M N (Equiv.refl (Fin k)) → Nonempty (M ≃i N)
 
-namespace Rank3MinorReconstructible
 /-- `Rank3MinorReconstructible` implies cross-type rank-3 minor reconstructibility for any
 finite ground types `α, β` and bijection `s : α ≃ β`. -/
-theorem of_equiv
+theorem Rank3MinorReconstructible.of_equiv
     (hR3 : Rank3MinorReconstructible)
     {α β : Type*} [Fintype α] [Fintype β]
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hr : M.eRank = 3)
-    (hdeck : HasAlignedDeck M N s) : Nonempty (MatroidIso M N) := by
+    (hdeck : HasAlignedDeck M N s) : Nonempty (M ≃i N) := by
   let k := Fintype.card α
   let eα : α ≃ Fin k := Fintype.equivFin α
   let M' : Matroid (Fin k) := M.mapEquiv eα
@@ -1768,7 +1769,6 @@ theorem of_equiv
         (hc.trans (MatroidIso.mapEquiv (N ／ {s a}) (s.symm.trans eα)))
   obtain ⟨φ⟩ := hR3 k M' N' hM'E hN'E hM'r hdeck'
   exact ⟨hM'iso.trans (φ.trans hN'iso.symm)⟩
-end Rank3MinorReconstructible
 
 /-- **Unconditional Combined-Deck Theorem (Proposition 2, Part 3, unconditional half)**:
 If every rank-3 matroid is minor-reconstructible, then any two finite simple graphs `G, H` with

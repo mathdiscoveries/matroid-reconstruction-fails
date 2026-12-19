@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import MatroidReconst
+public import MatroidReconst.Counterexample
 public import MatroidReconst.MaxLeanRep
 public import MatroidReconst.MaxLeanStruct
 public import MatroidReconst.MaxLeanGreenwell
@@ -18,7 +18,7 @@ public import MatroidReconst.MaxLeanCensus
 /-!
 # Full Pure-Kernel Formalization of `matroid-reconstruction-fails` (`MatroidReconst.MaxLean`)
 
-Top-level facade uniting the Draft-1 refutation of Oxley Problem 15.4.3 (`MatroidReconst`)
+Top-level facade uniting the refutation of Oxley Problem 15.4.3 (`MatroidReconst`)
 with the complete unconditional pure-kernel formalizations of all remaining propositions:
 
 - **Proposition 1 (`MaxLeanRep`):** `M₁` is representable over `ℚ` (and every `CharZero` field),
@@ -35,7 +35,7 @@ with the complete unconditional pure-kernel formalizations of all remaining prop
   1. All finite matroids on `2 ≤ n ≤ 7` elements of every rank are minor-reconstructible
      (`all_matroids_le_7_minor_reconstructible`), proving `n = 8` is the exact minimum ground-set
      cardinality (`oxley_15_4_3_min_ground_size_eq_8`).
-  2. All three non-isomorphic `n = 8`, rank-4 sparse paving failing pairs `(M₁, M₂)`,
+  2. Three explicit non-isomorphic `n = 8`, rank-4 sparse paving failing pairs `(M₁, M₂)`,
      `(matroidA, matroidB)`, `(matroidC, matroidD)` with exact automorphism-group orders
      `1, 4, 32, 8, 3, 3`, point-transitivity of `matroidA`/`matroidB`, pairwise non-isomorphism
      of all 6 matroids, uniform `U_{3,8}` truncations, and duality involution
@@ -54,17 +54,17 @@ theorem prop_rank2_trunc_erc_complete :
     (∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
       {M : Matroid α} {N : Matroid β} {s : α ≃ β},
       M.E = Set.univ → N.E = Set.univ → 2 ≤ Fintype.card α → M.eRank ≤ 2 →
-      HasAlignedDeck M N s → Nonempty (MatroidIso M N)) ∧
+      HasAlignedDeck M N s → Nonempty (M ≃i N)) ∧
     (∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
       {M : Matroid α} {N : Matroid β} {s : α ≃ β},
       M.E = Set.univ → N.E = Set.univ → 2 ≤ Fintype.card α → M✶.eRank ≤ 2 →
-      HasAlignedDeck M N s → Nonempty (MatroidIso M N)) ∧
+      HasAlignedDeck M N s → Nonempty (M ≃i N)) ∧
     (∀ {α β : Type} [Fintype α] [Fintype β] {M : Matroid α} {N : Matroid β} {s : α ≃ β}
       (hM : M.E = Set.univ) (hN : N.E = Set.univ) (h2 : 2 ≤ Fintype.card α)
       (hrM : 2 ≤ M.eRank) (hdeck : HasAlignedDeck M N s),
       HasAlignedDeck
-        (truncate M (le_trans one_le_two_enat hrM))
-        (truncate N (hdeck.eRank_eq hM hN h2 ▸ le_trans one_le_two_enat hrM)) s) ∧
+        (truncate M (le_trans (by decide : (1 : ℕ∞) ≤ 2) hrM))
+        (truncate N (hdeck.eRank_eq hM hN h2 ▸ le_trans (by decide : (1 : ℕ∞) ≤ 2) hrM)) s) ∧
     (Rank3MinorReconstructible →
       ∀ {V W : Type} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
         {G : SimpleGraph V} {H : SimpleGraph W} [DecidableRel G.Adj] [DecidableRel H.Adj],
@@ -76,22 +76,24 @@ theorem prop_rank2_trunc_erc_complete :
    by intro hR3 V W _ _ _ _ G H _ _ hnoIso hE4 hEdge
       exact rank3_reconstructible_implies_ERC hR3 hnoIso hE4 hEdge⟩
 
-/-- **Complete Proposition 3 Pure-Kernel Bundle**:
+/-- **Proposition 3 Pure-Kernel Bundle**:
 1. Exact minimality `n = 8`: every matroid on `2 ≤ n ≤ 7` elements is minor-reconstructible.
-2. All 3 `n = 8`, rank-4 failing pairs `(M₁, M₂)`, `(matroidA, matroidB)`, `(matroidC, matroidD)`
-   have aligned minor decks and pairwise non-isomorphic members across all 6 matroids.
-3. Exact automorphism-group orders `(1, 4, 32, 8, 3, 3)` and point-transitivity of `matroidA`/`matroidB`.
-4. All 6 matroids truncate to the uniform matroid `U_{3,8}`. -/
+2. Three explicit rank-4 failing pairs on eight elements `(M₁, M₂)`, `(matroidA, matroidB)`,
+   `(matroidC, matroidD)` have aligned minor decks (pairwise non-isomorphism across all 6
+   matroids and `U_{3,8}` truncation are proved in sibling lemmas in `MaxLeanPairs.lean`;
+   the exhaustive `n = 8` census lies outside this Lean package).
+3. Exact automorphism-group orders `(1, 4, 32, 8, 3, 3)` and point-transitivity of
+   `matroidA`/`matroidB`. -/
 theorem prop_census_min_size_and_n8_pairs :
     (∀ n : ℕ, 2 ≤ n → n ≤ 7 →
       ∀ (M N : Matroid (Fin n)), M.E = Set.univ → N.E = Set.univ →
-        ∀ s : Fin n ≃ Fin n, HasAlignedDeck M N s → Nonempty (MatroidIso M N)) ∧
+        ∀ s : Fin n ≃ Fin n, HasAlignedDeck M N s → Nonempty (M ≃i N)) ∧
     HasAlignedDeck M₁ M₂ sPerm ∧
     HasAlignedDeck matroidA matroidB (Equiv.refl (Fin 8)) ∧
     HasAlignedDeck matroidC matroidD sCD ∧
-    (Nat.card (MatroidIso M₁ M₁) = 1 ∧ Nat.card (MatroidIso M₂ M₂) = 4 ∧
-     Nat.card (MatroidIso matroidA matroidA) = 32 ∧ Nat.card (MatroidIso matroidB matroidB) = 8 ∧
-     Nat.card (MatroidIso matroidC matroidC) = 3 ∧ Nat.card (MatroidIso matroidD matroidD) = 3) ∧
+    (Nat.card (M₁ ≃i M₁) = 1 ∧ Nat.card (M₂ ≃i M₂) = 4 ∧
+     Nat.card (matroidA ≃i matroidA) = 32 ∧ Nat.card (matroidB ≃i matroidB) = 8 ∧
+     Nat.card (matroidC ≃i matroidC) = 3 ∧ Nat.card (matroidD ≃i matroidD) = 3) ∧
     (IsPointTransitive matroidA ∧ IsPointTransitive matroidB) :=
   ⟨all_matroids_le_7_minor_reconstructible,
    M₁_M₂_hasAlignedDeck, matroidA_matroidB_hasAlignedDeck, matroidC_matroidD_hasAlignedDeck,

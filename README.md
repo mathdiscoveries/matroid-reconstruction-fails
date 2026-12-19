@@ -1,31 +1,71 @@
-# Matroid Reconstruction Fails: Explicit Non-Isomorphic Matroids with Identical Deletion and Contraction Decks
+# Matroid Minor Reconstruction Counterexample (Oxley Problem 15.4.3)
 
-Pure-kernel Lean 4.35 + Mathlib formalization covering **all 6 of 6 proved main results (100%)** and **all 6 of 6 abstract claims (100%)** of the companion Draft 2 preprint (`187` compared theorems in `Challenge.lean` / `Solution.lean`; `221` axiom-audited declarations covering `202/202` public theorems in the companion manuscript's verification archive at mathdiscoveries.org, zero `sorry`, zero `native_decide`, standard axioms `propext`, `Classical.choice`, and `Quot.sound` only).
+Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
-- **Companion preprint, interactive Lean 4 Proof Blueprint, and verification archive:** https://mathdiscoveries.org/results/matroid-reconstruction-fails
-- **Author:** Tyler B. Hughes (AI-assisted mathematical research and formalization; unrefereed)
+- **Author / Maintainer:** Tyler B. Hughes
+- **Companion page:** https://mathdiscoveries.org/results/matroid-reconstruction-fails
+- **Repository:** https://github.com/mathdiscoveries/matroid-reconstruction-fails
+- **License:** Apache-2.0
 
-> **Metric transparency note:** Of the `187` entries in `comparator.json`, **170** are substantive compared mathematical theorems and **17** are structure/definition-field proof obligations required by `Challenge.lean` definitions (e.g., symmetry, looplessness, or equivalence inverse fields).
+## The statement
 
-## Highlights
+Oxley, *Matroid Theory* (2nd ed., 2011; March 2020 errata), Problem 15.4.3 asks whether every matroid `M` on at least two elements (`n ≥ 2`) is
+minor-reconstructible: whether `N ≅ M` whenever `N` is a matroid on `E(M)` with
+`N \ e ≅ M \ e` and `N / e ≅ M / e` for every element `e` (the `n ≥ 2` restriction rules out trivial singleton counterexamples). The counterexample starts from two non-isomorphic rank-4 sparse paving matroids `M₁` and `M₂` on `Fin 8` whose non-bases are
 
-- **Refutation of Oxley Problem 15.4.3 (`oxley_15_4_3_refuted`):** Explicit non-isomorphic rank-4 sparse paving matroids $M_1, N$ on $8$ elements ($63$ bases, $7$ non-bases) satisfying $M_1 \setminus \{e\} \cong N \setminus \{e\}$ and $M_1 / \{e\} \cong N / \{e\}$ for every $e \in \operatorname{Fin} 8$.
-- **Sparse paving foundations (`IsSparsePaving.exchangeProperty`, `IsSparsePaving.iso_preserves_hasOnePtFourCycle`):** General basis exchange for sparse paving families over arbitrary finite ground sets and the $1$-point $4$-cycle isomorphism invariant separating $M_1$ (no $4$-cycle) from $M_2$ (contains a $4$-cycle).
-- **Geometric representability contrast (`paper_prop1_representability`):** $M_1$ is representable over $\mathbb{Q}$ and every characteristic-$0$ field via $8$ explicit integer points in $\mathbb{Z}^3$ lying on $7$ affine planes ($\det_4 = 0$ across all $70$ quadruples precisely on $\mathcal{H}_1$), whereas $M_2$ is non-representable over every field of any characteristic.
-- **Structural bounds, truncation, Greenwell (1971), and ERC (`paper_prop2_rank2_trunc_erc`):** Minor-reconstructibility on $n \ge 2$ elements for rank $\le 2$, corank $\le 2$, or matroids with a loop or coloop; truncation invariance of aligned minor decks (rank $\ge 2$, $n \ge 2$); a self-contained proof of Greenwell's 1971 theorem; and the unconditional reduction showing rank-$3$ minor-reconstructibility implies Harary's Edge Reconstruction Conjecture for finite simple graphs without isolated vertices and with $\ge 4$ edges (plus combined vertex+edge reconstructibility for $\ge 2$ edges).
-- **Exact minimality $n = 8$ and three $n = 8$ failing pairs (`paper_prop3_min_size_and_n8_pairs`, `all_matroids_le_7_minor_reconstructible`, `oxley_15_4_3_min_ground_size_eq_8`):** All-rank minor-reconstructibility for every finite matroid on $2 \le n \le 7$ elements, certifying $n = 8$ as the exact minimum counterexample size ($n \ge 2$), together with all three rank-$4$ pairs $(M_1, M_2)$, point-transitive $(A, B)$, and $(C, D)$ ($6$ pairwise non-isomorphic matroids, $|\operatorname{Aut}| = 1, 4, 32, 8, 3, 3$, uniform $U_{3,8}$ truncations, and duality involution).
+- `H₁ = {0123, 0145, 0246, 1247, 1356, 3467, 2357}` and
+- `H₂ = {0123, 0145, 0246, 1247, 1356, 3467, 0357}`.
 
-## Verification
+These two matroids do not match at the identical label `e` (for instance `M₁ \ {0}` and `M₂ \ {0}` have different numbers of bases), but they share an aligned minor deck under the permutation `sPerm : 0↦5, 1↦1, 2↦0, 3↦4, 4↦3, 5↦7, 6↦6, 7↦2` (`HasAlignedDeck M₁ M₂ sPerm`, proved in Proposition 6). In the same-label existential theorem `MatroidReconst.oxley_15_4_3_refuted`, the witnesses are `M₁` and the relabeled copy `N = M₂.mapEquiv sPerm.symm`, which satisfy `M₁ \ {e} ≅ N \ {e}` and `M₁ / {e} ≅ N / {e}` at every label `e ∈ Fin 8` while remaining non-isomorphic.
 
-```sh
-lake build Challenge Solution
+## Scope and Trust Boundary
+
+This package proves 20 compared theorems in `Solution.lean` and the audited `MatroidReconst` library (`zero sorry` outside `Challenge.lean`, `zero native_decide`,
+standard axioms `propext`, `Classical.choice`, `Quot.sound` only; `Challenge.lean` intentionally holds the Palomar Comparator `sorry` placeholders), covering all 6 of the 6 main
+results of the companion paper unconditionally:
+
+- **Theorem 1** (`oxley_15_4_3_refuted`): the counterexample pair, with all 16 deletion and
+  contraction cards matched and the two matroids non-isomorphic.
+- **Lemmas 2 and 3** (`IsSparsePaving.exchangeProperty`,
+  `IsSparsePaving.iso_preserves_hasOnePtFourCycle`): sparse paving basis exchange and the
+  one-point 4-cycle isomorphism invariant.
+- **Proposition 4** (`paper_prop1_representability`): `M₁` is representable over every field of
+  characteristic 0 by 8 explicit integer points; `M₂` is representable over no field.
+- **Proposition 5** (`paper_prop2_rank2_trunc_erc`): rank or corank at most 2 and loops or
+  coloops force minor-reconstructibility; truncation preserves aligned decks; Greenwell's
+  theorem (1971); rank-3 minor reconstruction implies Harary's Edge Reconstruction Conjecture
+  for graphs with no isolated vertices and at least 4 edges.
+- **Proposition 6** (`paper_prop3_min_size_and_n8_pairs`): every matroid on 2 to 7 elements is
+  minor-reconstructible, and three explicit failing pairs on 8 elements are pairwise
+  non-isomorphic with automorphism orders 1, 4, 32, 8, 3 and 3.
+
+Matroids in the main theorems are Mathlib `Matroid` values with full ground set `Set.univ`. Matroid isomorphism (`MatroidIso`) is a bundled bijection of ground sets `M.E ≃ N.E` preserving independence, because Mathlib does not yet ship bundled matroid isomorphisms. The aligned minor-deck predicate `HasAlignedDeck M N s` quantifies over every ambient label `e : α` under a bijection `s : α ≃ β` of ambient types (`M \ {e} ≅ N \ {s e}` and `M / {e} ≅ N / {s e}`); this coincides with the ground-set aligned minor deck on full-ground presentations (`M.E = Set.univ`, `N.E = Set.univ`), while the unrestricted duality conjunct in Proposition 6 states equivalence for arbitrary `M : Matroid α`, `N : Matroid β` under this ambient-label predicate (where deleting an ambient label outside `M.E` leaves `M` unchanged). The companion paper's
+Proposition 8 (reported external computer censuses: uniqueness of the three aligned-deck failing pairs among all 1,724 matroids on 8 elements, the 170 failing pairs among all 383,172 matroids on 9 elements, and zero failures among rank-3 matroids on 3 to 12 elements)
+and its open rank-3 Conjecture 7 are outside this package: on 8 elements the package proves
+that the three explicit pairs fail, not that they are the only failing pairs.
+
+## Build and Check
+
+```bash
+lake build
 ```
 
-Secondary Proposition 8 (large-scale exhaustive uniqueness counts on $n = 8 \dots 12$) remains externally certified outside Lean, and Conjecture 7 (rank-$3$ minor-reconstructibility) remains open. No human mathematician has yet refereed the proof.
+`Challenge.lean` states the 20 compared theorems (12 substantive theorems and 8 structure/definition-field proof obligations required by `Challenge.lean`: `IsSparsePaving.exchangeProperty`, `H₁_isSparsePaving`, `H₂_isSparsePaving`, `truncate_indepAxioms`, `H_A_isSparsePaving`, `H_B_isSparsePaving`, `H_C_isSparsePaving`, and `H_D_isSparsePaving`), `Solution.lean` re-exports the
+`MatroidReconst` library that proves them, and `comparator.json` lists them for the Palomar
+Comparator. `MatroidReconst/Sanity.lean` holds hypothesis-satisfiability witnesses and definition tests.
 
 ## Prior Work and Antecedents
 
-- **D. L. Greenwell**, *"Reconstructing graphs"* ([doi:10.2307/2037710](https://doi.org/10.2307/2037710)) — Self-contained pure-kernel Lean 4 proof in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck) showing that for finite simple graphs with no isolated vertices and at least 4 edges, the edge-deleted deck determines both absence of isolated vertices and the vertex-deleted deck. Historical reference: D. L. Greenwell (1971), Proc. Amer. Math. Soc. 30, 431-433 (DOI 10.2307/2037710; Zbl 0205.28502).
-- **James Oxley**, *"Matroid Theory (2nd edition)"* ([doi:10.1093/acprof:oso/9780198566946.001.0001](https://doi.org/10.1093/acprof:oso/9780198566946.001.0001)) — Source of Problem 15.4.3 (p. 592) and March 2020 errata refining the problem to matroids on at least two elements.
-- **Thomas Brylawski**, *"Appendix of matroid cryptomorphisms"* ([doi:10.1017/CBO9780511629563.010](https://doi.org/10.1017/CBO9780511629563.010)) — Historical attribution cited in Oxley Problem 15.4.3 for raising the minor-reconstruction question (Brylawski 1986).
-- **William P. Miller**, *"On the reconstruction of matroids"* ([doi:10.1016/0012-365X(95](https://doi.org/10.1016/0012-365X(95)) — Historical statement of the Minor Reconstruction Conjecture (M3) (Miller 1997).
+- **James G. Oxley**, *Matroid Theory*, 2nd ed. (`doi:10.1093/acprof:oso/9780198566946.001.0001`), Problem 15.4.3, p. 592, and March 2020 errata — States Problem 15.4.3: are all matroids minor-reconstructible? The errata restrict it to matroids with at least two elements.
+- **Thomas Brylawski**, *"Constructions"*, in *Theory of Matroids* (`doi:10.1017/cbo9780511629563.010`) — Raises the minor reconstruction question recorded by Oxley as Problem 15.4.3.
+- **Wendy P. Miller**, *"Techniques in matroid reconstruction"* (`doi:10.1016/0012-365x(95)00227-n`) — States the expected affirmative answer as the Minor Reconstruction Conjecture.
+- **D. L. Greenwell**, *"Reconstructing graphs"* (`doi:10.2307/2037710`) — Proves that the edge-deleted deck of a graph with no isolated vertices and at least 4 edges determines its vertex-deleted deck; proved again in Lean within `paper_prop2_rank2_trunc_erc`.
+- **Frank Harary**, *"On the reconstruction of a graph from a collection of subgraphs"* (1964, `zbmath:0161.43404`) — Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply.
+
+## Provenance and Review Status
+
+Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+Independent mechanical Lean checking and automated editorial review are performed through the
+Palomar submission pipeline.
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.

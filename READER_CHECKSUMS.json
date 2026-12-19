@@ -1,0 +1,937 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`. In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "c89586de277b18e8363370dc47562add3bf53ee91f481f7767d29aaf265755f1",
+      "source_lines": 514,
+      "reader_sha256": "c89586de277b18e8363370dc47562add3bf53ee91f481f7767d29aaf265755f1",
+      "reader_lines": 514,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e6ff6f5679924e11f24df4c886765621f0f7fd9443f1d431e93301dab6fd6863",
+      "dossier_code_sha256": "0810a6ab9e474d924b86e70d16a2eee5cbfc9b04f8311b335ccea0d3763ef59b",
+      "dossier_doc_slots": [
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/MaxLean.lean",
+      "source_sha256": "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
+      "source_lines": 105,
+      "reader_sha256": "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
+      "reader_lines": 105,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "815bb72fe82066a13c67b8d1190d99bacb8adc768ad7cf6e5de0cd6d11d2b622",
+      "dossier_code_sha256": "064e69c81fdaf67d7b38f98a58c4a6d6baeb79076a2440faaa6cd463e6013513",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/MaxLeanPairs.lean",
+      "source_sha256": "4f17d922a4b64d259f54a3cc863d0868f9444bd7a6a88a1c26724a1f48ba3af9",
+      "source_lines": 1215,
+      "reader_sha256": "4f17d922a4b64d259f54a3cc863d0868f9444bd7a6a88a1c26724a1f48ba3af9",
+      "reader_lines": 1215,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3ae3a25041f46a6250796fa8d7decec094598db6c64d4334beaf429dd7e33c1f",
+      "dossier_code_sha256": "191056175ca034430027db7ff915d86e46044f6ed96f76ccee8eecb529a56315",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "mod_doc"
+        ],
+        [
+          533,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "mod_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          547,
+          false,
+          "decl_doc"
+        ],
+        [
+          619,
+          false,
+          "decl_doc"
+        ],
+        [
+          628,
+          false,
+          "decl_doc"
+        ],
+        [
+          637,
+          false,
+          "decl_doc"
+        ],
+        [
+          647,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          688,
+          false,
+          "decl_doc"
+        ],
+        [
+          691,
+          false,
+          "decl_doc"
+        ],
+        [
+          700,
+          false,
+          "decl_doc"
+        ],
+        [
+          743,
+          false,
+          "mod_doc"
+        ],
+        [
+          851,
+          false,
+          "decl_doc"
+        ],
+        [
+          910,
+          false,
+          "mod_doc"
+        ],
+        [
+          910,
+          false,
+          "decl_doc"
+        ],
+        [
+          934,
+          false,
+          "mod_doc"
+        ],
+        [
+          934,
+          false,
+          "decl_doc"
+        ],
+        [
+          970,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          995,
+          false,
+          "mod_doc"
+        ],
+        [
+          995,
+          false,
+          "decl_doc"
+        ],
+        [
+          1006,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/MaxLeanStruct.lean",
+      "source_sha256": "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
+      "source_lines": 1219,
+      "reader_sha256": "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
+      "reader_lines": 1219,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8aeb0e56326357c3fa2197571a6f5889447e2d945be9684938eb40aaf15b14dd",
+      "dossier_code_sha256": "cff592811a00a8977ef923b2de87af8211f05541115233d6ee60ec63a9031839",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "mod_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "mod_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          492,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          736,
+          false,
+          "decl_doc"
+        ],
+        [
+          821,
+          false,
+          "decl_doc"
+        ],
+        [
+          830,
+          false,
+          "mod_doc"
+        ],
+        [
+          830,
+          false,
+          "decl_doc"
+        ],
+        [
+          899,
+          false,
+          "decl_doc"
+        ],
+        [
+          917,
+          false,
+          "decl_doc"
+        ],
+        [
+          947,
+          false,
+          "decl_doc"
+        ],
+        [
+          955,
+          false,
+          "decl_doc"
+        ],
+        [
+          972,
+          false,
+          "decl_doc"
+        ],
+        [
+          981,
+          false,
+          "decl_doc"
+        ],
+        [
+          1017,
+          false,
+          "decl_doc"
+        ],
+        [
+          1034,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/PaperDraft2.lean",
+      "source_sha256": "4d98ab258211695f2fa8b5bfd765db06509c859e8be783d8b38a4d3b6e11be2c",
+      "source_lines": 203,
+      "reader_sha256": "4d98ab258211695f2fa8b5bfd765db06509c859e8be783d8b38a4d3b6e11be2c",
+      "reader_lines": 203,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4abf8285f66bb557656fcacd46dd4d447b046fd14c7cb567b30476e9602abd9e",
+      "dossier_code_sha256": "697e5740ba73db4a5f0317bcfef564ba240831239b6f2c3dcc92024790b103d2",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/Sanity.lean",
+      "source_sha256": "acb2eb859590732f7c542563883e8e5d679db64cd031599bf327a0d0c509357c",
+      "source_lines": 273,
+      "reader_sha256": "acb2eb859590732f7c542563883e8e5d679db64cd031599bf327a0d0c509357c",
+      "reader_lines": 273,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "033251ef2abf39d15eaf0f1384a0280ed46de778b583fd54f8c573845a6e98fa",
+      "dossier_code_sha256": "8eb8c79489b129c7ad10a588d07a786965c0923938419feb146130fac481eb6f",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          74,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          118,
+          false,
+          "mod_doc"
+        ],
+        [
+          135,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/Verify.lean",
+      "source_sha256": "7695cb4de6af9a7d800a748579382e45ef4c5063c9e70e38bde7aba685dd3dc8",
+      "source_lines": 266,
+      "reader_sha256": "7695cb4de6af9a7d800a748579382e45ef4c5063c9e70e38bde7aba685dd3dc8",
+      "reader_lines": 266,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f44be459442d21216f7cc919cbf6f429a6451acbacfd86a097b4c30ba0e6fa21",
+      "dossier_code_sha256": "0abd91e13bf80b3d31dc49a9d83aeda6ba743c2f678a5519d099955ee5f5a104",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/fidelity.json",
+      "source_sha256": "8786723d7978c5a7b7bc01a55a1adc123b5a3c8d3023fdd274de17f9836bd65a",
+      "source_lines": 432,
+      "reader_sha256": "0b4c34d33ec3a9ef2953e240fbba1a05e8afd6548e7901dea8fc2c9ddd5a452f",
+      "reader_lines": 358,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "MatroidReconst/receipt.json",
+      "source_sha256": "46bf09043bc4fd01322605eee54d29011995fa33a83ed1d2b6483f95eec487d4",
+      "source_lines": 3994,
+      "reader_sha256": "8a6b233268a0048ba93a40b55d236becabc2a081077049457b8b87de5e02aefc",
+      "reader_lines": 3568,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "f7c804881c33197ccac452e6c77edf961ad3f83265a5a2f9e4a428d8d50e51f9",
+      "source_lines": 69,
+      "reader_sha256": "73880578741adac164322d9dc4b218ded01297b975bb4b79da32878aedd012d4",
+      "reader_lines": 71,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "dd6f43c17624348415c13463deb0b96322fbf5429641fbdab8e471a21b9bfaac",
+      "source_lines": 160,
+      "reader_sha256": "76cd394d058ef8f29fb1e18040d740d8d0296282e3d4f75cce9042d4c64f7703",
+      "reader_lines": 160,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

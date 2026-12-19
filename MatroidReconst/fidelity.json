@@ -1,0 +1,358 @@
+{
+  "schema_version": 2,
+  "target": "MatroidReconst",
+  "spec_module": "Challenge",
+  "sources_sha256": "32e8846c25fd27e4932c0d3e94c2f8d635d0aeab0583633c9fd9c21a08ff7803",
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "thm_main",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "There exist two matroids `M` and `N` on the 8-element ground set `{0, ..., 7}` such that `M \\ e ≅ N \\ e` and `M / e ≅ N / e` for every element `e`, yet `M` and `N` are not isomorphic. Hence Oxley's Problem 15.4.3 (\"Are all matroids on at least two elements minor-reconstructible?\" per the March 2020 errata) has answer no.",
+      "lean_theorem": "MatroidReconst.oxley_15_4_3_refuted",
+      "lean_statement_sha256": "25bc18f8ba396cbb8ece39b7748a4e1446f1215c3ba83a2e51e1b61614bd014f",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "lem_sparse_paving",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite set `α`, integer `r ≥ 0` and sparse paving family `H` of `r`-subsets of `α`, the `r`-subsets of `α` outside `H` satisfy the matroid basis exchange axiom, so they are the bases of a matroid `M(H)` on `α`.",
+      "lean_theorem": "MatroidReconst.IsSparsePaving.exchangeProperty",
+      "lean_statement_sha256": "358fd1b7d2b43a05f06dd7f68c1789fed5d8106c9c0f06161fe9db91dcec95fc",
+      "nonvacuous_witness": "MatroidReconst.exchangeProperty_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "lem_four_cycle",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "If `H₁` and `H₂` are sparse paving families of `r`-subsets of a finite set `α` and `M(H₁) ≅ M(H₂)`, then `H₁` has a one-point 4-cycle if and only if `H₂` does.",
+      "lean_theorem": "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle",
+      "lean_statement_sha256": "24d000f742187ee845e73ba59f153111ac60c055f5a0755758acbd839f4ebfe6",
+      "nonvacuous_witness": "MatroidReconst.iso_preserves_hasOnePtFourCycle_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_representability",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "`M₁` is representable over `ℚ`, and for every field `F` of characteristic 0 the lifted points `(1, p_e)` represent `M₁` over `F`; a 4-subset `i₀ < i₁ < i₂ < i₃` of the lifted points has determinant 0 exactly when `{i₀, i₁, i₂, i₃} ∈ H₁`, and the 7 members of `H₁` lie on the 7 affine planes `z = 0`, `y = 0`, `x = 0`, `3x + 2y + 3z = 6`, `2x + y + z = 4`, `x + y + z = 3` and `2x + z = 2` (in the order 0123, 0145, 0246, 1247, 1356, 2357, 3467). By contrast, `M₂` is not representable over any field.",
+      "lean_theorem": "MatroidReconst.paper_prop1_representability",
+      "lean_statement_sha256": "6e25aa8e0a6dff37a03ba90187d121f6d73b97b6a5d14db842e1619b6d0d973a",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_rank2_trunc_erc",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "1. Every finite matroid on `n ≥ 2` elements of rank at most 2, of corank at most 2, or containing a loop or a coloop is minor-reconstructible.\n2. If `M` and `N` on ground sets of size `n ≥ 2` share an aligned minor deck under `s` and `M` has rank at least 2, then their truncations `T(M)` and `T(N)` share an aligned minor deck under the same `s`.\n3. (Greenwell 1971.) For finite simple graphs `G` and `H` where `G` has no isolated vertices and at least 4 edges, if `G` and `H` have the same edge-deleted deck then `H` has no isolated vertices and `G` and `H` have the same vertex-deleted deck.\n4. If every rank-3 matroid is minor-reconstructible, then every finite simple graph with at least 2 edges is determined up to isomorphism by its combined edge-deleted and vertex-deleted decks, and every finite simple graph with no isolated vertices and at least 4 edges is determined up to isomorphism by its edge-deleted deck (Harary's Edge Reconstruction Conjecture in that range).",
+      "lean_theorem": "MatroidReconst.paper_prop2_rank2_trunc_erc",
+      "lean_statement_sha256": "7ce266444d4e9a3c7ce3bb177bd1fe20e0257fbab0ed983da01563969774c0ec",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_census",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "1. Every matroid on `n` elements with `2 ≤ n ≤ 7` is minor-reconstructible, so `n = 8` is the minimum ground-set size of a counterexample on at least 2 elements.\n2. The six matroids `M₁, M₂, A, B, C, D` on `{0, ..., 7}` all have rank 4; `|H₁| = |H₂| = |H_C| = |H_D| = 7` and `|H_A| = |H_B| = 8`, giving 63, 63, 62, 62, 63 and 63 bases.\n3. `(M₁, M₂)` share an aligned minor deck under `s`, `(A, B)` under the identity, and `(C, D)` under `s_CD`; the six matroids are pairwise non-isomorphic.\n4. Their automorphism groups have orders 1, 4, 32, 8, 3 and 3; `A` and `B` are point-transitive; each of the six truncates to the uniform matroid `U_{3,8}` (a set is independent in the truncation exactly when it has at most 3 elements).\n5. Matroid duality preserves ambient-label aligned-deck failing pairs: for arbitrary small ambient types `α, β : Type`, arbitrary matroids `M : Matroid α` and `N : Matroid β`, and every ambient bijection `s : α ≃ β`, `(M, N)` satisfy the ambient-label predicate `HasAlignedDeck M N s` (testing every ambient label `e : α`) and are non-isomorphic if and only if the same holds for the duals `(M*, N*)`. For full-ground presentations (`M.E = Set.univ`, `N.E = Set.univ`), this coincides with the standard ground-set aligned minor deck; on proper-ground matroids (`M.E ⊂ Set.univ`), `HasAlignedDeck` tests extra ambient labels outside `M.E` as well rather than only elements of `M.E`.",
+      "lean_theorem": "MatroidReconst.paper_prop3_min_size_and_n8_pairs",
+      "lean_statement_sha256": "bf62999337333b9cb2108f59035dba1eff6ec60a9c23f72b064956c873cbef6b",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_sparse_paving_h1",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The family `H₁` is a sparse paving family of 4-subsets of `{0, ..., 7}`.",
+      "lean_theorem": "MatroidReconst.H₁_isSparsePaving",
+      "lean_statement_sha256": "c2eb7298507280dab35bce7b77c1755f1be8dfa746248dc81b76bd6b803fda00",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_sparse_paving_h2",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The family `H₂` is a sparse paving family of 4-subsets of `{0, ..., 7}`.",
+      "lean_theorem": "MatroidReconst.H₂_isSparsePaving",
+      "lean_statement_sha256": "ffc857ba95e8df61080a08422cea9a837b147690f71a119dcc3d8c1778f2f85b",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_sparse_paving_ha",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The family `H_A` is a sparse paving family of 4-subsets of `{0, ..., 7}`.",
+      "lean_theorem": "MatroidReconst.H_A_isSparsePaving",
+      "lean_statement_sha256": "104b037ac19ac3d400e38d1be2751ebd6bda70d4090371ffc6e80f4c7ec8708e",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_sparse_paving_hb",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The family `H_B` is a sparse paving family of 4-subsets of `{0, ..., 7}`.",
+      "lean_theorem": "MatroidReconst.H_B_isSparsePaving",
+      "lean_statement_sha256": "b51730257fe821288f49bcff225e2a4a659a148a46e20fb9b13df2d31872ab3c",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_sparse_paving_hc",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The family `H_C` is a sparse paving family of 4-subsets of `{0, ..., 7}`.",
+      "lean_theorem": "MatroidReconst.H_C_isSparsePaving",
+      "lean_statement_sha256": "f9fecc47e37a9f8502721648ca0bbefc00aa1bf73adb7e1fbf8bc3dcb4f523b7",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_sparse_paving_hd",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The family `H_D` is a sparse paving family of 4-subsets of `{0, ..., 7}`.",
+      "lean_theorem": "MatroidReconst.H_D_isSparsePaving",
+      "lean_statement_sha256": "1e8ef3393ad1e7fab2a64211140dc744ec23e01f7a458e11e99bf6673252f53c",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_rank_m1",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The sparse paving matroid `M₁` has rank 4.",
+      "lean_theorem": "MatroidReconst.M₁_eRank",
+      "lean_statement_sha256": "e31d7df80e8e942231179235e829b7d9aa8b08b6b2a1ebe6d135f9d2acee2690",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_rank_m2",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The sparse paving matroid `M₂` has rank 4.",
+      "lean_theorem": "MatroidReconst.M₂_eRank",
+      "lean_statement_sha256": "518c55f1780959829cee8e61a5f89c96e146bd1bb09182a464197208dd6a23fc",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_rank_a",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The sparse paving matroid `A` has rank 4.",
+      "lean_theorem": "MatroidReconst.matroidA_eRank",
+      "lean_statement_sha256": "a73fe1478e48dfb2673d8564704629aa875764b7ff731b02c5038d4ae0843d97",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_rank_b",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The sparse paving matroid `B` has rank 4.",
+      "lean_theorem": "MatroidReconst.matroidB_eRank",
+      "lean_statement_sha256": "d97cf8ce86dec4903b4c30c54902c578fff45f179e4a83a28215e07746892719",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_rank_c",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The sparse paving matroid `C` has rank 4.",
+      "lean_theorem": "MatroidReconst.matroidC_eRank",
+      "lean_statement_sha256": "911b2c2f45362f9fc30b6dc9abe801233043526070e0c793e237fbb6dcf93e35",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_rank_d",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The sparse paving matroid `D` has rank 4.",
+      "lean_theorem": "MatroidReconst.matroidD_eRank",
+      "lean_statement_sha256": "dd1113c1661d60a3f8f4a9b2ce5ef24f0a53dde9cfd1ca0f20f04eb434871978",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_rank_recovery",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "If matroids `M` and `N` on finite ground sets with at least 2 elements share an aligned minor deck, then `M` and `N` have the same rank.",
+      "lean_theorem": "MatroidReconst.HasAlignedDeck.eRank_eq",
+      "lean_statement_sha256": "24db3246ded35b0fcea39d4f92abbe31107d1f1800eba846bc1ce31025ae9ecd",
+      "nonvacuous_witness": "MatroidReconst.eRank_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "sup_truncation_axioms",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every matroid `M` on a finite ambient type `α` (not required to have full ground) with rank at least 1, the two non-trivial truncation independence obligations hold for the family of `M`-independent sets of size strictly below the rank of `M`: the empty set has size strictly below the rank of `M`, and any non-maximal member `I` of this family can be augmented from any maximal member `J` by some `e ∈ J \\ I` so that `I ∪ {e}` remains `M`-independent with size strictly below the rank of `M` (hereditary closure, empty-set independence, existence of maximal extensions, and ground containment are combined separately in the `truncate` matroid construction).",
+      "lean_theorem": "MatroidReconst.truncate_indepAxioms",
+      "lean_statement_sha256": "310a0468d81a08a7ae1cbff88f43c39c4dab42b82ebb6a046e9212c9709beeba",
+      "nonvacuous_witness": "MatroidReconst.truncate_indepAxioms_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "MatroidReconst.paper_prop3_min_size_and_n8_pairs",
+      "justification": "Each automorphism is a permutation of eight ground labels with a proof-valued preservation property. Proof irrelevance makes the type inject into a finite permutation type, so Nat.card counts ordinary automorphisms. Each asserted order is positive. The encard tests use subsets of Fin 8. The unrestricted duality conjunct uses neither operation."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MatroidReconst.truncate",
+      "justification": "Fintype α bounds every subset size and the rank of every matroid on α, including matroids with proper ground. Set.encard < M.eRank therefore compares finite sizes. Positive rank admits ∅, and at rank one ∅ is the sole independent set of the truncation."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MatroidReconst.truncate_indepAxioms",
+      "justification": "The empty set, I and insert e I are all subsets of the finite ambient type. Their extended cardinalities and the matroid rank are finite. The rank premise makes the empty inequality true. At rank one augmentation has no nonmaximal input, as required; rank-four examples do have such inputs."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MatroidReconst.det4",
+      "justification": "Every operand of subtraction is in R with a CommRing instance. The sign pattern is the cofactor expansion. Fin 4 numerals index the coordinates only. The compared determinant uses integer columns, and det4_eq_matrix_det identifies the formula with the matrix determinant. No natural-number subtraction or division occurs."
+    }
+  ],
+  "definitions": [
+    {
+      "name": "MatroidReconst.H_A"
+    },
+    {
+      "name": "MatroidReconst.H_B"
+    },
+    {
+      "name": "MatroidReconst.H_C"
+    },
+    {
+      "name": "MatroidReconst.H_D"
+    },
+    {
+      "name": "MatroidReconst.HasAlignedDeck"
+    },
+    {
+      "name": "MatroidReconst.HasOnePtFourCycle"
+    },
+    {
+      "name": "MatroidReconst.HasSameEdgeDeck"
+    },
+    {
+      "name": "MatroidReconst.HasSameVertexDeck"
+    },
+    {
+      "name": "MatroidReconst.H₁"
+    },
+    {
+      "name": "MatroidReconst.H₂"
+    },
+    {
+      "name": "MatroidReconst.IsPointTransitive"
+    },
+    {
+      "name": "MatroidReconst.IsRepresentableOver"
+    },
+    {
+      "name": "MatroidReconst.IsSparsePaving"
+    },
+    {
+      "name": "MatroidReconst.IsVectorRep"
+    },
+    {
+      "name": "MatroidReconst.MatroidIso"
+    },
+    {
+      "name": "MatroidReconst.M₁"
+    },
+    {
+      "name": "MatroidReconst.M₂"
+    },
+    {
+      "name": "MatroidReconst.NoIsolatedVertices"
+    },
+    {
+      "name": "MatroidReconst.Rank3MinorReconstructible"
+    },
+    {
+      "name": "MatroidReconst.det4"
+    },
+    {
+      "name": "MatroidReconst.lut8"
+    },
+    {
+      "name": "MatroidReconst.m1PointZ"
+    },
+    {
+      "name": "MatroidReconst.m1Vec"
+    },
+    {
+      "name": "MatroidReconst.m1VecZ"
+    },
+    {
+      "name": "MatroidReconst.matroidA"
+    },
+    {
+      "name": "MatroidReconst.matroidB"
+    },
+    {
+      "name": "MatroidReconst.matroidC"
+    },
+    {
+      "name": "MatroidReconst.matroidD"
+    },
+    {
+      "name": "MatroidReconst.mkPerm8"
+    },
+    {
+      "name": "MatroidReconst.quad"
+    },
+    {
+      "name": "MatroidReconst.sCD"
+    },
+    {
+      "name": "MatroidReconst.sPerm"
+    },
+    {
+      "name": "MatroidReconst.sparsePavingMatroid"
+    },
+    {
+      "name": "MatroidReconst.truncate"
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "shipped_source_files": 16
+}

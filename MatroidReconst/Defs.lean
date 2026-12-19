@@ -72,7 +72,7 @@ def trans (e₁ : M ≃i N) (e₂ : N ≃i P) : M ≃i P where
     simp [Set.image_image]
 
 /-- A matroid isomorphism `e : M ≃i N` is equivalent to `M.mapSetEquiv e.toEquiv = N`. -/
-theorem mapSetEquiv_eq (e : MatroidIso M N) : M.mapSetEquiv e.toEquiv = N := by
+theorem mapSetEquiv_eq (e : M ≃i N) : M.mapSetEquiv e.toEquiv = N := by
   refine Matroid.ext_indep (by simp) fun I hI => ?_
   rw [Matroid.mapSetEquiv.ground] at hI
   rw [Matroid.mapSetEquiv_indep_iff, and_iff_left hI]
@@ -136,7 +136,7 @@ private theorem isBase_mp (e : M ≃i N) (B : Set M.E)
   simp
 
 /-- A matroid isomorphism preserves bases. -/
-theorem isBase_iff (e : MatroidIso M N) (B : Set M.E) :
+theorem isBase_iff (e : M ≃i N) (B : Set M.E) :
     M.IsBase ((↑) '' B) ↔ N.IsBase ((↑) '' (e.toEquiv '' B)) := by
   refine ⟨isBase_mp e B, fun h => ?_⟩
   have hrev := isBase_mp e.symm (e.toEquiv '' B) h
@@ -224,7 +224,7 @@ def toEquivUniv (e : M ≃i N) (hM : M.E = Set.univ) (hN : N.E = Set.univ) : α 
     change (e.toEquiv (e.toEquiv.symm ⟨b, hN.symm ▸ Set.mem_univ b⟩)).1 = b
     simp
 
-theorem toEquivUniv_isBase_iff (e : MatroidIso M N) (hM : M.E = Set.univ) (hN : N.E = Set.univ)
+theorem toEquivUniv_isBase_iff (e : M ≃i N) (hM : M.E = Set.univ) (hN : N.E = Set.univ)
     (B : Set α) :
     M.IsBase B ↔ N.IsBase ((e.toEquivUniv hM hN) '' B) := by
   let B₀ : Set M.E := (Subtype.val : M.E → α) ⁻¹' B
@@ -311,16 +311,17 @@ theorem mapEquiv_contractElem {α β : Type*} (M : Matroid α) (f : α ≃ β) (
 
 /-- A family `H` of `r`-subsets of a finite ground type `α` satisfies the **sparse paving**
 condition if every member of `H` has cardinality `r`, any two distinct members of `H`
-intersect in at most `r - 2` elements, and at least one `r`-subset of `α` lies outside `H`. -/
+satisfy `(h₁ ∩ h₂).card + 2 ≤ r` (equivalently `|h₁ ∩ h₂| ≤ r - 2` in `ℤ`, forcing
+`|H| ≤ 1` when `r < 2` without `ℕ`-subtraction truncation), and at least one `r`-subset of `α`
+lies outside `H`. -/
 structure IsSparsePaving {α : Type*} [Fintype α] [DecidableEq α]
     (r : ℕ) (H : Finset (Finset α)) : Prop where
   card_eq : ∀ h ∈ H, h.card = r
-  inter_le : ∀ h₁ ∈ H, ∀ h₂ ∈ H, h₁ ≠ h₂ → (h₁ ∩ h₂).card ≤ r - 2
+  inter_le : ∀ h₁ ∈ H, ∀ h₂ ∈ H, h₁ ≠ h₂ → (h₁ ∩ h₂).card + 2 ≤ r
   exists_base : ∃ B : Finset α, B.card = r ∧ B ∉ H
 
-namespace IsSparsePaving
 /-- The basis exchange property holds for the `r`-subsets outside any sparse paving family `H`. -/
-theorem exchangeProperty {α : Type*} [Fintype α] [DecidableEq α]
+theorem IsSparsePaving.exchangeProperty {α : Type*} [Fintype α] [DecidableEq α]
     {r : ℕ} {H : Finset (Finset α)} (hSP : IsSparsePaving r H) :
     Matroid.ExchangeProperty (fun B : Set α => ∃ F : Finset α, (F : Set α) = B ∧ F.card = r ∧ F ∉ H) := by
   rintro X Y ⟨B₁, rfl, hB₁card, hB₁H⟩ ⟨B₂, rfl, hB₂card, hB₂H⟩ x ⟨hxB₁, hxB₂⟩
@@ -403,21 +404,10 @@ theorem exchangeProperty {α : Type*} [Fintype α] [DecidableEq α]
           have := Finset.card_le_card hinter_sub
           rw [Finset.card_erase_of_mem hx1, hB₁card] at this
           exact this
-        have hcard_le : (C₁ ∩ C₂).card ≤ r - 2 := hSP.inter_le C₁ hC₁H C₂ hC₂in hCne
+        have hcard_le : (C₁ ∩ C₂).card + 2 ≤ r := hSP.inter_le C₁ hC₁H C₂ hC₂in hCne
         omega
       refine ⟨y₂, ⟨hy₂B₂, hy₂B₁⟩, C₂, ?_, hC₂card, hC₂H⟩
       simp [C₂, Finset.coe_insert, Finset.coe_erase]
-end IsSparsePaving
-
-/-- Maximality for finite-ground sparse paving matroids. -/
-theorem sparsePavingMatroid_maximality {α : Type*} [Fintype α] [DecidableEq α]
-    {r : ℕ} {H : Finset (Finset α)} (X : Set α)
-    (I : Set α) (hI : ∃ B, (∃ F : Finset α, (F : Set α) = B ∧ F.card = r ∧ F ∉ H) ∧ I ⊆ B)
-    (hIX : I ⊆ X) :
-    ∃ J, I ⊆ J ∧ Maximal (fun K => (∃ B, (∃ F : Finset α, (F : Set α) = B ∧ F.card = r ∧ F ∉ H) ∧ K ⊆ B) ∧ K ⊆ X) J := by
-  have hfin : {K : Set α | (∃ B, (∃ F : Finset α, (F : Set α) = B ∧ F.card = r ∧ F ∉ H) ∧ K ⊆ B) ∧ K ⊆ X}.Finite :=
-    Set.toFinite _
-  exact hfin.exists_le_maximal ⟨hI, hIX⟩
 
 /-- The **Sparse Paving Matroid** `sparsePavingMatroid hSP : Matroid α` associated to a
 sparse paving family `H` of `r`-subsets on a finite type `α`. Its ground set is `Set.univ`
@@ -432,7 +422,9 @@ def sparsePavingMatroid {α : Type*} [Fintype α] [DecidableEq α]
     let ⟨B, hcard, hH⟩ := hSP.exists_base
     ⟨(B : Set α), B, rfl, hcard, hH⟩
   isBase_exchange := hSP.exchangeProperty
-  maximality X _ I hI hIX := sparsePavingMatroid_maximality (r := r) (H := H) X I hI hIX
+  maximality X _ I hI hIX :=
+    (Set.toFinite {K : Set α | (∃ B, (∃ F : Finset α, (F : Set α) = B ∧ F.card = r ∧ F ∉ H)
+      ∧ K ⊆ B) ∧ K ⊆ X}).exists_le_maximal ⟨hI, hIX⟩
   subset_ground _ _ := Set.subset_univ _
 
 section SparsePavingAPI
@@ -678,11 +670,10 @@ instance instDecidableHasOnePtFourCycle {α : Type*} [DecidableEq α] (H : Finse
   unfold HasOnePtFourCycle
   infer_instance
 
-namespace IsSparsePaving
 /-- Any matroid isomorphism between two sparse paving matroids of the same rank `r`
 carries `H₁` onto `H₂` via an ambient bijection `f : α ≃ α` and hence preserves
 `HasOnePtFourCycle`. -/
-theorem iso_preserves_hasOnePtFourCycle
+theorem IsSparsePaving.iso_preserves_hasOnePtFourCycle
     {H₁ H₂ : Finset (Finset α)} (h₁ : IsSparsePaving r H₁) (h₂ : IsSparsePaving r H₂)
     (e : MatroidIso (sparsePavingMatroid h₁) (sparsePavingMatroid h₂)) :
     HasOnePtFourCycle H₁ ↔ HasOnePtFourCycle H₂ := by
@@ -737,7 +728,6 @@ theorem iso_preserves_hasOnePtFourCycle
       ?_, ?_, ?_, ?_⟩ <;>
       rwa [← Finset.image_inter _ _ f.symm.injective,
         Finset.card_image_of_injective _ f.symm.injective]
-end IsSparsePaving
 
 end SparsePavingAPI
 

@@ -102,10 +102,9 @@ private theorem iso_edgeFinset_card {U V : Type*} [Fintype U] [Fintype V]
 
 /-- Number of spanning subgraphs `S ≤ G` isomorphic to `K`. -/
 noncomputable def spanSubCount {U V : Type*} [Fintype V]
-    (K : SimpleGraph U) (G : SimpleGraph V) : ℕ :=
-  let _ : DecidableEq V := Classical.decEq V
-  let _ : DecidablePred (fun S : SimpleGraph V => S ≤ G ∧ Nonempty (S ≃g K)) := Classical.decPred _
-  (Finset.univ.filter (fun S : SimpleGraph V => S ≤ G ∧ Nonempty (S ≃g K))).card
+    (K : SimpleGraph U) (G : SimpleGraph V) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun S : SimpleGraph V => S ≤ G ∧ Nonempty (S ≃g K))).card
 
 /-- `spanSubCount K G` equals the cardinality of the classical filter `{S ≤ G | S ≃g K}`. -/
 private theorem spanSubCount_eq_card_filter {U V : Type*} [Fintype V]
@@ -120,13 +119,14 @@ private theorem spanSubCount_eq_card_filter {U V : Type*} [Fintype V]
   · intro S hS
     have hU : ∀ inst : Fintype (SimpleGraph V), S ∈ @Finset.univ (SimpleGraph V) inst :=
       fun _ => Finset.mem_univ S
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hS
     rw [Finset.mem_filter]
-    exact ⟨hU _, (hP S).mpr hS⟩
+    exact ⟨hU _, (hP S).mpr (Finset.mem_filter.mp hS).2⟩
   · intro S hS
+    have hU : ∀ inst : Fintype (SimpleGraph V), S ∈ @Finset.univ (SimpleGraph V) inst :=
+      fun _ => Finset.mem_univ S
     refine ⟨S, ?_, rfl⟩
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hS ⊢
-    exact (hP S).mp hS
+    rw [Finset.mem_filter]
+    exact ⟨hU _, (hP S).mp (Finset.mem_filter.mp hS).2⟩
 
 /-- `spanSubCount K G` is invariant under graph isomorphism `G ≃g G'`. -/
 theorem spanSubCount_iso_eq {U V W : Type*} [Fintype V] [Fintype W]

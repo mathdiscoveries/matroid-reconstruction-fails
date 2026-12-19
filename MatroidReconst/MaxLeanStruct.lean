@@ -30,9 +30,12 @@ Unconditional pure-kernel Lean 4 formalization of Proposition 2, Parts 1 and 2
    every finite matroid on `n ≥ 2` elements of rank `≤ 2` or corank `≤ 2` is
    minor-reconstructible.
 5. **Truncation and Truncation Invariance of Aligned Decks (Proposition 2, Part 2)**:
-   `truncate M hr` defines the truncation of any finite-ground matroid of rank `≥ 1`, commutes
-   canonically with deletion/contraction (depending only on loop/coloop status), and preserves
-   aligned minor decks under the same bijection `s`.
+   `truncate M hr` defines the truncation of any finite-ground matroid of rank `≥ 1`; deletion
+   (coloop or non-coloop) and loop contraction hold for rank `≥ 1`, whereas commutation with
+   nonloop contraction (`truncate_contractElem_of_not_isLoop`) requires rank `≥ 2` (since
+   contracting a nonloop in rank `1` leaves rank `0`, where `truncate` is undefined), and the
+   compared deck-invariance theorem (`HasAlignedDeck.truncate`) preserves aligned minor decks under
+   the same bijection `s` assuming rank `≥ 2` on full ground sets of size `≥ 2`.
 -/
 
 @[expose] public section
@@ -48,7 +51,7 @@ namespace MatroidIso
 variable {α β : Type*} {M : Matroid α} {N : Matroid β}
 
 /-- Matroid isomorphisms preserve `eRank`. -/
-theorem eRank_eq (e : MatroidIso M N) : M.eRank = N.eRank := by
+theorem eRank_eq (e : M ≃i N) : M.eRank = N.eRank := by
   obtain ⟨B, hB⟩ := M.exists_isBase
   have hBE : B ⊆ M.E := hB.subset_ground
   let B₀ : Set M.E := (Subtype.val : M.E → α) ⁻¹' B
@@ -109,7 +112,7 @@ def dual (e : M ≃i N) : M✶ ≃i N✶ :=
     exact e.isBase_iff B'ᶜ
 
 /-- Matroid isomorphisms preserve loops. -/
-theorem isLoop_iff (e : MatroidIso M N) (x : M.E) : M.IsLoop x.1 ↔ N.IsLoop (e.toEquiv x).1 := by
+theorem isLoop_iff (e : M ≃i N) (x : M.E) : M.IsLoop x.1 ↔ N.IsLoop (e.toEquiv x).1 := by
   have h1 : M.IsLoop x.1 ↔ ¬ M.Indep ((↑) '' ({x} : Set M.E)) := by
     rw [Set.image_singleton, Matroid.singleton_not_indep x.2]
   have h2 : N.IsLoop (e.toEquiv x).1 ↔ ¬ N.Indep ((↑) '' (e.toEquiv '' ({x} : Set M.E))) := by
@@ -117,7 +120,7 @@ theorem isLoop_iff (e : MatroidIso M N) (x : M.E) : M.IsLoop x.1 ↔ N.IsLoop (e
   rw [h1, h2, e.indep_iff' {x}]
 
 /-- Matroid isomorphisms preserve the `encard` of the set of loops. -/
-theorem loops_encard_eq (e : MatroidIso M N) : M.loops.encard = N.loops.encard := by
+theorem loops_encard_eq (e : M ≃i N) : M.loops.encard = N.loops.encard := by
   let L₁ : Set M.E := {x : M.E | M.IsLoop x.1}
   let L₂ : Set N.E := {y : N.E | N.IsLoop y.1}
   have hM : ((↑) '' L₁ : Set α) = M.loops := by
@@ -149,15 +152,16 @@ end MatroidIso
 
 /-! ## 2. Aligned Minor Decks and Rank / Loop / Coloop Recovery -/
 
-/-- Two matroids `M : Matroid α` and `N : Matroid β` have the same **aligned minor deck** under a
-bijection `s : α ≃ β` (Oxley Problem 15.4.3) if for every `e : α`, both `M ＼ {e} ≃i N ＼ {s e}`
-and `M ／ {e} ≃i N ／ {s e}` hold. -/
+/-- Two matroids `M : Matroid α` and `N : Matroid β` have the same **ambient-label aligned minor
+deck** under an ambient-type bijection `s : α ≃ β` if for every ambient label `e : α`, both
+`M ＼ {e} ≃i N ＼ {s e}` and `M ／ {e} ≃i N ／ {s e}` hold. For full-ground presentations
+(`M.E = Set.univ`, `N.E = Set.univ`), this coincides with the ground-set aligned minor deck of
+Oxley Problem 15.4.3; on proper-ground matroids it also tests ambient labels outside `M.E`. -/
 def HasAlignedDeck {α β : Type*} (M : Matroid α) (N : Matroid β) (s : α ≃ β) : Prop :=
   ∀ e : α, Nonempty ((M ＼ {e}) ≃i (N ＼ {s e})) ∧ Nonempty ((M ／ {e}) ≃i (N ／ {s e}))
 
-namespace HasAlignedDeck
 /-- Aligned minor decks are preserved under matroid duality (with the same bijection `s`). -/
-theorem dual {α β : Type*} {M : Matroid α} {N : Matroid β} {s : α ≃ β}
+theorem HasAlignedDeck.dual {α β : Type*} {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (h : HasAlignedDeck M N s) : HasAlignedDeck M✶ N✶ s := by
   intro e
   obtain ⟨⟨hd⟩, ⟨hc⟩⟩ := h e
@@ -166,7 +170,6 @@ theorem dual {α β : Type*} {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     exact hc.dual
   · rw [← Matroid.dual_delete, ← Matroid.dual_delete]
     exact hd.dual
-end HasAlignedDeck
 
 section SingleElemRanks
 
@@ -293,10 +296,9 @@ theorem eRank_eq_card_of_forall_isColoop [Fintype α] (M : Matroid α)
 
 end SingleElemRanks
 
-namespace HasAlignedDeck
 /-- **General Rank Recovery**: if `M` and `N` on finite ground sets of size `≥ 2` share an aligned
 minor deck under `s`, then `M.eRank = N.eRank`. -/
-theorem eRank_eq {α β : Type*} [Fintype α] [Fintype β]
+theorem HasAlignedDeck.eRank_eq {α β : Type*} [Fintype α] [Fintype β]
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hdeck : HasAlignedDeck M N s) : M.eRank = N.eRank := by
@@ -394,11 +396,9 @@ theorem eRank_eq {α β : Type*} [Fintype α] [Fintype β]
       have hde0 := hD_eq e₀
       rcases hM_val with ⟨hMr, hMd⟩ | ⟨hMr, hMd⟩ <;>
         rcases hN_val with ⟨hNr, hNd⟩ | ⟨hNr, hNd⟩ <;> omega
-end HasAlignedDeck
 
-namespace HasAlignedDeck
 /-- **Loop Recovery**: under an aligned minor deck on `n ≥ 2` elements, `s` preserves loops. -/
-theorem isLoop_iff {α β : Type*} [Fintype α] [Fintype β]
+theorem HasAlignedDeck.isLoop_iff {α β : Type*} [Fintype α] [Fintype β]
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hdeck : HasAlignedDeck M N s) (e : α) : M.IsLoop e ↔ N.IsLoop (s e) := by
@@ -428,17 +428,14 @@ theorem isLoop_iff {α β : Type*} [Fintype α] [Fintype β]
     · obtain ⟨B, hB⟩ := N.exists_isBase
       exact absurd ((Matroid.isColoop_iff_forall_mem_isBase.mp hCo2) hB) (hL2.notMem_of_indep hB.indep)
     · exact absurd hL2 hnotL2
-end HasAlignedDeck
 
-namespace HasAlignedDeck
 /-- **Coloop Recovery**: under an aligned minor deck on `n ≥ 2` elements, `s` preserves coloops. -/
-theorem isColoop_iff {α β : Type*} [Fintype α] [Fintype β]
+theorem HasAlignedDeck.isColoop_iff {α β : Type*} [Fintype α] [Fintype β]
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hdeck : HasAlignedDeck M N s) (e : α) : M.IsColoop e ↔ N.IsColoop (s e) := by
   rw [← Matroid.dual_isLoop_iff_isColoop, ← Matroid.dual_isLoop_iff_isColoop]
   exact hdeck.dual.isLoop_iff (by simp [hM]) (by simp [hN]) hn e
-end HasAlignedDeck
 
 /-! ## 3. Loop and Coloop Minor-Reconstructibility -/
 
@@ -448,7 +445,7 @@ theorem minor_reconstructible_of_exists_isLoop {α β : Type*} [Fintype α] [Fin
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hdeck : HasAlignedDeck M N s) (hloop : ∃ e : α, M.IsLoop e) :
-    Nonempty (MatroidIso M N) := by
+    Nonempty (M ≃i N) := by
   rcases hloop with ⟨e₀, he₀⟩
   have hse₀ : N.IsLoop (s e₀) := (hdeck.isLoop_iff hM hN hn e₀).mp he₀
   obtain ⟨φ⟩ := (hdeck e₀).1
@@ -552,7 +549,7 @@ theorem minor_reconstructible_of_exists_isColoop {α β : Type*} [Fintype α] [F
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hdeck : HasAlignedDeck M N s) (hcol : ∃ e : α, M.IsColoop e) :
-    Nonempty (MatroidIso M N) := by
+    Nonempty (M ≃i N) := by
   have hloop : ∃ e : α, M✶.IsLoop e := by
     rcases hcol with ⟨e, he⟩; exact ⟨e, he.dual_isLoop⟩
   obtain ⟨φ⟩ := minor_reconstructible_of_exists_isLoop (by simp [hM]) (by simp [hN]) hn
@@ -855,7 +852,7 @@ theorem minor_reconstructible_of_eRank_le_two {α β : Type*} [Fintype α] [Fint
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hr : M.eRank ≤ 2) (hdeck : HasAlignedDeck M N s) :
-    Nonempty (MatroidIso M N) := by
+    Nonempty (M ≃i N) := by
   classical
   have hReq : M.eRank = N.eRank := hdeck.eRank_eq hM hN hn
   have hrNat : M.eRank.toNat ≤ 2 := by
@@ -944,92 +941,84 @@ theorem minor_reconstructible_of_corank_le_two {α β : Type*} [Fintype α] [Fin
     {M : Matroid α} {N : Matroid β} {s : α ≃ β}
     (hM : M.E = Set.univ) (hN : N.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hcr : M✶.eRank ≤ 2) (hdeck : HasAlignedDeck M N s) :
-    Nonempty (MatroidIso M N) := by
+    Nonempty (M ≃i N) := by
   obtain ⟨φ⟩ := minor_reconstructible_of_eRank_le_two (by simp [hM]) (by simp [hN]) hn hcr
     hdeck.dual
   exact ⟨by rw [← Matroid.dual_dual M, ← Matroid.dual_dual N]; exact φ.dual⟩
 
 /-! ## 5. Truncation and Truncation Invariance of Aligned Decks (Proposition 2, Part 2) -/
 
-theorem one_le_two_enat : (1 : ℕ∞) ≤ 2 := by decide
-
-theorem truncate_indep_empty {α : Type*} [Fintype α] (M : Matroid α) (hr : 1 ≤ M.eRank) :
-    M.Indep ∅ ∧ (∅ : Set α).encard < M.eRank :=
-  ⟨M.empty_indep, by
-    rw [Set.encard_empty]
-    exact lt_of_lt_of_le (by decide : (0 : ℕ∞) < 1) hr⟩
-
-theorem truncate_indep_aug {α : Type*} [Fintype α] (M : Matroid α)
-    (I J : Set α) (hI : M.Indep I ∧ I.encard < M.eRank)
-    (hInotMax : ¬ Maximal (fun K => M.Indep K ∧ K.encard < M.eRank) I)
-    (hJmax : Maximal (fun K => M.Indep K ∧ K.encard < M.eRank) J) :
-    ∃ e ∈ J \ I, M.Indep (insert e I) ∧ (insert e I).encard < M.eRank := by
-      have hcard_lt : I.encard < J.encard := by
-        have hJ_rank : J.encard + 1 = M.eRank := by
-          obtain ⟨B, hB, hJB⟩ := hJmax.1.1.exists_isBase_superset
-          have hJlt : J.encard < B.encard := by
-            rw [hB.encard_eq_eRank]; exact hJmax.1.2
-          have hJ_le : J.encard + 1 ≤ B.encard := Order.add_one_le_of_lt hJlt
-          by_contra hne
-          have hlt2 : J.encard + 1 < B.encard := lt_of_le_of_ne hJ_le (by rwa [hB.encard_eq_eRank])
-          obtain ⟨e, heB, heJ⟩ : ∃ e, e ∈ B ∧ e ∉ J := by
-            by_contra h
-            push Not at h
-            exact not_lt_of_ge (Set.encard_le_encard h) hJlt
-          have hins_ind : M.Indep (insert e J) :=
-            hB.indep.subset (Set.insert_subset heB hJB)
-          have hins_card : (insert e J).encard < M.eRank := by
-            rw [Set.encard_insert_of_notMem heJ, ← hB.encard_eq_eRank]
-            exact hlt2
-          have hsub : insert e J ⊆ J := hJmax.2 ⟨hins_ind, hins_card⟩ (Set.subset_insert e J)
-          exact heJ (hsub (Set.mem_insert e J))
-        have hI_lt_max : I.encard + 1 < M.eRank := by
-          by_contra hge
-          apply hInotMax
-          refine ⟨hI, fun K hK hIK => ?_⟩
-          have hI_le : M.eRank ≤ I.encard + 1 := not_lt.mp hge
-          have hK_le : K.encard ≤ I.encard := by
-            have hK1 : K.encard + 1 ≤ M.eRank := Order.add_one_le_of_lt hK.2
-            have hK2 : K.encard + 1 ≤ I.encard + 1 := le_trans hK1 hI_le
-            have hIfin : I.encard ≠ ⊤ := (Set.toFinite I).encard_lt_top.ne
-            have hKfin : K.encard ≠ ⊤ := (Set.toFinite K).encard_lt_top.ne
-            rw [← ENat.natCast_toNat hKfin, ← ENat.natCast_toNat hIfin] at hK2 ⊢
-            exact_mod_cast (show K.encard.toNat ≤ I.encard.toNat by
-              have : K.encard.toNat + 1 ≤ I.encard.toNat + 1 := by exact_mod_cast hK2
-              omega)
-          have hEq : I = K := by
-            have hIf : I.Finite := Set.toFinite I
-            have hKf : K.Finite := Set.toFinite K
-            have hsubF : hIf.toFinset ⊆ hKf.toFinset := by
-              intro x hx; exact hKf.mem_toFinset.mpr (hIK (hIf.mem_toFinset.mp hx))
-            have hcardF : hKf.toFinset.card ≤ hIf.toFinset.card := by
-              have h1 : (hIf.toFinset : Set α) = I := hIf.coe_toFinset
-              have h2 : (hKf.toFinset : Set α) = K := hKf.coe_toFinset
-              have hle' : ((hKf.toFinset.card : ℕ) : ℕ∞) ≤ ((hIf.toFinset.card : ℕ) : ℕ∞) := by
-                rw [← Set.encard_coe_eq_coe_finsetCard, ← Set.encard_coe_eq_coe_finsetCard, h1, h2]
-                exact hK_le
-              exact_mod_cast hle'
-            have hFinEq : hIf.toFinset = hKf.toFinset :=
-              Finset.eq_of_subset_of_card_le hsubF hcardF
-            rw [← hIf.coe_toFinset, ← hKf.coe_toFinset, hFinEq]
-          exact hEq.symm.subset
+/-- The independence axioms of the truncation `truncate M hr`: the empty set is small enough,
+and the small independent sets of `M` (those of cardinality `< M.eRank`) satisfy augmentation. -/
+theorem truncate_indepAxioms {α : Type*} [Fintype α] (M : Matroid α) (hr : 1 ≤ M.eRank) :
+    (∅ : Set α).encard < M.eRank ∧
+    ∀ ⦃I J : Set α⦄, (M.Indep I ∧ I.encard < M.eRank) →
+      ¬ Maximal (fun K => M.Indep K ∧ K.encard < M.eRank) I →
+      Maximal (fun K => M.Indep K ∧ K.encard < M.eRank) J →
+      ∃ e ∈ J \ I, M.Indep (insert e I) ∧ (insert e I).encard < M.eRank := by
+  refine ⟨?_, fun I J hI hInotMax hJmax => ?_⟩
+  · rw [Set.encard_empty]
+    exact lt_of_lt_of_le (by decide : (0 : ℕ∞) < 1) hr
+  have hcard_lt : I.encard < J.encard := by
+    have hJ_rank : J.encard + 1 = M.eRank := by
+      obtain ⟨B, hB, hJB⟩ := hJmax.1.1.exists_isBase_superset
+      have hJlt : J.encard < B.encard := by
+        rw [hB.encard_eq_eRank]; exact hJmax.1.2
+      have hJ_le : J.encard + 1 ≤ B.encard := Order.add_one_le_of_lt hJlt
+      by_contra hne
+      have hlt2 : J.encard + 1 < B.encard := lt_of_le_of_ne hJ_le (by rwa [hB.encard_eq_eRank])
+      obtain ⟨e, heB, heJ⟩ : ∃ e, e ∈ B ∧ e ∉ J := by
+        by_contra h
+        push Not at h
+        exact not_lt_of_ge (Set.encard_le_encard h) hJlt
+      have hins_ind : M.Indep (insert e J) :=
+        hB.indep.subset (Set.insert_subset heB hJB)
+      have hins_card : (insert e J).encard < M.eRank := by
+        rw [Set.encard_insert_of_notMem heJ, ← hB.encard_eq_eRank]
+        exact hlt2
+      have hsub : insert e J ⊆ J := hJmax.2 ⟨hins_ind, hins_card⟩ (Set.subset_insert e J)
+      exact heJ (hsub (Set.mem_insert e J))
+    have hI_lt_max : I.encard + 1 < M.eRank := by
+      by_contra hge
+      apply hInotMax
+      refine ⟨hI, fun K hK hIK => ?_⟩
+      have hI_le : M.eRank ≤ I.encard + 1 := not_lt.mp hge
+      have hK_le : K.encard ≤ I.encard := by
+        have hK1 : K.encard + 1 ≤ M.eRank := Order.add_one_le_of_lt hK.2
+        have hK2 : K.encard + 1 ≤ I.encard + 1 := le_trans hK1 hI_le
         have hIfin : I.encard ≠ ⊤ := (Set.toFinite I).encard_lt_top.ne
-        have hJfin : J.encard ≠ ⊤ := (Set.toFinite J).encard_lt_top.ne
-        rw [← hJ_rank] at hI_lt_max
-        rw [← ENat.natCast_toNat hIfin, ← ENat.natCast_toNat hJfin] at hI_lt_max ⊢
-        exact_mod_cast (show I.encard.toNat < J.encard.toNat by
-          have : I.encard.toNat + 1 < J.encard.toNat + 1 := by exact_mod_cast hI_lt_max
+        have hKfin : K.encard ≠ ⊤ := (Set.toFinite K).encard_lt_top.ne
+        rw [← ENat.natCast_toNat hKfin, ← ENat.natCast_toNat hIfin] at hK2 ⊢
+        exact_mod_cast (show K.encard.toNat ≤ I.encard.toNat by
+          have : K.encard.toNat + 1 ≤ I.encard.toNat + 1 := by exact_mod_cast hK2
           omega)
-      obtain ⟨e, heJI, hins⟩ := hI.1.exists_insert_of_encard_lt hJmax.1.1 hcard_lt
-      refine ⟨e, heJI, hins, ?_⟩
-      rw [Set.encard_insert_of_notMem heJI.2]
-      exact lt_of_le_of_lt (Order.add_one_le_of_lt hcard_lt) hJmax.1.2
-
-theorem truncate_indep_maximal {α : Type*} [Fintype α] (M : Matroid α)
-    (X : Set α) (I : Set α) (hI : M.Indep I ∧ I.encard < M.eRank) (hIX : I ⊆ X) :
-    ∃ J, I ⊆ J ∧ Maximal (fun K => (M.Indep K ∧ K.encard < M.eRank) ∧ K ⊆ X) J := by
-  have hfin : {K : Set α | (M.Indep K ∧ K.encard < M.eRank) ∧ K ⊆ X}.Finite := Set.toFinite _
-  exact hfin.exists_le_maximal ⟨hI, hIX⟩
+      have hEq : I = K := by
+        have hIf : I.Finite := Set.toFinite I
+        have hKf : K.Finite := Set.toFinite K
+        have hsubF : hIf.toFinset ⊆ hKf.toFinset := by
+          intro x hx; exact hKf.mem_toFinset.mpr (hIK (hIf.mem_toFinset.mp hx))
+        have hcardF : hKf.toFinset.card ≤ hIf.toFinset.card := by
+          have h1 : (hIf.toFinset : Set α) = I := hIf.coe_toFinset
+          have h2 : (hKf.toFinset : Set α) = K := hKf.coe_toFinset
+          have hle' : ((hKf.toFinset.card : ℕ) : ℕ∞) ≤ ((hIf.toFinset.card : ℕ) : ℕ∞) := by
+            rw [← Set.encard_coe_eq_coe_finsetCard, ← Set.encard_coe_eq_coe_finsetCard, h1, h2]
+            exact hK_le
+          exact_mod_cast hle'
+        have hFinEq : hIf.toFinset = hKf.toFinset :=
+          Finset.eq_of_subset_of_card_le hsubF hcardF
+        rw [← hIf.coe_toFinset, ← hKf.coe_toFinset, hFinEq]
+      exact hEq.symm.subset
+    have hIfin : I.encard ≠ ⊤ := (Set.toFinite I).encard_lt_top.ne
+    have hJfin : J.encard ≠ ⊤ := (Set.toFinite J).encard_lt_top.ne
+    rw [← hJ_rank] at hI_lt_max
+    rw [← ENat.natCast_toNat hIfin, ← ENat.natCast_toNat hJfin] at hI_lt_max ⊢
+    exact_mod_cast (show I.encard.toNat < J.encard.toNat by
+      have : I.encard.toNat + 1 < J.encard.toNat + 1 := by exact_mod_cast hI_lt_max
+      omega)
+  obtain ⟨e, heJI, hins⟩ := hI.1.exists_insert_of_encard_lt hJmax.1.1 hcard_lt
+  refine ⟨e, heJI, hins, ?_⟩
+  rw [Set.encard_insert_of_notMem heJI.2]
+  exact lt_of_le_of_lt (Order.add_one_le_of_lt hcard_lt) hJmax.1.2
 
 /-- The **truncation** `truncate M hr : Matroid α` of a matroid `M` on a finite type `α` with
 `1 ≤ M.eRank`: its ground set is `M.E` and its independent sets are the independent sets of `M`
@@ -1038,11 +1027,13 @@ def truncate {α : Type*} [Fintype α] (M : Matroid α) (hr : 1 ≤ M.eRank) : M
   (IndepMatroid.mk
     (E := M.E)
     (Indep := fun I => M.Indep I ∧ I.encard < M.eRank)
-    (indep_empty := truncate_indep_empty M hr)
+    (indep_empty := ⟨M.empty_indep, (truncate_indepAxioms M hr).1⟩)
     (indep_subset := fun _ _ hI hJI =>
       ⟨hI.1.subset hJI, lt_of_le_of_lt (Set.encard_le_encard hJI) hI.2⟩)
-    (indep_aug := truncate_indep_aug M)
-    (indep_maximal := fun X _ I hI hIX => truncate_indep_maximal M X I hI hIX)
+    (indep_aug := (truncate_indepAxioms M hr).2)
+    (indep_maximal := fun X _ I hI hIX =>
+      (Set.toFinite {K : Set α | (M.Indep K ∧ K.encard < M.eRank) ∧ K ⊆ X}).exists_le_maximal
+        ⟨hI, hIX⟩)
     (subset_ground := fun _ hI => hI.1.subset_ground)).matroid
 
 @[simp]
@@ -1183,21 +1174,20 @@ theorem truncate_contractElem_of_isLoop {α : Type*} [Fintype α]
   rw [hEq]
   exact truncate_deleteElem_of_not_isColoop M hr hnotCol
 
-namespace HasAlignedDeck
 /-- **Truncation Invariance of Aligned Minor Decks (Proposition 2, Part 2)**:
 If `M₁` and `M₂` on finite ground sets of size `≥ 2` and rank `≥ 2` have aligned minor decks under
 `s`, then their truncations `truncate M₁` and `truncate M₂` have aligned minor decks under the
 **same** bijection `s`. -/
-theorem truncate {α β : Type*} [Fintype α] [Fintype β]
+theorem HasAlignedDeck.truncate {α β : Type*} [Fintype α] [Fintype β]
     {M₁ : Matroid α} {M₂ : Matroid β} {s : α ≃ β}
     (hM₁ : M₁.E = Set.univ) (hM₂ : M₂.E = Set.univ) (hn : 2 ≤ Fintype.card α)
     (hr : 2 ≤ M₁.eRank) (hdeck : HasAlignedDeck M₁ M₂ s) :
     HasAlignedDeck
-      (MatroidReconst.truncate M₁ (le_trans one_le_two_enat hr))
+      (MatroidReconst.truncate M₁ (le_trans (by decide : (1 : ℕ∞) ≤ 2) hr))
       (MatroidReconst.truncate M₂ (hdeck.eRank_eq hM₁ hM₂ hn ▸
-        le_trans one_le_two_enat hr)) s := by
+        le_trans (by decide : (1 : ℕ∞) ≤ 2) hr)) s := by
   intro e
-  have hr1 : 1 ≤ M₁.eRank := le_trans one_le_two_enat hr
+  have hr1 : 1 ≤ M₁.eRank := le_trans (by decide : (1 : ℕ∞) ≤ 2) hr
   have hReq : M₁.eRank = M₂.eRank := hdeck.eRank_eq hM₁ hM₂ hn
   have hrM₂ : 2 ≤ M₂.eRank := hReq ▸ hr
   have hr2 : 1 ≤ M₂.eRank := hReq ▸ hr1
@@ -1225,6 +1215,5 @@ theorem truncate {α β : Type*} [Fintype α] [Fintype β]
       have h2 := truncate_contractElem_of_not_isLoop M₂ hrM₂ (hM₂ ▸ Set.mem_univ (s e)) hloop2
       rw [h1, h2]
       exact ⟨hc.truncate _⟩
-end HasAlignedDeck
 
 end MatroidReconst

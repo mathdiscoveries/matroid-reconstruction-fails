@@ -7,13 +7,14 @@ module
 
 public import MatroidReconst.Defs
 public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fin.VecNotation
 
 import Mathlib.Tactic
 
 /-!
 # The 8-Element Counterexample to Oxley Problem 15.4.3 (`MatroidReconst.Counterexample`)
 
-Unconditional Lean 4 formalization of discovery `R14-5-1`: two non-isomorphic rank-4
+Unconditional Lean 4 formalization: two non-isomorphic rank-4
 sparse paving matroids `M₁` and `M₂` on `Fin 8` (each with 63 bases and 7 circuit-hyperplanes),
 together with the deck-aligning relabeling `N := M₂.mapEquiv sPerm.symm`, proving:
 
@@ -35,19 +36,16 @@ open Set Matroid
 
 /-! ## 1. The Two 7-Element Non-Basis Families on `Fin 8` -/
 
-/-- Proof-constant-free constructor for elements of `Fin 8`. -/
-def f8 (k : ℕ) : Fin 8 := ⟨k % 8, Nat.mod_lt k (Nat.zero_lt_succ 7)⟩
-
 /-- Helper constructor for a 4-element subset of `Fin 8`. -/
 abbrev quad (a b c d : Fin 8) : Finset (Fin 8) := {a, b, c, d}
 
-/-- The 7 circuit-hyperplanes (4-element non-bases) of `M₁` from `pair.out`:
+/-- The 7 circuit-hyperplanes (4-element non-bases) of `M₁`:
 `0123, 0145, 0246, 1247, 1356, 3467, 2357`. -/
 def H₁ : Finset (Finset (Fin 8)) :=
   { quad 0 1 2 3, quad 0 1 4 5, quad 0 2 4 6, quad 1 2 4 7,
     quad 1 3 5 6, quad 3 4 6 7, quad 2 3 5 7 }
 
-/-- The 7 circuit-hyperplanes (4-element non-bases) of `M₂` from `pair.out`:
+/-- The 7 circuit-hyperplanes (4-element non-bases) of `M₂`:
 `0123, 0145, 0246, 1247, 1356, 3467, 0357`. -/
 def H₂ : Finset (Finset (Fin 8)) :=
   { quad 0 1 2 3, quad 0 1 4 5, quad 0 2 4 6, quad 1 2 4 7,
@@ -205,13 +203,11 @@ def lut8 (v0 v1 v2 v3 v4 v5 v6 v7 : Fin 8) : Fin 8 → Fin 8
   | ⟨6, _⟩ => v6
   | ⟨7, _⟩ => v7
 
-theorem sPerm_left : ∀ x : Fin 8, lut8 2 1 7 4 3 0 6 5 (lut8 5 1 0 4 3 7 6 2 x) = x := by decide
-theorem sPerm_right : ∀ x : Fin 8, lut8 5 1 0 4 3 7 6 2 (lut8 2 1 7 4 3 0 6 5 x) = x := by decide
-
-/-- The deck-aligning permutation `s : Fin 8 ≃ Fin 8` from `deck.out`:
+/-- The deck-aligning permutation `s : Fin 8 ≃ Fin 8`:
 `0↦5, 1↦1, 2↦0, 3↦4, 4↦3, 5↦7, 6↦6, 7↦2`. -/
 def sPerm : Equiv.Perm (Fin 8) :=
-  mkPerm8 (lut8 5 1 0 4 3 7 6 2) (lut8 2 1 7 4 3 0 6 5) sPerm_left sPerm_right
+  mkPerm8 (lut8 5 1 0 4 3 7 6 2) (lut8 2 1 7 4 3 0 6 5) (of_decide_eq_true rfl)
+    (of_decide_eq_true rfl)
 
 /-- The relabeled copy `N := M₂.mapEquiv sPerm.symm`, aligning the cards of every element
 `e : Fin 8` of `M₁` with the cards of the same element `e` of `N`. -/
@@ -294,13 +290,13 @@ theorem not_hasOnePtFourCycle_H₁ : ¬ HasOnePtFourCycle H₁ := by
   exact hno ia ib ic id hne_ac hne_bd h1 h2 h3 h4
 
 /-- `M₁` and `M₂` are NOT isomorphic. -/
-theorem M₁_not_iso_M₂ : ¬ Nonempty (MatroidIso M₁ M₂) := by
+theorem M₁_not_iso_M₂ : ¬ Nonempty (M₁ ≃i M₂) := by
   rintro ⟨e⟩
   have hiff := H₁_isSparsePaving.iso_preserves_hasOnePtFourCycle H₂_isSparsePaving e
   exact not_hasOnePtFourCycle_H₁ (hiff.mpr hasOnePtFourCycle_H₂)
 
 /-- `M₁` and `N` are NOT isomorphic. -/
-theorem M₁_not_iso_N : ¬ Nonempty (MatroidIso M₁ N) := by
+theorem M₁_not_iso_N : ¬ Nonempty (M₁ ≃i N) := by
   rintro ⟨e⟩
   exact M₁_not_iso_M₂ ⟨e.trans N_iso_M₂⟩
 
@@ -397,5 +393,60 @@ theorem oxley_15_4_3_refuted :
   ⟨M₁, N, M₁_ground, N_ground,
     fun e => ⟨⟨deck_deletions_iso e⟩, ⟨deck_contractions_iso e⟩⟩,
     M₁_not_iso_N⟩
+
+/-! ## 7. Shared Fixed Data for the Later Modules
+
+The circuit-hyperplane families of the four `n = 8` pair matroids, the deck-aligning
+permutation `sCD`, and the integer realization of `M₁` live here, beside `quad`,
+`lut8` and `mkPerm8`, so that every module elaborates them with the same auxiliary
+numeral proofs and matchers as a one-file statement of the results. -/
+
+/-- Circuit-hyperplanes of `matroidA` (8 non-bases, 62 bases). -/
+def H_A : Finset (Finset (Fin 8)) :=
+  { quad 0 1 2 4, quad 0 1 3 5, quad 0 2 3 6, quad 0 4 5 7,
+    quad 1 2 3 7, quad 1 4 5 6, quad 2 5 6 7, quad 3 4 6 7 }
+
+/-- Circuit-hyperplanes of `matroidB` (8 non-bases, 62 bases). -/
+def H_B : Finset (Finset (Fin 8)) :=
+  { quad 0 1 2 4, quad 0 1 3 5, quad 0 2 3 6, quad 0 5 6 7,
+    quad 1 2 3 7, quad 1 4 5 6, quad 2 4 5 7, quad 3 4 6 7 }
+
+/-- Circuit-hyperplanes of `matroidC` (7 non-bases, 63 bases). -/
+def H_C : Finset (Finset (Fin 8)) :=
+  { quad 0 1 2 4, quad 0 1 3 5, quad 0 2 3 6, quad 0 4 5 6,
+    quad 1 2 6 7, quad 1 3 4 7, quad 2 3 5 7 }
+
+/-- Circuit-hyperplanes of `matroidD` (7 non-bases, 63 bases). -/
+def H_D : Finset (Finset (Fin 8)) :=
+  { quad 0 1 2 4, quad 0 1 3 5, quad 0 2 3 6, quad 0 4 5 6,
+    quad 1 3 4 7, quad 1 5 6 7, quad 2 3 5 7 }
+
+/-- Deck-aligning permutation `sCD : Fin 8 ≃ Fin 8` for `(matroidC, matroidD)`. -/
+def sCD : Equiv.Perm (Fin 8) :=
+  mkPerm8 (lut8 0 1 3 5 2 4 6 7) (lut8 0 1 4 2 5 3 6 7) (of_decide_eq_true rfl)
+    (of_decide_eq_true rfl)
+
+/-- The 8 integer affine points in `ℤ³` from Table 2 realizing `M₁`:
+`(0,0,0), (2,0,0), (0,3,0), (1,2,0), (0,0,2), (1,0,2), (0,2,2), (2,3,-2)`. -/
+def m1PointZ : Fin 8 → Fin 3 → ℤ
+  | ⟨0, _⟩ => ![0, 0, 0]
+  | ⟨1, _⟩ => ![2, 0, 0]
+  | ⟨2, _⟩ => ![0, 3, 0]
+  | ⟨3, _⟩ => ![1, 2, 0]
+  | ⟨4, _⟩ => ![0, 0, 2]
+  | ⟨5, _⟩ => ![1, 0, 2]
+  | ⟨6, _⟩ => ![0, 2, 2]
+  | ⟨7, _⟩ => ![2, 3, -2]
+
+/-- Projective lift `(1, x, y, z) ∈ ℤ⁴` of the 8 integer points realizing `M₁`. -/
+def m1VecZ : Fin 8 → Fin 4 → ℤ
+  | ⟨0, _⟩ => ![1, 0, 0, 0]
+  | ⟨1, _⟩ => ![1, 2, 0, 0]
+  | ⟨2, _⟩ => ![1, 0, 3, 0]
+  | ⟨3, _⟩ => ![1, 1, 2, 0]
+  | ⟨4, _⟩ => ![1, 0, 0, 2]
+  | ⟨5, _⟩ => ![1, 1, 0, 2]
+  | ⟨6, _⟩ => ![1, 0, 2, 2]
+  | ⟨7, _⟩ => ![1, 2, 3, -2]
 
 end MatroidReconst

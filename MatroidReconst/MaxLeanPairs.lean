@@ -11,7 +11,7 @@ public import MatroidReconst.MaxLeanStruct
 import Mathlib.Tactic
 
 /-!
-# All Three 8-Element Counterexample Pairs, Automorphism Groups, Truncations, and Duality (`MatroidReconst.MaxLeanPairs`)
+# Three Explicit 8-Element Counterexample Pairs, Automorphism Groups, Truncations, and Duality (`MatroidReconst.MaxLeanPairs`)
 
 Unconditional pure-kernel Lean 4 formalization of the `n = 8` counterexample family and structural
 properties in Proposition 3 (`prop:census`):
@@ -22,7 +22,7 @@ properties in Proposition 3 (`prop:census`):
      obstructions complementing `HasOnePtFourCycle`);
    - `IsPointTransitive` and a sound-and-complete pure-kernel pruned backtracking counter
      `autCount8` computing exact automorphism group cardinalities on `Fin 8`.
-2. **All three 8-element aligned-deck failing pairs**:
+2. **Three explicit 8-element aligned-deck failing pairs**:
    - `(M₁, M₂)` (`|H| = 7`, 63 bases, `|Aut(M₁)| = 1`, `|Aut(M₂)| = 4`);
    - `(matroidA, matroidB)` (`|H| = 8`, 62 bases, identity deck bijection `s = id`, BOTH
      point-transitive with `|Aut(A)| = 32`, `|Aut(B)| = 8`, 1-point graphs `C₄ ⊔ C₄` vs `C₈`);
@@ -45,19 +45,17 @@ open Set Matroid
 
 /-! ## 1. General Sparse-Paving Invariants and Automorphisms -/
 
-namespace MatroidIso
 /-- Two matroid isomorphisms with the same underlying ground bijection are equal. -/
-theorem ext {α β : Type*} {M : Matroid α} {N : Matroid β}
-    {φ₁ φ₂ : MatroidIso M N} (h : φ₁.toEquiv = φ₂.toEquiv) : φ₁ = φ₂ := by
+theorem MatroidIso.ext {α β : Type*} {M : Matroid α} {N : Matroid β}
+    {φ₁ φ₂ : M ≃i N} (h : φ₁.toEquiv = φ₂.toEquiv) : φ₁ = φ₂ := by
   cases φ₁; cases φ₂; cases h; rfl
-end MatroidIso
 
 /-- Any isomorphism between two rank-`r` sparse paving matroids carries `H₁` onto `H₂`. -/
 theorem sparsePaving_iso_maps_H {α β : Type*} [Fintype α] [Fintype β]
     [DecidableEq α] [DecidableEq β] {r : ℕ}
     {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}
     (h₁ : IsSparsePaving r H₁) (h₂ : IsSparsePaving r H₂)
-    (φ : MatroidIso (sparsePavingMatroid h₁) (sparsePavingMatroid h₂)) :
+    (φ : sparsePavingMatroid h₁ ≃i sparsePavingMatroid h₂) :
     H₁.image (Finset.image (φ.toEquivUniv rfl rfl)) = H₂ := by
   let p : α ≃ β := φ.toEquivUniv rfl rfl
   have hmem : ∀ F : Finset α, F ∈ H₁ ↔ F.image p ∈ H₂ := by
@@ -139,7 +137,7 @@ theorem sparsePaving_iso_card_nonBases_eq {α β : Type*} [Fintype α] [Fintype 
     [DecidableEq α] [DecidableEq β] {r : ℕ}
     {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}
     (h₁ : IsSparsePaving r H₁) (h₂ : IsSparsePaving r H₂)
-    (φ : MatroidIso (sparsePavingMatroid h₁) (sparsePavingMatroid h₂)) :
+    (φ : sparsePavingMatroid h₁ ≃i sparsePavingMatroid h₂) :
     H₁.card = H₂.card := by
   have himg := sparsePaving_iso_maps_H h₁ h₂ φ
   rw [← himg, Finset.card_image_of_injective _
@@ -160,13 +158,12 @@ private theorem finset_image_inter_of_injective {α β : Type*} [DecidableEq α]
   · rintro ⟨⟨x₁, hx₁, rfl⟩, ⟨x₂, hx₂, hEq⟩⟩
     exact ⟨x₁, ⟨hx₁, hf hEq ▸ hx₂⟩, rfl⟩
 
-namespace IsSparsePaving
 /-- `HasIsolatedOnePtVertex` is preserved by isomorphism of rank-`r` sparse paving matroids. -/
-theorem iso_preserves_hasIsolatedOnePtVertex {α β : Type*} [Fintype α] [Fintype β]
+theorem IsSparsePaving.iso_preserves_hasIsolatedOnePtVertex {α β : Type*} [Fintype α] [Fintype β]
     [DecidableEq α] [DecidableEq β] {r : ℕ}
     {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}
     (h₁ : IsSparsePaving r H₁) (h₂ : IsSparsePaving r H₂)
-    (φ : MatroidIso (sparsePavingMatroid h₁) (sparsePavingMatroid h₂))
+    (φ : sparsePavingMatroid h₁ ≃i sparsePavingMatroid h₂)
     (hIso : HasIsolatedOnePtVertex H₁) : HasIsolatedOnePtVertex H₂ := by
   let p : α ≃ β := φ.toEquivUniv rfl rfl
   have himg : H₁.image (Finset.image p) = H₂ := sparsePaving_iso_maps_H h₁ h₂ φ
@@ -177,19 +174,17 @@ theorem iso_preserves_hasIsolatedOnePtVertex {α β : Type*} [Fintype α] [Finty
   have hne₀ : h₀ ≠ h := fun heq => hne (heq ▸ rfl)
   rw [← finset_image_inter_of_injective p.injective h h₀, Finset.card_image_of_injective _ p.injective]
   exact hdeg0 h₀ hh₀ hne₀
-end IsSparsePaving
 
 /-- A circuit-hyperplane family `H` has a vertex of degree `≥ 3` in its 1-point intersection graph. -/
 def HasOnePtDegGeThree {α : Type*} [DecidableEq α] (H : Finset (Finset α)) : Prop :=
   ∃ h ∈ H, 3 ≤ (H.filter (fun h' => h' ≠ h ∧ (h ∩ h').card = 1)).card
 
-namespace IsSparsePaving
 /-- `HasOnePtDegGeThree` is preserved by isomorphism of rank-`r` sparse paving matroids. -/
-theorem iso_preserves_hasOnePtDegGeThree {α β : Type*} [Fintype α] [Fintype β]
+theorem IsSparsePaving.iso_preserves_hasOnePtDegGeThree {α β : Type*} [Fintype α] [Fintype β]
     [DecidableEq α] [DecidableEq β] {r : ℕ}
     {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}
     (h₁ : IsSparsePaving r H₁) (h₂ : IsSparsePaving r H₂)
-    (φ : MatroidIso (sparsePavingMatroid h₁) (sparsePavingMatroid h₂))
+    (φ : sparsePavingMatroid h₁ ≃i sparsePavingMatroid h₂)
     (hDeg : HasOnePtDegGeThree H₁) : HasOnePtDegGeThree H₂ := by
   let p : α ≃ β := φ.toEquivUniv rfl rfl
   have himg : H₁.image (Finset.image p) = H₂ := sparsePaving_iso_maps_H h₁ h₂ φ
@@ -213,7 +208,6 @@ theorem iso_preserves_hasOnePtDegGeThree {α β : Type*} [Fintype α] [Fintype �
       rw [← finset_image_inter_of_injective p.injective h h', Finset.card_image_of_injective _ p.injective] at K1
       exact K1
   omega
-end IsSparsePaving
 
 /-- A matroid `M` is **point-transitive** if its automorphism group acts transitively on `M.E`. -/
 def IsPointTransitive {α : Type*} (M : Matroid α) : Prop :=
@@ -474,7 +468,7 @@ theorem sparsePaving_fin8_aut_card
     (hdeg_eq : ∀ x : Fin 8, degQs qs x = (H.filter (fun F => x ∈ F)).card)
     (hpair_eq : ∀ x y : Fin 8, pairQs qs x y = (H.filter (fun F => x ∈ F ∧ y ∈ F)).card)
     (hnd : (autList8 qs).Nodup) :
-    Nat.card (MatroidIso (sparsePavingMatroid h) (sparsePavingMatroid h)) = (autList8 qs).length := by
+    Nat.card (sparsePavingMatroid h ≃i sparsePavingMatroid h) = (autList8 qs).length := by
   classical
   have hqs_card4 : ∀ q ∈ qs, (quad q.1 q.2.1 q.2.2.1 q.2.2.2).card = 4 := by
     intro q hq
@@ -650,11 +644,11 @@ def qsM₁ : List (Fin 8 × Fin 8 × Fin 8 × Fin 8) :=
 def qsM₂ : List (Fin 8 × Fin 8 × Fin 8 × Fin 8) :=
   [(0,1,2,3),(0,1,4,5),(0,2,4,6),(1,2,4,7),(1,3,5,6),(3,4,6,7),(0,3,5,7)]
 
-theorem M₁_aut_card : Nat.card (MatroidIso M₁ M₁) = 1 :=
+theorem M₁_aut_card : Nat.card (M₁ ≃i M₁) = 1 :=
   (sparsePaving_fin8_aut_card H₁_isSparsePaving qsM₁
     (by decide) (by decide) (by decide) (by decide) (by decide)).trans (by decide)
 
-theorem M₂_aut_card : Nat.card (MatroidIso M₂ M₂) = 4 :=
+theorem M₂_aut_card : Nat.card (M₂ ≃i M₂) = 4 :=
   (sparsePaving_fin8_aut_card H₂_isSparsePaving qsM₂
     (by decide) (by decide) (by decide) (by decide) (by decide)).trans (by decide)
 
@@ -667,18 +661,6 @@ def qsA : List (Fin 8 × Fin 8 × Fin 8 × Fin 8) :=
 /-- Circuit-hyperplane family of `B` (8 non-bases, 62 bases, 1-point graph `C₈`). -/
 def qsB : List (Fin 8 × Fin 8 × Fin 8 × Fin 8) :=
   [(0,1,2,4),(0,1,3,5),(0,2,3,6),(0,5,6,7),(1,2,3,7),(1,4,5,6),(2,4,5,7),(3,4,6,7)]
-
-def H_A : Finset (Finset (Fin 8)) :=
-  { quad (f8 0) (f8 1) (f8 2) (f8 4), quad (f8 0) (f8 1) (f8 3) (f8 5),
-    quad (f8 0) (f8 2) (f8 3) (f8 6), quad (f8 0) (f8 4) (f8 5) (f8 7),
-    quad (f8 1) (f8 2) (f8 3) (f8 7), quad (f8 1) (f8 4) (f8 5) (f8 6),
-    quad (f8 2) (f8 5) (f8 6) (f8 7), quad (f8 3) (f8 4) (f8 6) (f8 7) }
-
-def H_B : Finset (Finset (Fin 8)) :=
-  { quad (f8 0) (f8 1) (f8 2) (f8 4), quad (f8 0) (f8 1) (f8 3) (f8 5),
-    quad (f8 0) (f8 2) (f8 3) (f8 6), quad (f8 0) (f8 5) (f8 6) (f8 7),
-    quad (f8 1) (f8 2) (f8 3) (f8 7), quad (f8 1) (f8 4) (f8 5) (f8 6),
-    quad (f8 2) (f8 4) (f8 5) (f8 7), quad (f8 3) (f8 4) (f8 6) (f8 7) }
 
 theorem H_A_card : H_A.card = 8 := by decide
 theorem H_B_card : H_B.card = 8 := by decide
@@ -828,7 +810,7 @@ private theorem mem_H_B_iff_exists_hbRow (h : Finset (Fin 8)) :
     · exact ⟨6, rfl⟩
     · exact ⟨7, rfl⟩
   · rintro ⟨i, rfl⟩
-    fin_cases i <;> simp [hbRow, f8]
+    fin_cases i <;> simp [hbRow]
 
 theorem not_hasOnePtFourCycle_H_B : ¬ HasOnePtFourCycle H_B := by
   rintro ⟨a, ha, b, hb, c, hc, d, hd, hprop⟩
@@ -843,7 +825,7 @@ theorem not_hasOnePtFourCycle_H_B : ¬ HasOnePtFourCycle H_B := by
   exact hCheck ia ib ic id_ hprop
 
 /-- `matroidA` and `matroidB` are non-isomorphic. -/
-theorem matroidA_not_iso_matroidB : ¬ Nonempty (MatroidIso matroidA matroidB) := fun ⟨φ⟩ =>
+theorem matroidA_not_iso_matroidB : ¬ Nonempty (matroidA ≃i matroidB) := fun ⟨φ⟩ =>
   not_hasOnePtFourCycle_H_B
     ((H_A_isSparsePaving.iso_preserves_hasOnePtFourCycle H_B_isSparsePaving φ).mp hasOnePtFourCycle_H_A)
 
@@ -899,11 +881,11 @@ theorem matroidB_pointTransitive : IsPointTransitive matroidB := by
   have hx0 : (autB_to x).symm x = 0 := (autB_to x).symm_apply_eq.mpr (h0 x).symm
   rw [hx0, h0 y]
 
-theorem matroidA_aut_card : Nat.card (MatroidIso matroidA matroidA) = 32 :=
+theorem matroidA_aut_card : Nat.card (matroidA ≃i matroidA) = 32 :=
   (sparsePaving_fin8_aut_card H_A_isSparsePaving qsA
     (by decide) (by decide) (by decide) (by decide) (by decide)).trans (by decide)
 
-theorem matroidB_aut_card : Nat.card (MatroidIso matroidB matroidB) = 8 :=
+theorem matroidB_aut_card : Nat.card (matroidB ≃i matroidB) = 8 :=
   (sparsePaving_fin8_aut_card H_B_isSparsePaving qsB
     (by decide) (by decide) (by decide) (by decide) (by decide)).trans (by decide)
 
@@ -914,18 +896,6 @@ def qsC : List (Fin 8 × Fin 8 × Fin 8 × Fin 8) :=
 
 def qsD : List (Fin 8 × Fin 8 × Fin 8 × Fin 8) :=
   [(0,1,2,4),(0,1,3,5),(0,2,3,6),(0,4,5,6),(1,3,4,7),(1,5,6,7),(2,3,5,7)]
-
-def H_C : Finset (Finset (Fin 8)) :=
-  { quad (f8 0) (f8 1) (f8 2) (f8 4), quad (f8 0) (f8 1) (f8 3) (f8 5),
-    quad (f8 0) (f8 2) (f8 3) (f8 6), quad (f8 0) (f8 4) (f8 5) (f8 6),
-    quad (f8 1) (f8 2) (f8 6) (f8 7), quad (f8 1) (f8 3) (f8 4) (f8 7),
-    quad (f8 2) (f8 3) (f8 5) (f8 7) }
-
-def H_D : Finset (Finset (Fin 8)) :=
-  { quad (f8 0) (f8 1) (f8 2) (f8 4), quad (f8 0) (f8 1) (f8 3) (f8 5),
-    quad (f8 0) (f8 2) (f8 3) (f8 6), quad (f8 0) (f8 4) (f8 5) (f8 6),
-    quad (f8 1) (f8 3) (f8 4) (f8 7), quad (f8 1) (f8 5) (f8 6) (f8 7),
-    quad (f8 2) (f8 3) (f8 5) (f8 7) }
 
 theorem H_C_card : H_C.card = 7 := by decide
 theorem H_D_card : H_D.card = 7 := by decide
@@ -1006,16 +976,6 @@ theorem H_D_exists_base_containing (e : Fin 8) :
   · exact ⟨quad 0 1 2 6, by decide⟩
   · exact ⟨quad 0 1 2 7, by decide⟩
 
-theorem sCD_left : ∀ x : Fin 8, lut8 0 1 4 2 5 3 6 7 (lut8 0 1 3 5 2 4 6 7 x) = x := by decide
-theorem sCD_right : ∀ x : Fin 8, lut8 0 1 3 5 2 4 6 7 (lut8 0 1 4 2 5 3 6 7 x) = x := by decide
-
-/-- Deck-aligning permutation `sCD : Fin 8 ≃ Fin 8` for `(matroidC, matroidD)`. -/
-def sCD : Equiv.Perm (Fin 8) :=
-  mkPerm8
-    (lut8 (f8 0) (f8 1) (f8 3) (f8 5) (f8 2) (f8 4) (f8 6) (f8 7))
-    (lut8 (f8 0) (f8 1) (f8 4) (f8 2) (f8 5) (f8 3) (f8 6) (f8 7))
-    sCD_left sCD_right
-
 def delPermCD : Fin 8 → Equiv.Perm (Fin 8)
   | ⟨0, _⟩ => mkPerm8 (lut8 0 1 3 5 6 2 4 7) (lut8 0 1 5 2 6 3 4 7) (by decide) (by decide)
   | ⟨1, _⟩ => mkPerm8 (lut8 0 1 2 3 4 5 6 7) (lut8 0 1 2 3 4 5 6 7) (by decide) (by decide)
@@ -1047,11 +1007,11 @@ theorem matroidC_matroidD_hasAlignedDeck :
       (H_C_exists_base_containing e) (H_D_exists_base_containing (sCD e)) (conPermCD e)
       (by fin_cases e <;> decide) (by fin_cases e <;> decide)⟩
 
-theorem matroidC_aut_card : Nat.card (MatroidIso matroidC matroidC) = 3 :=
+theorem matroidC_aut_card : Nat.card (matroidC ≃i matroidC) = 3 :=
   (sparsePaving_fin8_aut_card H_C_isSparsePaving qsC
     (by decide) (by decide) (by decide) (by decide) (by decide)).trans (by decide)
 
-theorem matroidD_aut_card : Nat.card (MatroidIso matroidD matroidD) = 3 :=
+theorem matroidD_aut_card : Nat.card (matroidD ≃i matroidD) = 3 :=
   (sparsePaving_fin8_aut_card H_D_isSparsePaving qsD
     (by decide) (by decide) (by decide) (by decide) (by decide)).trans (by decide)
 
@@ -1121,7 +1081,7 @@ theorem not_hasOnePtDegGeThree_H₂ : ¬ HasOnePtDegGeThree H₂ := by
   simp only [H₂, Finset.mem_insert, Finset.mem_singleton] at hh
   rcases hh with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> exact absurd h3 (by decide)
 
-theorem matroidC_not_iso_matroidD : ¬ Nonempty (MatroidIso matroidC matroidD) := fun ⟨φ⟩ =>
+theorem matroidC_not_iso_matroidD : ¬ Nonempty (matroidC ≃i matroidD) := fun ⟨φ⟩ =>
   not_hasIsolatedOnePtVertex_H_C
     (H_D_isSparsePaving.iso_preserves_hasIsolatedOnePtVertex H_C_isSparsePaving φ.symm
       hasIsolatedOnePtVertex_H_D)
@@ -1130,15 +1090,15 @@ theorem matroidC_not_iso_matroidD : ¬ Nonempty (MatroidIso matroidC matroidD) :
 
 /-- All 15 pairs among `{M₁, M₂, matroidA, matroidB, matroidC, matroidD}` are non-isomorphic. -/
 theorem six_n8_matroids_pairwise_nonIso :
-    ¬ Nonempty (MatroidIso M₁ M₂) ∧
-    ¬ Nonempty (MatroidIso M₁ matroidA) ∧ ¬ Nonempty (MatroidIso M₁ matroidB) ∧
-    ¬ Nonempty (MatroidIso M₁ matroidC) ∧ ¬ Nonempty (MatroidIso M₁ matroidD) ∧
-    ¬ Nonempty (MatroidIso M₂ matroidA) ∧ ¬ Nonempty (MatroidIso M₂ matroidB) ∧
-    ¬ Nonempty (MatroidIso M₂ matroidC) ∧ ¬ Nonempty (MatroidIso M₂ matroidD) ∧
-    ¬ Nonempty (MatroidIso matroidA matroidB) ∧
-    ¬ Nonempty (MatroidIso matroidA matroidC) ∧ ¬ Nonempty (MatroidIso matroidA matroidD) ∧
-    ¬ Nonempty (MatroidIso matroidB matroidC) ∧ ¬ Nonempty (MatroidIso matroidB matroidD) ∧
-    ¬ Nonempty (MatroidIso matroidC matroidD) := by
+    ¬ Nonempty (M₁ ≃i M₂) ∧
+    ¬ Nonempty (M₁ ≃i matroidA) ∧ ¬ Nonempty (M₁ ≃i matroidB) ∧
+    ¬ Nonempty (M₁ ≃i matroidC) ∧ ¬ Nonempty (M₁ ≃i matroidD) ∧
+    ¬ Nonempty (M₂ ≃i matroidA) ∧ ¬ Nonempty (M₂ ≃i matroidB) ∧
+    ¬ Nonempty (M₂ ≃i matroidC) ∧ ¬ Nonempty (M₂ ≃i matroidD) ∧
+    ¬ Nonempty (matroidA ≃i matroidB) ∧
+    ¬ Nonempty (matroidA ≃i matroidC) ∧ ¬ Nonempty (matroidA ≃i matroidD) ∧
+    ¬ Nonempty (matroidB ≃i matroidC) ∧ ¬ Nonempty (matroidB ≃i matroidD) ∧
+    ¬ Nonempty (matroidC ≃i matroidD) := by
   refine ⟨M₁_not_iso_M₂, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     matroidA_not_iso_matroidB, ?_, ?_, ?_, ?_, matroidC_not_iso_matroidD⟩
   · rintro ⟨φ⟩; have := sparsePaving_iso_card_nonBases_eq H₁_isSparsePaving H_A_isSparsePaving φ; rw [H₁_card, H_A_card] at this; omega
@@ -1197,16 +1157,12 @@ theorem sparsePaving_fin8_rank4_indep_of_card_le_three
     exact ⟨by rw [Finset.card_insert_of_notMem hzNot, hTcard], hzH⟩
   exact hBase.indep.subset (Finset.coe_subset.mpr (hFT.trans (Finset.subset_insert z T)))
 
-theorem sparsePaving_fin8_rank4_one_le_eRank {H : Finset (Finset (Fin 8))} (h : IsSparsePaving 4 H) :
-    1 ≤ (sparsePavingMatroid h).eRank := by
-  rw [sparsePavingMatroid_eRank]; norm_num
-
 /-- The rank-3 truncation of ANY rank-4 sparse paving matroid on `Fin 8` is literally the uniform
 matroid `U_{3,8}`: `I` is independent iff `I.encard ≤ 3`. -/
 theorem sparsePaving_fin8_rank4_truncate_uniform
     {H : Finset (Finset (Fin 8))} (h : IsSparsePaving 4 H)
     (I : Set (Fin 8)) :
-    (truncate (sparsePavingMatroid h) (sparsePaving_fin8_rank4_one_le_eRank h)).Indep I ↔
+    (truncate (sparsePavingMatroid h) (by rw [sparsePavingMatroid_eRank]; norm_num)).Indep I ↔
       I.encard ≤ 3 := by
   rw [truncate_indep_iff, sparsePavingMatroid_eRank]
   have hlt_iff : I.encard < ((4 : ℕ) : ℕ∞) ↔ I.encard ≤ 3 := by
@@ -1216,21 +1172,14 @@ theorem sparsePaving_fin8_rank4_truncate_uniform
   rw [hlt_iff]
   exact ⟨fun hI => hI.2, fun hle => ⟨sparsePaving_fin8_rank4_indep_of_card_le_three h I hle, hle⟩⟩
 
-theorem M₁_one_le_eRank : 1 ≤ M₁.eRank := sparsePaving_fin8_rank4_one_le_eRank H₁_isSparsePaving
-theorem M₂_one_le_eRank : 1 ≤ M₂.eRank := sparsePaving_fin8_rank4_one_le_eRank H₂_isSparsePaving
-theorem matroidA_one_le_eRank : 1 ≤ matroidA.eRank := sparsePaving_fin8_rank4_one_le_eRank H_A_isSparsePaving
-theorem matroidB_one_le_eRank : 1 ≤ matroidB.eRank := sparsePaving_fin8_rank4_one_le_eRank H_B_isSparsePaving
-theorem matroidC_one_le_eRank : 1 ≤ matroidC.eRank := sparsePaving_fin8_rank4_one_le_eRank H_C_isSparsePaving
-theorem matroidD_one_le_eRank : 1 ≤ matroidD.eRank := sparsePaving_fin8_rank4_one_le_eRank H_D_isSparsePaving
-
 /-- All 6 counterexample matroids on `Fin 8` have the exact same rank-3 truncation `U_{3,8}`. -/
 theorem six_n8_matroids_truncate_eq_U38 (I : Set (Fin 8)) :
-    ((truncate M₁ M₁_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-    ((truncate M₂ M₂_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-    ((truncate matroidA matroidA_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-    ((truncate matroidB matroidB_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-    ((truncate matroidC matroidC_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-    ((truncate matroidD matroidD_one_le_eRank).Indep I ↔ I.encard ≤ 3) :=
+    ((truncate M₁ (by rw [M₁_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+    ((truncate M₂ (by rw [M₂_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+    ((truncate matroidA (by rw [matroidA_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+    ((truncate matroidB (by rw [matroidB_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+    ((truncate matroidC (by rw [matroidC_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+    ((truncate matroidD (by rw [matroidD_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) :=
   ⟨sparsePaving_fin8_rank4_truncate_uniform H₁_isSparsePaving I,
    sparsePaving_fin8_rank4_truncate_uniform H₂_isSparsePaving I,
    sparsePaving_fin8_rank4_truncate_uniform H_A_isSparsePaving I,
@@ -1244,8 +1193,8 @@ theorem six_n8_matroids_truncate_eq_U38 (I : Set (Fin 8)) :
 `(M, N)` is a failing pair under `s` if and only if `(M✶, N✶)` is a failing pair under `s`. -/
 theorem failingPair_dual_iff {α β : Type*}
     {M : Matroid α} {N : Matroid β} {s : α ≃ β} :
-    (HasAlignedDeck M N s ∧ ¬ Nonempty (MatroidIso M N)) ↔
-      (HasAlignedDeck M✶ N✶ s ∧ ¬ Nonempty (MatroidIso M✶ N✶)) := by
+    (HasAlignedDeck M N s ∧ ¬ Nonempty (M ≃i N)) ↔
+      (HasAlignedDeck M✶ N✶ s ∧ ¬ Nonempty (M✶ ≃i N✶)) := by
   constructor
   · rintro ⟨hdeck, hnot⟩
     refine ⟨hdeck.dual, fun ⟨φ⟩ => hnot ⟨?_⟩⟩

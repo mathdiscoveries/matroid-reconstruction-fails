@@ -8,9 +8,9 @@ module
 public import MatroidReconst.MaxLean
 
 /-!
-# Draft 2 Headline Bundles for `matroid-reconstruction-fails` (`MatroidReconst.PaperDraft2`)
+# Headline Bundles for `matroid-reconstruction-fails` (`MatroidReconst.PaperDraft2`)
 
-Pure-kernel, 100% additive headline theorem wrappers aligning Draft 2 Propositions 1, 2, and 3
+Pure-kernel, 100% additive headline theorem wrappers aligning the companion paper's Propositions 4, 5, and 6
 one-to-one with the formal library (`MatroidReconst.MaxLean`), plus explicit basis-cardinality
 receipts (`62` for `matroidA`/`matroidB`, `63` for `matroidC`/`matroidD`).
 -/
@@ -54,7 +54,7 @@ theorem matroidD_bases_card :
     (Finset.univ.filter (fun B : Finset (Fin 8) => B.card = 4 ∧ B ∉ H_D)).card = 63 :=
   card_bases_of_fin8_quads H_D_isSparsePaving.card_eq H_D_card
 
-/-- **Draft 2 Proposition 1 (Representability Contrast)**:
+/-- **Proposition 4 (Representability Contrast)**:
 1. `M₁` is representable over `ℚ` (and every `CharZero` field `F`) via the 8 explicit integer
    points `m1PointZ` in `ℤ³` lifted to `m1Vec F`, whose coplanar quadruples (`det4 = 0`) are
    precisely the 7 non-bases `H₁` lying on the 7 explicit affine planes of Table 2.
@@ -78,7 +78,7 @@ theorem paper_prop1_representability.{u} :
    m1PointZ_seven_planes,
    fun F _ => M₂_not_representable_over_any_field F⟩
 
-/-- **Draft 2 Proposition 2 (Structural Boundaries, Truncation Invariance, and ERC Reduction)**:
+/-- **Proposition 5 (Structural Boundaries, Truncation Invariance, and ERC Reduction)**:
 1. Every finite matroid on `n ≥ 2` elements of rank `≤ 2`, corank `≤ 2`, or containing a loop or
    coloop is minor-reconstructible from its aligned minor deck.
 2. Truncation preserves aligned minor decks under the same ground bijection `s` (for rank `≥ 2`).
@@ -109,8 +109,8 @@ theorem paper_prop2_rank2_trunc_erc :
       (hM : M.E = Set.univ) (hN : N.E = Set.univ) (h2 : 2 ≤ Fintype.card α)
       (hrM : 2 ≤ M.eRank) (hdeck : HasAlignedDeck M N s),
       HasAlignedDeck
-        (truncate M (le_trans one_le_two_enat hrM))
-        (truncate N (hdeck.eRank_eq hM hN h2 ▸ le_trans one_le_two_enat hrM)) s) ∧
+        (truncate M (le_trans (by decide : (1 : ℕ∞) ≤ 2) hrM))
+        (truncate N (hdeck.eRank_eq hM hN h2 ▸ le_trans (by decide : (1 : ℕ∞) ≤ 2) hrM)) s) ∧
     (∀ {V W : Type} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
       {G : SimpleGraph V} {H : SimpleGraph W} [DecidableRel G.Adj] [DecidableRel H.Adj],
       NoIsolatedVertices G → 4 ≤ G.edgeFinset.card →
@@ -136,11 +136,11 @@ theorem paper_prop2_rank2_trunc_erc :
    by intro hR3 V W _ _ _ _ G H _ _ hnoIso hE4 hEdge
       exact rank3_reconstructible_implies_ERC hR3 hnoIso hE4 hEdge⟩
 
-/-- **Draft 2 Proposition 3 (Exact Minimality `n = 8` and Three Eight-Element Failing Pairs)**:
+/-- **Proposition 6 (Exact Minimality `n = 8` and Three Eight-Element Failing Pairs)**:
 1. Every finite matroid on `2 ≤ n ≤ 7` elements (of arbitrary rank `0 ≤ r ≤ n`) is
    minor-reconstructible from its aligned minor deck, establishing `n = 8` as the exact minimum
    ground-set cardinality of a counterexample to Oxley Problem 15.4.3.
-2. All three explicit rank-4 sparse paving pairs on `Fin 8` — `(M₁, M₂)` (63 bases, 7 non-bases),
+2. Three explicit rank-4 sparse paving pairs on `Fin 8` — `(M₁, M₂)` (63 bases, 7 non-bases),
    point-transitive `(matroidA, matroidB)` (62 bases, 8 non-bases, identity deck bijection), and
    `(matroidC, matroidD)` (63 bases, 7 non-bases) — share aligned minor decks, comprise 6 pairwise
    non-isomorphic matroids, have exact automorphism-group orders `(1, 4, 32, 8, 3, 3)`, and all
@@ -176,12 +176,12 @@ theorem paper_prop3_min_size_and_n8_pairs :
      Nat.card (MatroidIso matroidC matroidC) = 3 ∧ Nat.card (MatroidIso matroidD matroidD) = 3) ∧
     (IsPointTransitive matroidA ∧ IsPointTransitive matroidB) ∧
     (∀ I : Set (Fin 8),
-      ((truncate M₁ M₁_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-      ((truncate M₂ M₂_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-      ((truncate matroidA matroidA_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-      ((truncate matroidB matroidB_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-      ((truncate matroidC matroidC_one_le_eRank).Indep I ↔ I.encard ≤ 3) ∧
-      ((truncate matroidD matroidD_one_le_eRank).Indep I ↔ I.encard ≤ 3)) ∧
+      ((truncate M₁ (by rw [M₁_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+      ((truncate M₂ (by rw [M₂_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+      ((truncate matroidA (by rw [matroidA_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+      ((truncate matroidB (by rw [matroidB_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+      ((truncate matroidC (by rw [matroidC_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3) ∧
+      ((truncate matroidD (by rw [matroidD_eRank]; norm_num)).Indep I ↔ I.encard ≤ 3)) ∧
     (∀ {α β : Type} {M : Matroid α} {N : Matroid β} {s : α ≃ β},
       (HasAlignedDeck M N s ∧ ¬ Nonempty (MatroidIso M N)) ↔
         (HasAlignedDeck M✶ N✶ s ∧ ¬ Nonempty (MatroidIso M✶ N✶))) :=

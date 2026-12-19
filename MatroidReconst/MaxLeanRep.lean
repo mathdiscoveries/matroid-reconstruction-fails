@@ -99,17 +99,6 @@ theorem linearIndependent_fin4_iff_det4_ne_zero {F : Type*} [Field F]
 
 /-! ## 3. Explicit `ℤ³` / `ℚ` Realization of `M₁` -/
 
-/-- The 8 integer affine points in `ℤ³` from Table 2 realizing `M₁`:
-`(0,0,0), (2,0,0), (0,3,0), (1,2,0), (0,0,2), (1,0,2), (0,2,2), (2,3,-2)`. -/
-def m1PointZ : Fin 8 → Fin 3 → ℤ :=
-  ![![0, 0, 0], ![2, 0, 0], ![0, 3, 0], ![1, 2, 0],
-    ![0, 0, 2], ![1, 0, 2], ![0, 2, 2], ![2, 3, -2]]
-
-/-- Projective lift `(1, x, y, z) ∈ ℤ⁴` of the 8 integer points realizing `M₁`. -/
-def m1VecZ : Fin 8 → Fin 4 → ℤ :=
-  ![![1, 0, 0, 0], ![1, 2, 0, 0], ![1, 0, 3, 0], ![1, 1, 2, 0],
-    ![1, 0, 0, 2], ![1, 1, 0, 2], ![1, 0, 2, 2], ![1, 2, 3, -2]]
-
 /-- Cast of `m1VecZ` into any field `F`. -/
 def m1Vec (F : Type*) [Field F] (e : Fin 8) : Fin 4 → F :=
   fun i => (m1VecZ e i : F)
@@ -249,7 +238,7 @@ theorem exists_base_of_card_le_three_M₁ (F : Finset (Fin 8)) (hF : F.card ≤ 
     have hinter : T ⊆ insert e₁ T ∩ insert e₂ T :=
       Finset.subset_inter (Finset.subset_insert _ _) (Finset.subset_insert _ _)
     have hge : 3 ≤ (insert e₁ T ∩ insert e₂ T).card := hT ▸ Finset.card_le_card hinter
-    have hle : (insert e₁ T ∩ insert e₂ T).card ≤ 2 :=
+    have hle : (insert e₁ T ∩ insert e₂ T).card + 2 ≤ 4 :=
       H₁_isSparsePaving.inter_le _ h₁ _ h₂ hneSet
     omega
   obtain ⟨T, hFT, hTcard⟩ : ∃ T : Finset (Fin 8), F ⊆ T ∧ T.card = 3 :=

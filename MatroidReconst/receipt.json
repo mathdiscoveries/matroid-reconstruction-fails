@@ -1,0 +1,3568 @@
+{
+  "status": "PASS",
+  "verify_file": "MatroidReconst/Verify.lean",
+  "print_axioms_statements": 222,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 223,
+      "kind": "nat_truncating_sub",
+      "declaration": "MatroidReconst.det4",
+      "snippet": "a * (f * (k * p - l * o) - g * (j * p - l * n) + h * (j * o - k * n))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 499,
+      "kind": "junk_value_api",
+      "declaration": "MatroidReconst.paper_prop3_min_size_and_n8_pairs",
+      "api": "Nat.card",
+      "snippet": "(Nat.card (MatroidIso M₁ M₁) = 1 ∧ Nat.card (MatroidIso M₂ M₂) = 4 ∧",
+      "details": [
+        "Nat.card",
+        ".encard",
+        "Set.encard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 314,
+      "kind": "junk_value_api",
+      "declaration": "MatroidReconst.truncate",
+      "api": ".encard",
+      "snippet": "(Indep := fun I => M.Indep I ∧ I.encard < M.eRank)",
+      "details": [
+        ".encard",
+        "Set.encard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 303,
+      "kind": "junk_value_api",
+      "declaration": "MatroidReconst.truncate_indepAxioms",
+      "api": ".encard",
+      "snippet": "(∅ : Set α).encard < M.eRank ∧",
+      "details": [
+        ".encard",
+        "Set.encard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 20,
+    "exact_lean_claims": 20,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 20,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "MatroidReconst",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "MatroidReconst/Sanity.lean",
+  "source_files": 16,
+  "sources_sha256": "32e8846c25fd27e4932c0d3e94c2f8d635d0aeab0583633c9fd9c21a08ff7803",
+  "per_file_sha256": {
+    "MatroidReconst.lean": "a20131e95a05257b234fb0155997b7cb685d3451ec4a2e2bd63845d3394c7409",
+    "MatroidReconst/Counterexample.lean": "e6b354d66e5cc39bcad93fdfee2abd701092cb61fa8c60b10865007d3096ceff",
+    "MatroidReconst/Defs.lean": "8cca302e04b152926d73bcbd2d2f8e2464a0dcc1e358444b8d8cef267e9fa742",
+    "MatroidReconst/MaxLean.lean": "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
+    "MatroidReconst/MaxLeanCensus.lean": "a7d8f87815db79d9bb9e2531fb657350f8b3e32fa542610465514fd429f1e532",
+    "MatroidReconst/MaxLeanCensusData.lean": "8b9435a7e8e74df48f7ad94a3f7d3c650c10f10b9bdc8e1070514e0f3d9e8182",
+    "MatroidReconst/MaxLeanCensusModels.lean": "c2df2ad7da4f78bf5d9e6a58d07335cd2fb9cdd4b4b30ee3fd0916b191a05869",
+    "MatroidReconst/MaxLeanERC.lean": "c0db2a879b5613db1d755170f55dfcf1cc53d80c5e40e695cc7430462f383949",
+    "MatroidReconst/MaxLeanGreenwell.lean": "5c01d371398e43e7881699859f1ea9b20f277b189b1de288ea93f443f6e826e2",
+    "MatroidReconst/MaxLeanPairs.lean": "4f17d922a4b64d259f54a3cc863d0868f9444bd7a6a88a1c26724a1f48ba3af9",
+    "MatroidReconst/MaxLeanRep.lean": "4f4fae2d425599b36f2efb9b75e409289d24048bae44aa382c3295b9db430b3a",
+    "MatroidReconst/MaxLeanStruct.lean": "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
+    "MatroidReconst/PaperDraft2.lean": "4d98ab258211695f2fa8b5bfd765db06509c859e8be783d8b38a4d3b6e11be2c",
+    "MatroidReconst/Sanity.lean": "acb2eb859590732f7c542563883e8e5d679db64cd031599bf327a0d0c509357c",
+    "MatroidReconst/Verify.lean": "7695cb4de6af9a7d800a748579382e45ef4c5063c9e70e38bde7aba685dd3dc8",
+    "MatroidReconst/VerifyDraft2.lean": "6585a1c28f43f5df5347edeadc02f1086a68ada89503b3c2a30b907aa12cd2ba"
+  },
+  "inputs_sha256": {
+    "MatroidReconst/Verify.lean": "7695cb4de6af9a7d800a748579382e45ef4c5063c9e70e38bde7aba685dd3dc8",
+    "MatroidReconst.lean": "a20131e95a05257b234fb0155997b7cb685d3451ec4a2e2bd63845d3394c7409",
+    "MatroidReconst/Counterexample.lean": "e6b354d66e5cc39bcad93fdfee2abd701092cb61fa8c60b10865007d3096ceff",
+    "MatroidReconst/Defs.lean": "8cca302e04b152926d73bcbd2d2f8e2464a0dcc1e358444b8d8cef267e9fa742",
+    "MatroidReconst/MaxLean.lean": "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
+    "MatroidReconst/MaxLeanCensus.lean": "a7d8f87815db79d9bb9e2531fb657350f8b3e32fa542610465514fd429f1e532",
+    "MatroidReconst/MaxLeanCensusData.lean": "8b9435a7e8e74df48f7ad94a3f7d3c650c10f10b9bdc8e1070514e0f3d9e8182",
+    "MatroidReconst/MaxLeanCensusModels.lean": "c2df2ad7da4f78bf5d9e6a58d07335cd2fb9cdd4b4b30ee3fd0916b191a05869",
+    "MatroidReconst/MaxLeanERC.lean": "c0db2a879b5613db1d755170f55dfcf1cc53d80c5e40e695cc7430462f383949",
+    "MatroidReconst/MaxLeanGreenwell.lean": "5c01d371398e43e7881699859f1ea9b20f277b189b1de288ea93f443f6e826e2",
+    "MatroidReconst/MaxLeanPairs.lean": "4f17d922a4b64d259f54a3cc863d0868f9444bd7a6a88a1c26724a1f48ba3af9",
+    "MatroidReconst/MaxLeanRep.lean": "4f4fae2d425599b36f2efb9b75e409289d24048bae44aa382c3295b9db430b3a",
+    "MatroidReconst/MaxLeanStruct.lean": "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
+    "MatroidReconst/PaperDraft2.lean": "4d98ab258211695f2fa8b5bfd765db06509c859e8be783d8b38a4d3b6e11be2c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "5721bcf0bbcc65ebd24fea9d23c9bb62f2f4d90b2b1da3ff4fc6466cc783e119"
+  },
+  "per_file_code_signatures": {
+    "MatroidReconst.lean": {
+      "code_sha256": "eed69e0b67beda6a85337b3b040b3f0c97a3d62c2143839b20dc79a30528deaa",
+      "code_lines": 5,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/Counterexample.lean": {
+      "code_sha256": "fdbfee8843154d174aa075e582c45db888e0f87e3c814e5ecc315463b725ac4c",
+      "code_lines": 296,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "mod_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "mod_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "mod_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "mod_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/Defs.lean": {
+      "code_sha256": "85294dca50c1ec19920b4d19a56719409fd5c7e71e818003270e207257b05be5",
+      "code_lines": 593,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "mod_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          358,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "mod_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "mod_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ],
+        [
+          536,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLean.lean": {
+      "code_sha256": "064e69c81fdaf67d7b38f98a58c4a6d6baeb79076a2440faaa6cd463e6013513",
+      "code_lines": 54,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanCensus.lean": {
+      "code_sha256": "edaf2d025c2d4335a5fae3f73a730fe9ab6eb5ef4c6f2faeba1d1d62f10c5075",
+      "code_lines": 942,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          841,
+          false,
+          "mod_doc"
+        ],
+        [
+          870,
+          false,
+          "decl_doc"
+        ],
+        [
+          931,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanCensusData.lean": {
+      "code_sha256": "553b247f26b500f9d56e3d929d2dd02cd5a3440cf5fb9563cfa99723ad55d899",
+      "code_lines": 287,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanCensusModels.lean": {
+      "code_sha256": "569ac4bfef8ca097f2540591c61a0e16c8fe1674a1cd3f8bbbb60d03b6f19571",
+      "code_lines": 2920,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          478,
+          false,
+          "mod_doc"
+        ],
+        [
+          595,
+          false,
+          "mod_doc"
+        ],
+        [
+          641,
+          false,
+          "mod_doc"
+        ],
+        [
+          944,
+          false,
+          "mod_doc"
+        ],
+        [
+          1028,
+          false,
+          "mod_doc"
+        ],
+        [
+          1152,
+          false,
+          "mod_doc"
+        ],
+        [
+          1170,
+          false,
+          "mod_doc"
+        ],
+        [
+          2538,
+          false,
+          "mod_doc"
+        ],
+        [
+          2848,
+          false,
+          "decl_doc"
+        ],
+        [
+          2883,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanERC.lean": {
+      "code_sha256": "b3c7b7ae6f7b8993d399eede4dd7e7a248b57988f27a80beb58c5ad348f03bec",
+      "code_lines": 1712,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "mod_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          861,
+          false,
+          "mod_doc"
+        ],
+        [
+          1619,
+          false,
+          "decl_doc"
+        ],
+        [
+          1640,
+          false,
+          "decl_doc"
+        ],
+        [
+          1644,
+          false,
+          "decl_doc"
+        ],
+        [
+          1686,
+          false,
+          "decl_doc"
+        ],
+        [
+          1702,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanGreenwell.lean": {
+      "code_sha256": "1f82d31406ae29ecc3cae01b8249c3de2bd0606ef376781bb8ba5b6359ebab29",
+      "code_lines": 1634,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "mod_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          569,
+          false,
+          "mod_doc"
+        ],
+        [
+          569,
+          false,
+          "decl_doc"
+        ],
+        [
+          573,
+          false,
+          "decl_doc"
+        ],
+        [
+          577,
+          false,
+          "decl_doc"
+        ],
+        [
+          641,
+          false,
+          "decl_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ],
+        [
+          694,
+          false,
+          "decl_doc"
+        ],
+        [
+          714,
+          false,
+          "decl_doc"
+        ],
+        [
+          784,
+          false,
+          "decl_doc"
+        ],
+        [
+          1039,
+          false,
+          "decl_doc"
+        ],
+        [
+          1273,
+          false,
+          "decl_doc"
+        ],
+        [
+          1294,
+          false,
+          "decl_doc"
+        ],
+        [
+          1625,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanPairs.lean": {
+      "code_sha256": "191056175ca034430027db7ff915d86e46044f6ed96f76ccee8eecb529a56315",
+      "code_lines": 1014,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "mod_doc"
+        ],
+        [
+          533,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "mod_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          547,
+          false,
+          "decl_doc"
+        ],
+        [
+          619,
+          false,
+          "decl_doc"
+        ],
+        [
+          628,
+          false,
+          "decl_doc"
+        ],
+        [
+          637,
+          false,
+          "decl_doc"
+        ],
+        [
+          647,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          688,
+          false,
+          "decl_doc"
+        ],
+        [
+          691,
+          false,
+          "decl_doc"
+        ],
+        [
+          700,
+          false,
+          "decl_doc"
+        ],
+        [
+          743,
+          false,
+          "mod_doc"
+        ],
+        [
+          851,
+          false,
+          "decl_doc"
+        ],
+        [
+          910,
+          false,
+          "mod_doc"
+        ],
+        [
+          910,
+          false,
+          "decl_doc"
+        ],
+        [
+          934,
+          false,
+          "mod_doc"
+        ],
+        [
+          934,
+          false,
+          "decl_doc"
+        ],
+        [
+          970,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          995,
+          false,
+          "mod_doc"
+        ],
+        [
+          995,
+          false,
+          "decl_doc"
+        ],
+        [
+          1006,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanRep.lean": {
+      "code_sha256": "123aec6aad9c335240eb3f526b7ff7b2e921ea79608db951b4adf9c78890348e",
+      "code_lines": 521,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "mod_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/MaxLeanStruct.lean": {
+      "code_sha256": "cff592811a00a8977ef923b2de87af8211f05541115233d6ee60ec63a9031839",
+      "code_lines": 1072,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "mod_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "mod_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          492,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          736,
+          false,
+          "decl_doc"
+        ],
+        [
+          821,
+          false,
+          "decl_doc"
+        ],
+        [
+          830,
+          false,
+          "mod_doc"
+        ],
+        [
+          830,
+          false,
+          "decl_doc"
+        ],
+        [
+          899,
+          false,
+          "decl_doc"
+        ],
+        [
+          917,
+          false,
+          "decl_doc"
+        ],
+        [
+          947,
+          false,
+          "decl_doc"
+        ],
+        [
+          955,
+          false,
+          "decl_doc"
+        ],
+        [
+          972,
+          false,
+          "decl_doc"
+        ],
+        [
+          981,
+          false,
+          "decl_doc"
+        ],
+        [
+          1017,
+          false,
+          "decl_doc"
+        ],
+        [
+          1034,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/PaperDraft2.lean": {
+      "code_sha256": "697e5740ba73db4a5f0317bcfef564ba240831239b6f2c3dcc92024790b103d2",
+      "code_lines": 148,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/Sanity.lean": {
+      "code_sha256": "8eb8c79489b129c7ad10a588d07a786965c0923938419feb146130fac481eb6f",
+      "code_lines": 158,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          74,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          118,
+          false,
+          "mod_doc"
+        ],
+        [
+          135,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/Verify.lean": {
+      "code_sha256": "0abd91e13bf80b3d31dc49a9d83aeda6ba743c2f678a5519d099955ee5f5a104",
+      "code_lines": 224,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MatroidReconst/VerifyDraft2.lean": {
+      "code_sha256": "1ecc54a6eeb8b6c90e3adffbc661c7ff00575bda78178afe84eb724038910e05",
+      "code_lines": 224,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "5721bcf0bbcc65ebd24fea9d23c9bb62f2f4d90b2b1da3ff4fc6466cc783e119",
+    "lakefile.toml": "6e371c6e197437cc576d5775c3ef82a1c26a804921086af9a213212c0fd4a380"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "MatroidReconst.exchangeProperty_nonvacuous",
+      "MatroidReconst.iso_preserves_hasOnePtFourCycle_nonvacuous",
+      "MatroidReconst.eRank_eq_nonvacuous",
+      "MatroidReconst.truncate_indepAxioms_nonvacuous",
+      "MatroidReconst.sanity_isSparsePaving_pos",
+      "MatroidReconst.sanity_isSparsePaving_neg",
+      "MatroidReconst.sanity_isSparsePaving_rank1_neg",
+      "MatroidReconst.sanity_hasOnePtFourCycle_pos",
+      "MatroidReconst.sanity_hasOnePtFourCycle_neg",
+      "MatroidReconst.sanity_sparsePavingMatroid_pos",
+      "MatroidReconst.sanity_sparsePavingMatroid_neg",
+      "MatroidReconst.sanity_quad_pos",
+      "MatroidReconst.sanity_quad_neg",
+      "MatroidReconst.sanity_H₁_pos",
+      "MatroidReconst.sanity_H₁_neg",
+      "MatroidReconst.sanity_H₂_pos",
+      "MatroidReconst.sanity_H₂_neg",
+      "MatroidReconst.sanity_H_A_pos",
+      "MatroidReconst.sanity_H_A_neg",
+      "MatroidReconst.sanity_H_B_pos",
+      "MatroidReconst.sanity_H_B_neg",
+      "MatroidReconst.sanity_H_C_pos",
+      "MatroidReconst.sanity_H_C_neg",
+      "MatroidReconst.sanity_H_D_pos",
+      "MatroidReconst.sanity_H_D_neg",
+      "MatroidReconst.sanity_M₁_pos",
+      "MatroidReconst.sanity_M₁_neg",
+      "MatroidReconst.sanity_M₂_pos",
+      "MatroidReconst.sanity_M₂_neg",
+      "MatroidReconst.sanity_matroidA_pos",
+      "MatroidReconst.sanity_matroidB_pos",
+      "MatroidReconst.sanity_matroidA_matroidB_neg",
+      "MatroidReconst.sanity_matroidC_pos",
+      "MatroidReconst.sanity_matroidD_pos",
+      "MatroidReconst.sanity_matroidC_matroidD_neg",
+      "MatroidReconst.sanity_matroidIso_pos",
+      "MatroidReconst.sanity_matroidIso_neg",
+      "MatroidReconst.sanity_hasAlignedDeck_pos",
+      "MatroidReconst.sanity_hasAlignedDeck_neg",
+      "MatroidReconst.sanity_isPointTransitive_pos",
+      "MatroidReconst.sanity_isPointTransitive_neg",
+      "MatroidReconst.sanity_lut8_pos",
+      "MatroidReconst.sanity_lut8_neg",
+      "MatroidReconst.sanity_mkPerm8_pos",
+      "MatroidReconst.sanity_mkPerm8_neg",
+      "MatroidReconst.sanity_sPerm_pos",
+      "MatroidReconst.sanity_sPerm_neg",
+      "MatroidReconst.sanity_sCD_pos",
+      "MatroidReconst.sanity_sCD_neg",
+      "MatroidReconst.sanity_det4_pos",
+      "MatroidReconst.sanity_det4_neg",
+      "MatroidReconst.sanity_m1PointZ_pos",
+      "MatroidReconst.sanity_m1PointZ_neg",
+      "MatroidReconst.sanity_m1VecZ_pos",
+      "MatroidReconst.sanity_m1VecZ_neg",
+      "MatroidReconst.sanity_m1Vec_pos",
+      "MatroidReconst.sanity_m1Vec_neg",
+      "MatroidReconst.sanity_isVectorRep_pos",
+      "MatroidReconst.sanity_isVectorRep_neg",
+      "MatroidReconst.sanity_isRepresentableOver_pos",
+      "MatroidReconst.sanity_isRepresentableOver_neg",
+      "MatroidReconst.sanity_truncate_pos",
+      "MatroidReconst.sanity_truncate_neg",
+      "MatroidReconst.sanity_noIsolatedVertices_pos",
+      "MatroidReconst.sanity_noIsolatedVertices_neg",
+      "MatroidReconst.sanity_hasSameVertexDeck_pos",
+      "MatroidReconst.sanity_hasSameVertexDeck_neg",
+      "MatroidReconst.sanity_hasSameEdgeDeck_pos",
+      "MatroidReconst.sanity_hasSameEdgeDeck_neg"
+    ],
+    "nonvacuous_witnesses": 4,
+    "positive_tests": 39,
+    "negative_tests": 26,
+    "errors": []
+  },
+  "declarations_verified": 222,
+  "axioms_stdout_sha256": "4dd94a679e5daceeb85d2b115ad38726ba89350b0f0e62fede6ffcffc5ef51ba",
+  "axioms_out": "MatroidReconst/axioms.out",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "MatroidReconst.MatroidIso.refl": "{α : Type u_1} → (M : Matroid α) → MatroidReconst.MatroidIso M M",
+      "MatroidReconst.MatroidIso.symm": "{α : Type u_1} →   {β : Type u_2} → {M : Matroid α} → {N : Matroid β} → MatroidReconst.MatroidIso M N → MatroidReconst.MatroidIso N M",
+      "MatroidReconst.MatroidIso.trans": "{α : Type u_1} →   {β : Type u_2} →     {γ : Type u_3} →       {M : Matroid α} →         {N : Matroid β} →           {P : Matroid γ} →             MatroidReconst.MatroidIso M N → MatroidReconst.MatroidIso N P → MatroidReconst.MatroidIso M P",
+      "MatroidReconst.MatroidIso.mapSetEquiv_eq": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} (e : MatroidReconst.MatroidIso M N),   Eq (M.mapSetEquiv e.toEquiv) N",
+      "MatroidReconst.MatroidIso.ofMapSetEquiv": "{α : Type u_1} →   {β : Type u_2} →     (M : Matroid α) →       {N : Matroid β} → (e : Equiv M.E.Elem N.E.Elem) → Eq (M.mapSetEquiv e) N → MatroidReconst.MatroidIso M N",
+      "MatroidReconst.MatroidIso.isBase_iff": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} (e : MatroidReconst.MatroidIso M N) (B : Set M.E.Elem),   Iff (M.IsBase (Set.image Subtype.val B))     (N.IsBase (Set.image Subtype.val (Set.image (EquivLike.toFunLike.coe e.toEquiv) B)))",
+      "MatroidReconst.MatroidIso.ofIsBase": "{α : Type u_1} →   {β : Type u_2} →     {M : Matroid α} →       {N : Matroid β} →         (e : Equiv M.E.Elem N.E.Elem) →           (∀ (B : Set M.E.Elem),               Iff (M.IsBase (Set.image Subtype.val B))                 (N.IsBase (Set.image Subtype.val (Set.image (EquivLike.toFunLike.coe e) B)))) →             MatroidReconst.MatroidIso M N",
+      "MatroidReconst.MatroidIso.ofEquivIsBase": "{α : Type u_1} →   {β : Type u_2} →     {M : Matroid α} →       {N : Matroid β} →         (f : Equiv α β) →           Eq (Set.image (EquivLike.toFunLike.coe f) M.E) N.E →             (∀ (B : Set α), Iff (M.IsBase B) (N.IsBase (Set.image (EquivLike.toFunLike.coe f) B))) →               MatroidReconst.MatroidIso M N",
+      "MatroidReconst.MatroidIso.mapEquiv": "{α : Type u_1} → {β : Type u_2} → (M : Matroid α) → (f : Equiv α β) → MatroidReconst.MatroidIso M (M.mapEquiv f)",
+      "MatroidReconst.MatroidIso.ofMapEquiv": "{α : Type u_1} →   {β : Type u_2} →     {M : Matroid α} → {N : Matroid β} → {f : Equiv α β} → Eq (M.mapEquiv f) N → MatroidReconst.MatroidIso M N",
+      "MatroidReconst.MatroidIso.toEquivUniv": "{α : Type u_1} →   {β : Type u_2} →     {M : Matroid α} → {N : Matroid β} → MatroidReconst.MatroidIso M N → Eq M.E Set.univ → Eq N.E Set.univ → Equiv α β",
+      "MatroidReconst.MatroidIso.toEquivUniv_isBase_iff": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} (e : MatroidReconst.MatroidIso M N)   (hM : Eq M.E Set.univ) (hN : Eq N.E Set.univ) (B : Set α),   Iff (M.IsBase B) (N.IsBase (Set.image (EquivLike.toFunLike.coe (e.toEquivUniv hM hN)) B))",
+      "MatroidReconst.mapEquiv_delete": "∀ {α : Type u_1} {β : Type u_2} (M : Matroid α) (f : Equiv α β) (D : Set α),   Eq ((M.mapEquiv f).delete (Set.image (EquivLike.toFunLike.coe f) D)) ((M.delete D).mapEquiv f)",
+      "MatroidReconst.mapEquiv_dual": "∀ {α : Type u_1} {β : Type u_2} (M : Matroid α) (f : Equiv α β), Eq (M.mapEquiv f).dual (M.dual.mapEquiv f)",
+      "MatroidReconst.mapEquiv_contract": "∀ {α : Type u_1} {β : Type u_2} (M : Matroid α) (f : Equiv α β) (C : Set α),   Eq ((M.mapEquiv f).contract (Set.image (EquivLike.toFunLike.coe f) C)) ((M.contract C).mapEquiv f)",
+      "MatroidReconst.mapEquiv_deleteElem": "∀ {α : Type u_1} {β : Type u_2} (M : Matroid α) (f : Equiv α β) (e : α),   Eq ((M.mapEquiv f).delete (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe f e)))     ((M.delete (Set.instSingletonSet.singleton e)).mapEquiv f)",
+      "MatroidReconst.mapEquiv_contractElem": "∀ {α : Type u_1} {β : Type u_2} (M : Matroid α) (f : Equiv α β) (e : α),   Eq ((M.mapEquiv f).contract (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe f e)))     ((M.contract (Set.instSingletonSet.singleton e)).mapEquiv f)",
+      "MatroidReconst.IsSparsePaving.exchangeProperty": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)},   MatroidReconst.IsSparsePaving r H →     Matroid.ExchangeProperty fun B =>       Exists fun F => And (Eq (Finset.instSetLike.coe F) B) (And (Eq F.card r) (Not (SetLike.instMembership.mem H F)))",
+      "MatroidReconst.sparsePavingMatroid": "{α : Type u_1} →   [inst : Fintype α] →     [inst_1 : DecidableEq α] → {r : Nat} → {H : Finset (Finset α)} → MatroidReconst.IsSparsePaving r H → Matroid α",
+      "MatroidReconst.sparsePavingMatroid_ground": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H), Eq (MatroidReconst.sparsePavingMatroid hSP).E Set.univ",
+      "MatroidReconst.sparsePavingMatroid_isBase_coe": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) (F : Finset α),   Iff ((MatroidReconst.sparsePavingMatroid hSP).IsBase (Finset.instSetLike.coe F))     (And (Eq F.card r) (Not (SetLike.instMembership.mem H F)))",
+      "MatroidReconst.sparsePavingMatroid_isBase_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) (B : Set α),   Iff ((MatroidReconst.sparsePavingMatroid hSP).IsBase B)     (Exists fun F => And (Eq (Finset.instSetLike.coe F) B) (And (Eq F.card r) (Not (SetLike.instMembership.mem H F))))",
+      "MatroidReconst.sparsePavingMatroid_eRank": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H), Eq (MatroidReconst.sparsePavingMatroid hSP).eRank r.cast",
+      "MatroidReconst.sparsePavingMatroid_not_isColoop": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) {e : α},   (Exists fun B =>       And (Eq B.card r) (And (Not (SetLike.instMembership.mem H B)) (Not (SetLike.instMembership.mem B e)))) →     Not ((MatroidReconst.sparsePavingMatroid hSP).IsColoop e)",
+      "MatroidReconst.sparsePavingMatroid_coindep_singleton": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) {e : α},   (Exists fun B =>       And (Eq B.card r) (And (Not (SetLike.instMembership.mem H B)) (Not (SetLike.instMembership.mem B e)))) →     (MatroidReconst.sparsePavingMatroid hSP).Coindep (Set.instSingletonSet.singleton e)",
+      "MatroidReconst.sparsePavingMatroid_deleteElem_isBase_coe": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) {e : α},   (Exists fun B =>       And (Eq B.card r) (And (Not (SetLike.instMembership.mem H B)) (Not (SetLike.instMembership.mem B e)))) →     ∀ (F : Finset α),       Iff         (((MatroidReconst.sparsePavingMatroid hSP).delete (Set.instSingletonSet.singleton e)).IsBase           (Finset.instSetLike.coe F))         (And (Eq F.card r) (And (Not (SetLike.instMembership.mem H F)) (Not (SetLike.instMembership.mem F e))))",
+      "MatroidReconst.sparsePavingMatroid_not_isLoop": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) {e : α},   (Exists fun B => And (Eq B.card r) (And (Not (SetLike.instMembership.mem H B)) (SetLike.instMembership.mem B e))) →     Not ((MatroidReconst.sparsePavingMatroid hSP).IsLoop e)",
+      "MatroidReconst.sparsePavingMatroid_indep_singleton": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) {e : α},   (Exists fun B => And (Eq B.card r) (And (Not (SetLike.instMembership.mem H B)) (SetLike.instMembership.mem B e))) →     (MatroidReconst.sparsePavingMatroid hSP).Indep (Set.instSingletonSet.singleton e)",
+      "MatroidReconst.sparsePavingMatroid_contractElem_isBase_coe": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H : Finset (Finset α)}   (hSP : MatroidReconst.IsSparsePaving r H) {e : α},   (Exists fun B => And (Eq B.card r) (And (Not (SetLike.instMembership.mem H B)) (SetLike.instMembership.mem B e))) →     ∀ (F : Finset α),       Iff         (((MatroidReconst.sparsePavingMatroid hSP).contract (Set.instSingletonSet.singleton e)).IsBase           (Finset.instSetLike.coe F))         (And (Not (SetLike.instMembership.mem F e))           (And (Eq (Finset.instInsert.insert e F).card r)             (Not (SetLike.instMembership.mem H (Finset.instInsert.insert e F)))))",
+      "MatroidReconst.sparsePaving_deleteElem_ground_image": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H₁ H₂ : Finset (Finset α)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂) {e₁ e₂ : α} (p : Equiv.Perm α),   Eq (EquivLike.toFunLike.coe p e₁) e₂ →     Eq       (Set.image (EquivLike.toFunLike.coe p)         ((MatroidReconst.sparsePavingMatroid h₁).delete (Set.instSingletonSet.singleton e₁)).E)       ((MatroidReconst.sparsePavingMatroid h₂).delete (Set.instSingletonSet.singleton e₂)).E",
+      "MatroidReconst.sparsePaving_deleteElem_isBase_image": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H₁ H₂ : Finset (Finset α)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂) {e₁ e₂ : α},   (Exists fun B =>       And (Eq B.card r) (And (Not (SetLike.instMembership.mem H₁ B)) (Not (SetLike.instMembership.mem B e₁)))) →     (Exists fun B =>         And (Eq B.card r) (And (Not (SetLike.instMembership.mem H₂ B)) (Not (SetLike.instMembership.mem B e₂)))) →       ∀ (p : Equiv.Perm α),         Eq (EquivLike.toFunLike.coe p e₁) e₂ →           Eq               (Finset.image (Finset.image (EquivLike.toFunLike.coe p))                 (Finset.filter (fun h => Not (SetLike.instMembership.mem h e₁)) H₁))               (Finset.filter (fun h => Not (SetLike.instMembership.mem h e₂)) H₂) →             ∀ (B : Set α),               Iff (((MatroidReconst.sparsePavingMatroid h₁).delete (Set.instSingletonSet.singleton e₁)).IsBase B)                 (((MatroidReconst.sparsePavingMatroid h₂).delete (Set.instSingletonSet.singleton e₂)).IsBase                   (Set.image (EquivLike.toFunLike.coe p) B))",
+      "MatroidReconst.sparsePaving_deleteElem_iso": "{α : Type u_1} →   [inst : Fintype α] →     [inst_1 : DecidableEq α] →       {r : Nat} →         {H₁ H₂ : Finset (Finset α)} →           (h₁ : MatroidReconst.IsSparsePaving r H₁) →             (h₂ : MatroidReconst.IsSparsePaving r H₂) →               {e₁ e₂ : α} →                 (Exists fun B =>                     And (Eq B.card r)                       (And (Not (SetLike.instMembership.mem H₁ B)) (Not (SetLike.instMembership.mem B e₁)))) →                   (Exists fun B =>                       And (Eq B.card r)                         (And (Not (SetLike.instMembership.mem H₂ B)) (Not (SetLike.instMembership.mem B e₂)))) →                     (p : Equiv.Perm α) →                       Eq (EquivLike.toFunLike.coe p e₁) e₂ →                         Eq                             (Finset.image (Finset.image (EquivLike.toFunLike.coe p))                               (Finset.filter (fun h => Not (SetLike.instMembership.mem h e₁)) H₁))                             (Finset.filter (fun h => Not (SetLike.instMembership.mem h e₂)) H₂) →                           MatroidReconst.MatroidIso                             ((MatroidReconst.sparsePavingMatroid h₁).delete (Set.instSingletonSet.singleton e₁))                             ((MatroidReconst.sparsePavingMatroid h₂).delete (Set.instSingletonSet.singleton e₂))",
+      "MatroidReconst.sparsePaving_contractElem_ground_image": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H₁ H₂ : Finset (Finset α)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂) {e₁ e₂ : α} (p : Equiv.Perm α),   Eq (EquivLike.toFunLike.coe p e₁) e₂ →     Eq       (Set.image (EquivLike.toFunLike.coe p)         ((MatroidReconst.sparsePavingMatroid h₁).contract (Set.instSingletonSet.singleton e₁)).E)       ((MatroidReconst.sparsePavingMatroid h₂).contract (Set.instSingletonSet.singleton e₂)).E",
+      "MatroidReconst.sparsePaving_contractElem_isBase_image": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H₁ H₂ : Finset (Finset α)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂) {e₁ e₂ : α},   (Exists fun B => And (Eq B.card r) (And (Not (SetLike.instMembership.mem H₁ B)) (SetLike.instMembership.mem B e₁))) →     (Exists fun B =>         And (Eq B.card r) (And (Not (SetLike.instMembership.mem H₂ B)) (SetLike.instMembership.mem B e₂))) →       ∀ (p : Equiv.Perm α),         Eq (EquivLike.toFunLike.coe p e₁) e₂ →           Eq               (Finset.image (Finset.image (EquivLike.toFunLike.coe p))                 (Finset.filter (fun h => SetLike.instMembership.mem h e₁) H₁))               (Finset.filter (fun h => SetLike.instMembership.mem h e₂) H₂) →             ∀ (B : Set α),               Iff (((MatroidReconst.sparsePavingMatroid h₁).contract (Set.instSingletonSet.singleton e₁)).IsBase B)                 (((MatroidReconst.sparsePavingMatroid h₂).contract (Set.instSingletonSet.singleton e₂)).IsBase                   (Set.image (EquivLike.toFunLike.coe p) B))",
+      "MatroidReconst.sparsePaving_contractElem_iso": "{α : Type u_1} →   [inst : Fintype α] →     [inst_1 : DecidableEq α] →       {r : Nat} →         {H₁ H₂ : Finset (Finset α)} →           (h₁ : MatroidReconst.IsSparsePaving r H₁) →             (h₂ : MatroidReconst.IsSparsePaving r H₂) →               {e₁ e₂ : α} →                 (Exists fun B =>                     And (Eq B.card r) (And (Not (SetLike.instMembership.mem H₁ B)) (SetLike.instMembership.mem B e₁))) →                   (Exists fun B =>                       And (Eq B.card r)                         (And (Not (SetLike.instMembership.mem H₂ B)) (SetLike.instMembership.mem B e₂))) →                     (p : Equiv.Perm α) →                       Eq (EquivLike.toFunLike.coe p e₁) e₂ →                         Eq                             (Finset.image (Finset.image (EquivLike.toFunLike.coe p))                               (Finset.filter (fun h => SetLike.instMembership.mem h e₁) H₁))                             (Finset.filter (fun h => SetLike.instMembership.mem h e₂) H₂) →                           MatroidReconst.MatroidIso                             ((MatroidReconst.sparsePavingMatroid h₁).contract (Set.instSingletonSet.singleton e₁))                             ((MatroidReconst.sparsePavingMatroid h₂).contract (Set.instSingletonSet.singleton e₂))",
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : Nat} {H₁ H₂ : Finset (Finset α)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂)   (e : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)),   Iff (MatroidReconst.HasOnePtFourCycle H₁) (MatroidReconst.HasOnePtFourCycle H₂)",
+      "MatroidReconst.H₁_card": "Eq MatroidReconst.H₁.card 7",
+      "MatroidReconst.H₂_card": "Eq MatroidReconst.H₂.card 7",
+      "MatroidReconst.H₁_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H₁",
+      "MatroidReconst.H₂_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H₂",
+      "MatroidReconst.M₁_ground": "Eq MatroidReconst.M₁.E Set.univ",
+      "MatroidReconst.M₂_ground": "Eq MatroidReconst.M₂.E Set.univ",
+      "MatroidReconst.M₁_eRank": "Eq MatroidReconst.M₁.eRank 4",
+      "MatroidReconst.M₂_eRank": "Eq MatroidReconst.M₂.eRank 4",
+      "MatroidReconst.M₁_bases_card": "Eq (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H₁ B))) Finset.univ).card   63",
+      "MatroidReconst.M₂_bases_card": "Eq (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H₂ B))) Finset.univ).card   63",
+      "MatroidReconst.H₁_exists_base_avoiding": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4)       (And (Not (SetLike.instMembership.mem MatroidReconst.H₁ B)) (Not (SetLike.instMembership.mem B e)))",
+      "MatroidReconst.H₂_exists_base_avoiding": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4)       (And (Not (SetLike.instMembership.mem MatroidReconst.H₂ B)) (Not (SetLike.instMembership.mem B e)))",
+      "MatroidReconst.H₁_exists_base_containing": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4) (And (Not (SetLike.instMembership.mem MatroidReconst.H₁ B)) (SetLike.instMembership.mem B e))",
+      "MatroidReconst.H₂_exists_base_containing": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4) (And (Not (SetLike.instMembership.mem MatroidReconst.H₂ B)) (SetLike.instMembership.mem B e))",
+      "MatroidReconst.M₁_no_loops": "∀ (e : Fin 8), Not (MatroidReconst.M₁.IsLoop e)",
+      "MatroidReconst.M₂_no_loops": "∀ (e : Fin 8), Not (MatroidReconst.M₂.IsLoop e)",
+      "MatroidReconst.M₁_no_coloops": "∀ (e : Fin 8), Not (MatroidReconst.M₁.IsColoop e)",
+      "MatroidReconst.M₂_no_coloops": "∀ (e : Fin 8), Not (MatroidReconst.M₂.IsColoop e)",
+      "MatroidReconst.N_ground": "Eq MatroidReconst.N.E Set.univ",
+      "MatroidReconst.N_iso_M₂": "MatroidReconst.MatroidIso MatroidReconst.N MatroidReconst.M₂",
+      "MatroidReconst.N_eRank": "Eq MatroidReconst.N.eRank 4",
+      "MatroidReconst.hasOnePtFourCycle_H₂": "MatroidReconst.HasOnePtFourCycle MatroidReconst.H₂",
+      "MatroidReconst.mem_H₁_exists_h1Row": "∀ {h : Finset (Fin 8)}, SetLike.instMembership.mem MatroidReconst.H₁ h → Exists fun i => Eq h (MatroidReconst.h1Row i)",
+      "MatroidReconst.h1Row_inter_eq_one_imp_h1Adj": "∀ (i j : Fin 7),   Eq (Finset.instInter.inter (MatroidReconst.h1Row i) (MatroidReconst.h1Row j)).card 1 →     Eq (MatroidReconst.h1Adj i j) Bool.true",
+      "MatroidReconst.not_hasOnePtFourCycle_H₁": "Not (MatroidReconst.HasOnePtFourCycle MatroidReconst.H₁)",
+      "MatroidReconst.M₁_not_iso_M₂": "Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₂))",
+      "MatroidReconst.M₁_not_iso_N": "Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.N))",
+      "MatroidReconst.delPerm_apply_self": "∀ (e : Fin 8),   Eq (EquivLike.toFunLike.coe (MatroidReconst.delPerm e) e) (EquivLike.toFunLike.coe MatroidReconst.sPerm e)",
+      "MatroidReconst.conPerm_apply_self": "∀ (e : Fin 8),   Eq (EquivLike.toFunLike.coe (MatroidReconst.conPerm e) e) (EquivLike.toFunLike.coe MatroidReconst.sPerm e)",
+      "MatroidReconst.delPerm_maps_nonbases": "∀ (e : Fin 8),   Eq     (Finset.image (Finset.image (EquivLike.toFunLike.coe (MatroidReconst.delPerm e)))       (Finset.filter (fun h => Not (SetLike.instMembership.mem h e)) MatroidReconst.H₁))     (Finset.filter (fun h => Not (SetLike.instMembership.mem h (EquivLike.toFunLike.coe MatroidReconst.sPerm e)))       MatroidReconst.H₂)",
+      "MatroidReconst.conPerm_maps_nonbases": "∀ (e : Fin 8),   Eq     (Finset.image (Finset.image (EquivLike.toFunLike.coe (MatroidReconst.conPerm e)))       (Finset.filter (fun h => SetLike.instMembership.mem h e) MatroidReconst.H₁))     (Finset.filter (fun h => SetLike.instMembership.mem h (EquivLike.toFunLike.coe MatroidReconst.sPerm e))       MatroidReconst.H₂)",
+      "MatroidReconst.deck_deletions_iso_M₂": "(e : Fin 8) →   MatroidReconst.MatroidIso (MatroidReconst.M₁.delete (Set.instSingletonSet.singleton e))     (MatroidReconst.M₂.delete (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe MatroidReconst.sPerm e)))",
+      "MatroidReconst.deck_contractions_iso_M₂": "(e : Fin 8) →   MatroidReconst.MatroidIso (MatroidReconst.M₁.contract (Set.instSingletonSet.singleton e))     (MatroidReconst.M₂.contract (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe MatroidReconst.sPerm e)))",
+      "MatroidReconst.N_deleteElem_eq_mapEquiv": "∀ (e : Fin 8),   Eq     ((MatroidReconst.M₂.delete           (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe MatroidReconst.sPerm e))).mapEquiv       (Equiv.symm MatroidReconst.sPerm))     (MatroidReconst.N.delete (Set.instSingletonSet.singleton e))",
+      "MatroidReconst.N_contractElem_eq_mapEquiv": "∀ (e : Fin 8),   Eq     ((MatroidReconst.M₂.contract           (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe MatroidReconst.sPerm e))).mapEquiv       (Equiv.symm MatroidReconst.sPerm))     (MatroidReconst.N.contract (Set.instSingletonSet.singleton e))",
+      "MatroidReconst.N_deleteElem_iso_M₂": "(e : Fin 8) →   MatroidReconst.MatroidIso     (MatroidReconst.M₂.delete (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe MatroidReconst.sPerm e)))     (MatroidReconst.N.delete (Set.instSingletonSet.singleton e))",
+      "MatroidReconst.N_contractElem_iso_M₂": "(e : Fin 8) →   MatroidReconst.MatroidIso     (MatroidReconst.M₂.contract (Set.instSingletonSet.singleton (EquivLike.toFunLike.coe MatroidReconst.sPerm e)))     (MatroidReconst.N.contract (Set.instSingletonSet.singleton e))",
+      "MatroidReconst.deck_deletions_iso": "(e : Fin 8) →   MatroidReconst.MatroidIso (MatroidReconst.M₁.delete (Set.instSingletonSet.singleton e))     (MatroidReconst.N.delete (Set.instSingletonSet.singleton e))",
+      "MatroidReconst.deck_contractions_iso": "(e : Fin 8) →   MatroidReconst.MatroidIso (MatroidReconst.M₁.contract (Set.instSingletonSet.singleton e))     (MatroidReconst.N.contract (Set.instSingletonSet.singleton e))",
+      "MatroidReconst.oxley_15_4_3_refuted": "Exists fun M =>   Exists fun N =>     And (Eq M.E Set.univ)       (And (Eq N.E Set.univ)         (And           (∀ (e : Fin 8),             And               (Nonempty                 (MatroidReconst.MatroidIso (M.delete (Set.instSingletonSet.singleton e))                   (N.delete (Set.instSingletonSet.singleton e))))               (Nonempty                 (MatroidReconst.MatroidIso (M.contract (Set.instSingletonSet.singleton e))                   (N.contract (Set.instSingletonSet.singleton e)))))           (Not (Nonempty (MatroidReconst.MatroidIso M N)))))",
+      "MatroidReconst.det4_eq_matrix_det": "∀ {R : Type u_1} [inst : CommRing R] (c₀ c₁ c₂ c₃ : Fin 4 → R),   Eq (MatroidReconst.det4 c₀ c₁ c₂ c₃)     (EquivLike.toFunLike.coe Matrix.of fun r c =>         Matrix.vecCons c₀ (Matrix.vecCons c₁ (Matrix.vecCons c₂ (Matrix.vecCons c₃ Matrix.vecEmpty))) c r).det",
+      "MatroidReconst.map_det4": "∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (f : RingHom R S) (c₀ c₁ c₂ c₃ : Fin 4 → R),   Eq (RingHom.instFunLike.coe f (MatroidReconst.det4 c₀ c₁ c₂ c₃))     (MatroidReconst.det4 (Function.comp (RingHom.instFunLike.coe f) c₀) (Function.comp (RingHom.instFunLike.coe f) c₁)       (Function.comp (RingHom.instFunLike.coe f) c₂) (Function.comp (RingHom.instFunLike.coe f) c₃))",
+      "MatroidReconst.linearIndependent_fin4_iff_det4_ne_zero": "∀ {F : Type u_1} [inst : Field F] (c₀ c₁ c₂ c₃ : Fin 4 → F),   Iff     (LinearIndependent F       (Matrix.vecCons c₀ (Matrix.vecCons c₁ (Matrix.vecCons c₂ (Matrix.vecCons c₃ Matrix.vecEmpty)))))     (Ne (MatroidReconst.det4 c₀ c₁ c₂ c₃) 0)",
+      "MatroidReconst.m1VecZ_det4_zero_iff": "∀ (i₀ i₁ i₂ i₃ : Fin 8),   instLTFin.lt i₀ i₁ →     instLTFin.lt i₁ i₂ →       instLTFin.lt i₂ i₃ →         Iff           (Eq             (MatroidReconst.det4 (MatroidReconst.m1VecZ i₀) (MatroidReconst.m1VecZ i₁) (MatroidReconst.m1VecZ i₂)               (MatroidReconst.m1VecZ i₃))             0)           (SetLike.instMembership.mem MatroidReconst.H₁ (MatroidReconst.quad i₀ i₁ i₂ i₃))",
+      "MatroidReconst.m1PointZ_seven_planes": "And (∀ (e : Fin 8), SetLike.instMembership.mem (MatroidReconst.quad 0 1 2 3) e → Eq (MatroidReconst.m1PointZ e 2) 0)   (And (∀ (e : Fin 8), SetLike.instMembership.mem (MatroidReconst.quad 0 1 4 5) e → Eq (MatroidReconst.m1PointZ e 1) 0)     (And       (∀ (e : Fin 8), SetLike.instMembership.mem (MatroidReconst.quad 0 2 4 6) e → Eq (MatroidReconst.m1PointZ e 0) 0)       (And         (∀ (e : Fin 8),           SetLike.instMembership.mem (MatroidReconst.quad 1 2 4 7) e →             Eq               (instHAdd.hAdd                 (instHAdd.hAdd (instHMul.hMul 3 (MatroidReconst.m1PointZ e 0))                   (instHMul.hMul 2 (MatroidReconst.m1PointZ e 1)))                 (instHMul.hMul 3 (MatroidReconst.m1PointZ e 2)))               6)         (And           (∀ (e : Fin 8),             SetLike.instMembership.mem (MatroidReconst.quad 1 3 5 6) e →               Eq                 (instHAdd.hAdd                   (instHAdd.hAdd (instHMul.hMul 2 (MatroidReconst.m1PointZ e 0)) (MatroidReconst.m1PointZ e 1))                   (MatroidReconst.m1PointZ e 2))                 4)           (And             (∀ (e : Fin 8),               SetLike.instMembership.mem (MatroidReconst.quad 2 3 5 7) e →                 Eq                   (instHAdd.hAdd (instHAdd.hAdd (MatroidReconst.m1PointZ e 0) (MatroidReconst.m1PointZ e 1))                     (MatroidReconst.m1PointZ e 2))                   3)             (∀ (e : Fin 8),               SetLike.instMembership.mem (MatroidReconst.quad 3 4 6 7) e →                 Eq (instHAdd.hAdd (instHMul.hMul 2 (MatroidReconst.m1PointZ e 0)) (MatroidReconst.m1PointZ e 2)) 2))))))",
+      "MatroidReconst.exists_base_of_card_le_three_M₁": "∀ (F : Finset (Fin 8)),   instLENat.le F.card 3 →     Exists fun B =>       And (Finset.instPartialOrder.le F B) (And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H₁ B)))",
+      "MatroidReconst.m1Vec_linearIndependent_quad_iff": "∀ {F : Type u_1} [inst : Field F] [CharZero F] (B : Finset (Fin 8)),   Eq B.card 4 →     Iff (LinearIndependent F fun x => MatroidReconst.m1Vec F x.val)       (Not (SetLike.instMembership.mem MatroidReconst.H₁ B))",
+      "MatroidReconst.M₁_isVectorRep_charZero": "∀ (F : Type u_1) [inst : Field F] [CharZero F], MatroidReconst.IsVectorRep F MatroidReconst.M₁ (MatroidReconst.m1Vec F)",
+      "MatroidReconst.M₁_representable_over_rat": "MatroidReconst.IsRepresentableOver Rat MatroidReconst.M₁",
+      "MatroidReconst.M₂_not_isVectorRep": "∀ (F : Type u_1) [inst : Field F] (V : Type u_2) [inst_1 : AddCommGroup V] [inst_2 : Module F V] (v : Fin 8 → V),   Not (MatroidReconst.IsVectorRep F MatroidReconst.M₂ v)",
+      "MatroidReconst.M₂_not_representable_over_any_field": "∀ (F : Type u_1) [inst : Field F], Not (MatroidReconst.IsRepresentableOver F MatroidReconst.M₂)",
+      "MatroidReconst.prop_representability_complete": "And (MatroidReconst.IsRepresentableOver Rat MatroidReconst.M₁)   (∀ (F : Type u_1) [inst : Field F], Not (MatroidReconst.IsRepresentableOver F MatroidReconst.M₂))",
+      "MatroidReconst.MatroidIso.eRank_eq": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} (e : MatroidReconst.MatroidIso M N), Eq M.eRank N.eRank",
+      "MatroidReconst.MatroidIso.isLoop_iff": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} (e : MatroidReconst.MatroidIso M N) (x : M.E.Elem),   Iff (M.IsLoop x.val) (N.IsLoop (EquivLike.toFunLike.coe e.toEquiv x).val)",
+      "MatroidReconst.MatroidIso.loops_encard_eq": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} (e : MatroidReconst.MatroidIso M N),   Eq M.loops.encard N.loops.encard",
+      "MatroidReconst.HasAlignedDeck.dual": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} {s : Equiv α β},   MatroidReconst.HasAlignedDeck M N s → MatroidReconst.HasAlignedDeck M.dual N.dual s",
+      "MatroidReconst.deleteElem_eRank_of_not_isColoop": "∀ {α : Type u_1} {M : Matroid α} {e : α},   Not (M.IsColoop e) → Eq (M.delete (Set.instSingletonSet.singleton e)).eRank M.eRank",
+      "MatroidReconst.contractElem_eRank_add_one_of_not_isLoop": "∀ {α : Type u_1} {M : Matroid α} {e : α},   Set.instMembership.mem M.E e →     Not (M.IsLoop e) → Eq (instHAdd.hAdd (M.contract (Set.instSingletonSet.singleton e)).eRank 1) M.eRank",
+      "MatroidReconst.deleteElem_eRank_add_one_of_isColoop": "∀ {α : Type u_1} {M : Matroid α} {e : α},   M.IsColoop e → Eq (instHAdd.hAdd (M.delete (Set.instSingletonSet.singleton e)).eRank 1) M.eRank",
+      "MatroidReconst.contractElem_eRank_add_one_of_isColoop": "∀ {α : Type u_1} {M : Matroid α} {e : α},   M.IsColoop e → Eq (instHAdd.hAdd (M.contract (Set.instSingletonSet.singleton e)).eRank 1) M.eRank",
+      "MatroidReconst.deleteElem_eRank_of_isLoop": "∀ {α : Type u_1} {M : Matroid α} {e : α}, M.IsLoop e → Eq (M.delete (Set.instSingletonSet.singleton e)).eRank M.eRank",
+      "MatroidReconst.contractElem_eRank_of_isLoop": "∀ {α : Type u_1} {M : Matroid α} {e : α}, M.IsLoop e → Eq (M.contract (Set.instSingletonSet.singleton e)).eRank M.eRank",
+      "MatroidReconst.eRank_eq_coe_toNat": "∀ {α : Type u_1} [Fintype α] (M : Matroid α), Eq M.eRank M.eRank.toNat.cast",
+      "MatroidReconst.card_rank_cases": "∀ {α : Type u_1} [Fintype α] (M : Matroid α),   Eq M.E Set.univ →     ∀ (e : α),       Or         (And (M.IsLoop e)           (And (Eq (M.delete (Set.instSingletonSet.singleton e)).eRank.toNat M.eRank.toNat)             (Eq (M.contract (Set.instSingletonSet.singleton e)).eRank.toNat M.eRank.toNat)))         (Or           (And (M.IsColoop e)             (And (Eq (instHAdd.hAdd (M.delete (Set.instSingletonSet.singleton e)).eRank.toNat 1) M.eRank.toNat)               (Eq (instHAdd.hAdd (M.contract (Set.instSingletonSet.singleton e)).eRank.toNat 1) M.eRank.toNat)))           (And (Not (M.IsLoop e))             (And (Not (M.IsColoop e))               (And (Eq (M.delete (Set.instSingletonSet.singleton e)).eRank.toNat M.eRank.toNat)                 (Eq (instHAdd.hAdd (M.contract (Set.instSingletonSet.singleton e)).eRank.toNat 1) M.eRank.toNat)))))",
+      "MatroidReconst.eRank_eq_zero_of_forall_isLoop": "∀ {α : Type u_1} [Fintype α] (M : Matroid α), (∀ (e : α), M.IsLoop e) → Eq M.eRank 0",
+      "MatroidReconst.eRank_eq_card_of_forall_isColoop": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α), (∀ (e : α), M.IsColoop e) → Eq M.eRank (Fintype.card α).cast",
+      "MatroidReconst.HasAlignedDeck.eRank_eq": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] {M : Matroid α} {N : Matroid β} {s : Equiv α β},   Eq M.E Set.univ →     Eq N.E Set.univ → instLENat.le 2 (Fintype.card α) → MatroidReconst.HasAlignedDeck M N s → Eq M.eRank N.eRank",
+      "MatroidReconst.HasAlignedDeck.isLoop_iff": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] {M : Matroid α} {N : Matroid β} {s : Equiv α β},   Eq M.E Set.univ →     Eq N.E Set.univ →       instLENat.le 2 (Fintype.card α) →         MatroidReconst.HasAlignedDeck M N s → ∀ (e : α), Iff (M.IsLoop e) (N.IsLoop (EquivLike.toFunLike.coe s e))",
+      "MatroidReconst.HasAlignedDeck.isColoop_iff": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] {M : Matroid α} {N : Matroid β} {s : Equiv α β},   Eq M.E Set.univ →     Eq N.E Set.univ →       instLENat.le 2 (Fintype.card α) →         MatroidReconst.HasAlignedDeck M N s → ∀ (e : α), Iff (M.IsColoop e) (N.IsColoop (EquivLike.toFunLike.coe s e))",
+      "MatroidReconst.minor_reconstructible_of_exists_isLoop": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α}   {N : Matroid β} {s : Equiv α β},   Eq M.E Set.univ →     Eq N.E Set.univ →       instLENat.le 2 (Fintype.card α) →         MatroidReconst.HasAlignedDeck M N s → (Exists fun e => M.IsLoop e) → Nonempty (MatroidReconst.MatroidIso M N)",
+      "MatroidReconst.minor_reconstructible_of_exists_isColoop": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α}   {N : Matroid β} {s : Equiv α β},   Eq M.E Set.univ →     Eq N.E Set.univ →       instLENat.le 2 (Fintype.card α) →         MatroidReconst.HasAlignedDeck M N s → (Exists fun e => M.IsColoop e) → Nonempty (MatroidReconst.MatroidIso M N)",
+      "MatroidReconst.parallelClass_encard_add_loops": "∀ {α : Type u_1} [Fintype α] {M : Matroid α},   Eq M.E Set.univ →     ∀ (e : α),       Eq         (instHAdd.hAdd           (Set.ofPred fun x =>               And (M.IsNonloop x)                 (Eq (M.closure (Set.instSingletonSet.singleton x))                   (M.closure (Set.instSingletonSet.singleton e)))).encard           M.loops.encard)         (instHAdd.hAdd (M.contract (Set.instSingletonSet.singleton e)).loops.encard 1)",
+      "MatroidReconst.minor_reconstructible_of_eRank_le_two": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α}   {N : Matroid β} {s : Equiv α β},   Eq M.E Set.univ →     Eq N.E Set.univ →       instLENat.le 2 (Fintype.card α) →         instLEENat.le M.eRank 2 → MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N)",
+      "MatroidReconst.minor_reconstructible_of_corank_le_two": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α}   {N : Matroid β} {s : Equiv α β},   Eq M.E Set.univ →     Eq N.E Set.univ →       instLENat.le 2 (Fintype.card α) →         instLEENat.le M.dual.eRank 2 → MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N)",
+      "MatroidReconst.truncate_ground": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α) (hr : instLEENat.le 1 M.eRank),   Eq (MatroidReconst.truncate M hr).E M.E",
+      "MatroidReconst.truncate_indep_iff": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α) (hr : instLEENat.le 1 M.eRank) (I : Set α),   Iff ((MatroidReconst.truncate M hr).Indep I) (And (M.Indep I) (instLTENat.lt I.encard M.eRank))",
+      "MatroidReconst.truncate_deleteElem_of_not_isColoop": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α) (hr : instLEENat.le 1 M.eRank) {e : α} (he : Not (M.IsColoop e)),   Eq ((MatroidReconst.truncate M hr).delete (Set.instSingletonSet.singleton e))     (MatroidReconst.truncate (M.delete (Set.instSingletonSet.singleton e)) ⋯)",
+      "MatroidReconst.truncate_deleteElem_of_isColoop": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α) (hr : instLEENat.le 1 M.eRank) {e : α},   M.IsColoop e →     Eq ((MatroidReconst.truncate M hr).delete (Set.instSingletonSet.singleton e))       (M.delete (Set.instSingletonSet.singleton e))",
+      "MatroidReconst.one_le_contractElem_eRank": "∀ {α : Type u_1} [Fintype α] {M : Matroid α},   instLEENat.le 2 M.eRank →     ∀ {e : α},       Set.instMembership.mem M.E e →         Not (M.IsLoop e) → instLEENat.le 1 (M.contract (Set.instSingletonSet.singleton e)).eRank",
+      "MatroidReconst.truncate_contractElem_of_not_isLoop": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α) (hr : instLEENat.le 2 M.eRank) {e : α}   (heE : Set.instMembership.mem M.E e) (he : Not (M.IsLoop e)),   Eq ((MatroidReconst.truncate M ⋯).contract (Set.instSingletonSet.singleton e))     (MatroidReconst.truncate (M.contract (Set.instSingletonSet.singleton e)) ⋯)",
+      "MatroidReconst.truncate_contractElem_of_isLoop": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α) (hr : instLEENat.le 1 M.eRank) {e : α} (he : M.IsLoop e),   Eq ((MatroidReconst.truncate M hr).contract (Set.instSingletonSet.singleton e))     (MatroidReconst.truncate (M.delete (Set.instSingletonSet.singleton e)) ⋯)",
+      "MatroidReconst.truncate_indepAxioms": "∀ {α : Type u_1} [Fintype α] (M : Matroid α),   instLEENat.le 1 M.eRank →     And (instLTENat.lt Set.instEmptyCollection.emptyCollection.encard M.eRank)       (∀ ⦃I J : Set α⦄,         And (M.Indep I) (instLTENat.lt I.encard M.eRank) →           Not (Maximal (fun K => And (M.Indep K) (instLTENat.lt K.encard M.eRank)) I) →             Maximal (fun K => And (M.Indep K) (instLTENat.lt K.encard M.eRank)) J →               Exists fun e =>                 And (Set.instMembership.mem (Set.instSDiff.sdiff J I) e)                   (And (M.Indep (Set.instInsert.insert e I))                     (instLTENat.lt (Set.instInsert.insert e I).encard M.eRank)))",
+      "MatroidReconst.HasAlignedDeck.truncate": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] {M₁ : Matroid α} {M₂ : Matroid β}   {s : Equiv α β} (hM₁ : Eq M₁.E Set.univ) (hM₂ : Eq M₂.E Set.univ) (hn : instLENat.le 2 (Fintype.card α))   (hr : instLEENat.le 2 M₁.eRank) (hdeck : MatroidReconst.HasAlignedDeck M₁ M₂ s),   MatroidReconst.HasAlignedDeck (MatroidReconst.truncate M₁ ⋯) (MatroidReconst.truncate M₂ ⋯) s",
+      "MatroidReconst.card_edgeFinset_induce_add_degree": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (x : V),   Eq     (instHAdd.hAdd (SimpleGraph.induce (Set.instCompl.compl (Set.instSingletonSet.singleton x)) G).edgeFinset.card       (G.degree x))     G.edgeFinset.card",
+      "MatroidReconst.spanSubCount_iso_eq": "∀ {U : Type u_1} {V : Type u_2} {W : Type u_3} [inst : Fintype V] [inst_1 : Fintype W] (K : SimpleGraph U)   {G : SimpleGraph V} {G' : SimpleGraph W} (φ : G.Iso G'),   Eq (MatroidReconst.spanSubCount K G) (MatroidReconst.spanSubCount K G')",
+      "MatroidReconst.kelly_spanSubCount": "∀ {U : Type u_1} {V : Type u_2} [inst : Fintype U] [inst_1 : Fintype V] [DecidableEq U] [DecidableEq V]   (K : SimpleGraph U) [inst_4 : DecidableRel K.Adj] (G : SimpleGraph V) [inst_5 : DecidableRel G.Adj],   Eq (instHMul.hMul (instHSub.hSub G.edgeFinset.card K.edgeFinset.card) (MatroidReconst.spanSubCount K G))     (G.edgeFinset.sum fun e => MatroidReconst.spanSubCount K (G.deleteEdges (Set.instSingletonSet.singleton e)))",
+      "MatroidReconst.spanSubCount_eq_of_edgeDeck": "∀ {U : Type u_1} {V : Type u_2} {W : Type u_3} [inst : Fintype U] [inst_1 : Fintype V] [inst_2 : Fintype W]   [DecidableEq U] [inst_4 : DecidableEq V] [inst_5 : DecidableEq W] (K : SimpleGraph U) [inst_6 : DecidableRel K.Adj]   {G : SimpleGraph V} {H : SimpleGraph W} [inst_7 : DecidableRel G.Adj] [inst_8 : DecidableRel H.Adj],   MatroidReconst.HasSameEdgeDeck G H →     instLTNat.lt K.edgeFinset.card G.edgeFinset.card →       Eq (MatroidReconst.spanSubCount K G) (MatroidReconst.spanSubCount K H)",
+      "MatroidReconst.vertexSubCount_iso_eq": "∀ {U : Type u_1} {V : Type u_2} {W : Type u_3} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]   [inst_3 : DecidableEq W] (K : SimpleGraph U) {G : SimpleGraph V} {G' : SimpleGraph W} (φ : G.Iso G'),   Eq (MatroidReconst.vertexSubCount K G) (MatroidReconst.vertexSubCount K G')",
+      "MatroidReconst.kelly_vertexSubCount": "∀ {U : Type u_1} {V : Type u_2} [inst : Fintype U] [inst_1 : Fintype V] [DecidableEq U] [inst_3 : DecidableEq V]   (K : SimpleGraph U) [inst_4 : DecidableRel K.Adj] (G : SimpleGraph V) [inst_5 : DecidableRel G.Adj],   Eq (instHMul.hMul (instHSub.hSub G.edgeFinset.card K.edgeFinset.card) (MatroidReconst.vertexSubCount K G))     (G.edgeFinset.sum fun e => MatroidReconst.vertexSubCount K (G.deleteEdges (Set.instSingletonSet.singleton e)))",
+      "MatroidReconst.greenwell_vertexDeck_of_noIsolated": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj],   MatroidReconst.NoIsolatedVertices G →     MatroidReconst.NoIsolatedVertices H →       instLENat.le 1 G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → MatroidReconst.HasSameVertexDeck G H",
+      "MatroidReconst.greenwell_noIsolated_of_edgeDeck": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj],   MatroidReconst.NoIsolatedVertices G →     instLENat.le 4 G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → MatroidReconst.NoIsolatedVertices H",
+      "MatroidReconst.greenwell_1971_vertexDeck_of_edgeDeck": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj],   MatroidReconst.NoIsolatedVertices G →     instLENat.le 4 G.edgeFinset.card →       MatroidReconst.HasSameEdgeDeck G H →         And (MatroidReconst.NoIsolatedVertices H) (MatroidReconst.HasSameVertexDeck G H)",
+      "MatroidReconst.lineOfEdge_card": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (e : Subtype fun x => SetLike.instMembership.mem G.edgeFinset x), Eq (MatroidReconst.lineOfEdge G e).card 3",
+      "MatroidReconst.lineOfEdge_injective": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   Function.Injective (MatroidReconst.lineOfEdge G)",
+      "MatroidReconst.graphLines_isSparsePaving": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   instLENat.le 2 G.edgeFinset.card → MatroidReconst.IsSparsePaving 3 (MatroidReconst.graphLines G)",
+      "MatroidReconst.graphMatroid_ground": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (hE2 : instLENat.le 2 G.edgeFinset.card), Eq (MatroidReconst.graphMatroid G hE2).E Set.univ",
+      "MatroidReconst.graphMatroid_eRank": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (hE2 : instLENat.le 2 G.edgeFinset.card), Eq (MatroidReconst.graphMatroid G hE2).eRank 3",
+      "MatroidReconst.graphIso_of_graphMatroidIso": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (hG : instLENat.le 2 G.edgeFinset.card) (hH : instLENat.le 2 H.edgeFinset.card)   (φ : MatroidReconst.MatroidIso (MatroidReconst.graphMatroid G hG) (MatroidReconst.graphMatroid H hH)),   Nonempty (G.Iso H)",
+      "MatroidReconst.graphMatroid_alignedDeck": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (hG : instLENat.le 2 G.edgeFinset.card) (hH : instLENat.le 2 H.edgeFinset.card),   MatroidReconst.HasSameEdgeDeck G H →     MatroidReconst.HasSameVertexDeck G H →       Exists fun s =>         MatroidReconst.HasAlignedDeck (MatroidReconst.graphMatroid G hG) (MatroidReconst.graphMatroid H hH) s",
+      "MatroidReconst.Rank3MinorReconstructible.of_equiv": "MatroidReconst.Rank3MinorReconstructible →   ∀ {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] {M : Matroid α} {N : Matroid β} {s : Equiv α β},     Eq M.E Set.univ →       Eq N.E Set.univ → Eq M.eRank 3 → MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N)",
+      "MatroidReconst.rank3_reconstructible_implies_vertex_edge_reconstructible": "MatroidReconst.Rank3MinorReconstructible →   ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]     [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]     [inst_5 : DecidableRel H.Adj],     instLENat.le 2 G.edgeFinset.card →       MatroidReconst.HasSameEdgeDeck G H → MatroidReconst.HasSameVertexDeck G H → Nonempty (G.Iso H)",
+      "MatroidReconst.rank3_reconstructible_implies_ERC": "MatroidReconst.Rank3MinorReconstructible →   ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]     [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]     [inst_5 : DecidableRel H.Adj],     MatroidReconst.NoIsolatedVertices G →       instLENat.le 4 G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → Nonempty (G.Iso H)",
+      "MatroidReconst.MatroidIso.ext": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} {φ₁ φ₂ : MatroidReconst.MatroidIso M N},   Eq φ₁.toEquiv φ₂.toEquiv → Eq φ₁ φ₂",
+      "MatroidReconst.sparsePaving_iso_maps_H": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]   [inst_3 : DecidableEq β] {r : Nat} {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂)   (φ : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)),   Eq (Finset.image (Finset.image (EquivLike.toFunLike.coe (φ.toEquivUniv ⋯ ⋯))) H₁) H₂",
+      "MatroidReconst.sparsePaving_iso_card_nonBases_eq": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]   [inst_3 : DecidableEq β] {r : Nat} {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂)   (φ : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)),   Eq H₁.card H₂.card",
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasIsolatedOnePtVertex": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]   [inst_3 : DecidableEq β] {r : Nat} {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂)   (φ : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)),   MatroidReconst.HasIsolatedOnePtVertex H₁ → MatroidReconst.HasIsolatedOnePtVertex H₂",
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtDegGeThree": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]   [inst_3 : DecidableEq β] {r : Nat} {H₁ : Finset (Finset α)} {H₂ : Finset (Finset β)}   (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂)   (φ : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)),   MatroidReconst.HasOnePtDegGeThree H₁ → MatroidReconst.HasOnePtDegGeThree H₂",
+      "MatroidReconst.finset_sum_pow_two_lt": "∀ {n : Nat} (S : Finset (Fin n)), instLTNat.lt (S.sum fun x => instHPow.hPow 2 x.val) (instHPow.hPow 2 n)",
+      "MatroidReconst.finset_sum_pow_two_injective": "∀ {n : Nat} {S T : Finset (Fin n)},   Eq (S.sum fun x => instHPow.hPow 2 x.val) (T.sum fun x => instHPow.hPow 2 x.val) → Eq S T",
+      "MatroidReconst.sparsePaving_fin8_aut_card": "∀ {H : Finset (Finset (Fin 8))} (h : MatroidReconst.IsSparsePaving 4 H)   (qs : List (Prod (Fin 8) (Prod (Fin 8) (Prod (Fin 8) (Fin 8))))),   Eq H (List.map (fun q => MatroidReconst.quad q.fst q.snd.fst q.snd.snd.fst q.snd.snd.snd) qs).toFinset →     Eq         (qs.all fun q =>           instBEqOfDecidableEq.beq (MatroidReconst.quad q.fst q.snd.fst q.snd.snd.fst q.snd.snd.snd).card 4)         Bool.true →       (∀ (x : Fin 8), Eq (MatroidReconst.degQs qs x) (Finset.filter (fun F => SetLike.instMembership.mem F x) H).card) →         (∀ (x y : Fin 8),             Eq (MatroidReconst.pairQs qs x y)               (Finset.filter (fun F => And (SetLike.instMembership.mem F x) (SetLike.instMembership.mem F y)) H).card) →           (MatroidReconst.autList8 qs).Nodup →             Eq               (Nat.card                 (MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h)                   (MatroidReconst.sparsePavingMatroid h)))               (MatroidReconst.autList8 qs).length",
+      "MatroidReconst.M₁_M₂_hasAlignedDeck": "MatroidReconst.HasAlignedDeck MatroidReconst.M₁ MatroidReconst.M₂ MatroidReconst.sPerm",
+      "MatroidReconst.M₁_aut_card": "Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₁)) 1",
+      "MatroidReconst.M₂_aut_card": "Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.M₂)) 4",
+      "MatroidReconst.H_A_card": "Eq MatroidReconst.H_A.card 8",
+      "MatroidReconst.H_B_card": "Eq MatroidReconst.H_B.card 8",
+      "MatroidReconst.H_A_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_A",
+      "MatroidReconst.H_B_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_B",
+      "MatroidReconst.matroidA_eRank": "Eq MatroidReconst.matroidA.eRank 4",
+      "MatroidReconst.matroidB_eRank": "Eq MatroidReconst.matroidB.eRank 4",
+      "MatroidReconst.H_A_exists_base_avoiding": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4)       (And (Not (SetLike.instMembership.mem MatroidReconst.H_A B)) (Not (SetLike.instMembership.mem B e)))",
+      "MatroidReconst.H_B_exists_base_avoiding": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4)       (And (Not (SetLike.instMembership.mem MatroidReconst.H_B B)) (Not (SetLike.instMembership.mem B e)))",
+      "MatroidReconst.H_A_exists_base_containing": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4) (And (Not (SetLike.instMembership.mem MatroidReconst.H_A B)) (SetLike.instMembership.mem B e))",
+      "MatroidReconst.H_B_exists_base_containing": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4) (And (Not (SetLike.instMembership.mem MatroidReconst.H_B B)) (SetLike.instMembership.mem B e))",
+      "MatroidReconst.matroidA_matroidB_hasAlignedDeck": "MatroidReconst.HasAlignedDeck MatroidReconst.matroidA MatroidReconst.matroidB (Equiv.refl (Fin 8))",
+      "MatroidReconst.hasOnePtFourCycle_H_A": "MatroidReconst.HasOnePtFourCycle MatroidReconst.H_A",
+      "MatroidReconst.not_hasOnePtFourCycle_H_B": "Not (MatroidReconst.HasOnePtFourCycle MatroidReconst.H_B)",
+      "MatroidReconst.matroidA_not_iso_matroidB": "Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidB))",
+      "MatroidReconst.matroidA_pointTransitive": "MatroidReconst.IsPointTransitive MatroidReconst.matroidA",
+      "MatroidReconst.matroidB_pointTransitive": "MatroidReconst.IsPointTransitive MatroidReconst.matroidB",
+      "MatroidReconst.matroidA_aut_card": "Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidA)) 32",
+      "MatroidReconst.matroidB_aut_card": "Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidB)) 8",
+      "MatroidReconst.H_C_card": "Eq MatroidReconst.H_C.card 7",
+      "MatroidReconst.H_D_card": "Eq MatroidReconst.H_D.card 7",
+      "MatroidReconst.H_C_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_C",
+      "MatroidReconst.H_D_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_D",
+      "MatroidReconst.matroidC_eRank": "Eq MatroidReconst.matroidC.eRank 4",
+      "MatroidReconst.matroidD_eRank": "Eq MatroidReconst.matroidD.eRank 4",
+      "MatroidReconst.H_C_exists_base_avoiding": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4)       (And (Not (SetLike.instMembership.mem MatroidReconst.H_C B)) (Not (SetLike.instMembership.mem B e)))",
+      "MatroidReconst.H_D_exists_base_avoiding": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4)       (And (Not (SetLike.instMembership.mem MatroidReconst.H_D B)) (Not (SetLike.instMembership.mem B e)))",
+      "MatroidReconst.H_C_exists_base_containing": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4) (And (Not (SetLike.instMembership.mem MatroidReconst.H_C B)) (SetLike.instMembership.mem B e))",
+      "MatroidReconst.H_D_exists_base_containing": "∀ (e : Fin 8),   Exists fun B =>     And (Eq B.card 4) (And (Not (SetLike.instMembership.mem MatroidReconst.H_D B)) (SetLike.instMembership.mem B e))",
+      "MatroidReconst.matroidC_matroidD_hasAlignedDeck": "MatroidReconst.HasAlignedDeck MatroidReconst.matroidC MatroidReconst.matroidD MatroidReconst.sCD",
+      "MatroidReconst.matroidC_aut_card": "Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidC MatroidReconst.matroidC)) 3",
+      "MatroidReconst.matroidD_aut_card": "Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidD MatroidReconst.matroidD)) 3",
+      "MatroidReconst.hasIsolatedOnePtVertex_H_D": "MatroidReconst.HasIsolatedOnePtVertex MatroidReconst.H_D",
+      "MatroidReconst.not_hasIsolatedOnePtVertex_H_C": "Not (MatroidReconst.HasIsolatedOnePtVertex MatroidReconst.H_C)",
+      "MatroidReconst.not_hasIsolatedOnePtVertex_H₁": "Not (MatroidReconst.HasIsolatedOnePtVertex MatroidReconst.H₁)",
+      "MatroidReconst.not_hasIsolatedOnePtVertex_H₂": "Not (MatroidReconst.HasIsolatedOnePtVertex MatroidReconst.H₂)",
+      "MatroidReconst.hasOnePtDegGeThree_H_C": "MatroidReconst.HasOnePtDegGeThree MatroidReconst.H_C",
+      "MatroidReconst.not_hasOnePtDegGeThree_H₁": "Not (MatroidReconst.HasOnePtDegGeThree MatroidReconst.H₁)",
+      "MatroidReconst.not_hasOnePtDegGeThree_H₂": "Not (MatroidReconst.HasOnePtDegGeThree MatroidReconst.H₂)",
+      "MatroidReconst.matroidC_not_iso_matroidD": "Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidC MatroidReconst.matroidD))",
+      "MatroidReconst.six_n8_matroids_pairwise_nonIso": "And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₂)))   (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidA)))     (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidB)))       (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidC)))         (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidD)))           (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidA)))             (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidB)))               (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidC)))                 (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidD)))                   (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidB)))                     (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidC)))                       (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidD)))                         (And                           (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidC)))                           (And                             (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidD)))                             (Not                               (Nonempty                                 (MatroidReconst.MatroidIso MatroidReconst.matroidC                                   MatroidReconst.matroidD))))))))))))))))",
+      "MatroidReconst.sparsePaving_fin8_rank4_indep_of_card_le_three": "∀ {H : Finset (Finset (Fin 8))} (h : MatroidReconst.IsSparsePaving 4 H) (I : Set (Fin 8)),   instLEENat.le I.encard 3 → (MatroidReconst.sparsePavingMatroid h).Indep I",
+      "MatroidReconst.sparsePaving_fin8_rank4_truncate_uniform": "∀ {H : Finset (Finset (Fin 8))} (h : MatroidReconst.IsSparsePaving 4 H) (I : Set (Fin 8)),   Iff ((MatroidReconst.truncate (MatroidReconst.sparsePavingMatroid h) ⋯).Indep I) (instLEENat.le I.encard 3)",
+      "MatroidReconst.six_n8_matroids_truncate_eq_U38": "∀ (I : Set (Fin 8)),   And     (Iff ((MatroidReconst.truncate MatroidReconst.M₁ MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_1).Indep I)       (instLEENat.le I.encard 3))     (And       (Iff ((MatroidReconst.truncate MatroidReconst.M₂ MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_2).Indep I)         (instLEENat.le I.encard 3))       (And         (Iff           ((MatroidReconst.truncate MatroidReconst.matroidA                 MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_3).Indep             I)           (instLEENat.le I.encard 3))         (And           (Iff             ((MatroidReconst.truncate MatroidReconst.matroidB                   MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_4).Indep               I)             (instLEENat.le I.encard 3))           (And             (Iff               ((MatroidReconst.truncate MatroidReconst.matroidC                     MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_5).Indep                 I)               (instLEENat.le I.encard 3))             (Iff               ((MatroidReconst.truncate MatroidReconst.matroidD                     MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_6).Indep                 I)               (instLEENat.le I.encard 3))))))",
+      "MatroidReconst.failingPair_dual_iff": "∀ {α : Type u_1} {β : Type u_2} {M : Matroid α} {N : Matroid β} {s : Equiv α β},   Iff (And (MatroidReconst.HasAlignedDeck M N s) (Not (Nonempty (MatroidReconst.MatroidIso M N))))     (And (MatroidReconst.HasAlignedDeck M.dual N.dual s) (Not (Nonempty (MatroidReconst.MatroidIso M.dual N.dual))))",
+      "MatroidReconst.dual_eRank_add_eRank": "∀ {α : Type u_1} [inst : Fintype α] (M : Matroid α),   Eq M.E Set.univ → Eq (instHAdd.hAdd M.dual.eRank M.eRank) (Fintype.card α).cast",
+      "MatroidReconst.WLSIsomorphic.refl": "∀ {m : Nat} (w : Fin m → Nat) (L : Finset (Finset (Fin m))), MatroidReconst.WLSIsomorphic w L w L",
+      "MatroidReconst.WLSIsomorphic.symm": "∀ {m₁ m₂ : Nat} {w₁ : Fin m₁ → Nat} {L₁ : Finset (Finset (Fin m₁))} {w₂ : Fin m₂ → Nat} {L₂ : Finset (Finset (Fin m₂))},   MatroidReconst.WLSIsomorphic w₁ L₁ w₂ L₂ → MatroidReconst.WLSIsomorphic w₂ L₂ w₁ L₁",
+      "MatroidReconst.WLSIsomorphic.trans": "∀ {m₁ m₂ m₃ : Nat} {w₁ : Fin m₁ → Nat} {L₁ : Finset (Finset (Fin m₁))} {w₂ : Fin m₂ → Nat}   {L₂ : Finset (Finset (Fin m₂))} {w₃ : Fin m₃ → Nat} {L₃ : Finset (Finset (Fin m₃))},   MatroidReconst.WLSIsomorphic w₁ L₁ w₂ L₂ →     MatroidReconst.WLSIsomorphic w₂ L₂ w₃ L₃ → MatroidReconst.WLSIsomorphic w₁ L₁ w₃ L₃",
+      "MatroidReconst.LineSysIso.refl": "∀ {m : Nat} (L : Finset (Finset (Fin m))), MatroidReconst.LineSysIso L L",
+      "MatroidReconst.LineSysIso.symm": "∀ {m : Nat} {L₁ L₂ : Finset (Finset (Fin m))}, MatroidReconst.LineSysIso L₁ L₂ → MatroidReconst.LineSysIso L₂ L₁",
+      "MatroidReconst.LineSysIso.trans": "∀ {m : Nat} {L₁ L₂ L₃ : Finset (Finset (Fin m))},   MatroidReconst.LineSysIso L₁ L₂ → MatroidReconst.LineSysIso L₂ L₃ → MatroidReconst.LineSysIso L₁ L₃",
+      "MatroidReconst.WLSIsomorphic.cdeckMultiset_eq": "∀ {m₁ m₂ : Nat} {w₁ : Fin m₁ → Nat} {L₁ : Finset (Finset (Fin m₁))} {w₂ : Fin m₂ → Nat} {L₂ : Finset (Finset (Fin m₂))},   MatroidReconst.WLSIsomorphic w₁ L₁ w₂ L₂ →     Eq (MatroidReconst.wlsCDeckMultiset m₁ w₁ L₁) (MatroidReconst.wlsCDeckMultiset m₂ w₂ L₂)",
+      "MatroidReconst.WLSIsomorphic.cdeckHash_eq": "∀ {m₁ m₂ : Nat} {w₁ : Fin m₁ → Nat} {L₁ : Finset (Finset (Fin m₁))} {w₂ : Fin m₂ → Nat} {L₂ : Finset (Finset (Fin m₂))},   MatroidReconst.WLSIsomorphic w₁ L₁ w₂ L₂ →     Eq (MatroidReconst.cdeckHash (MatroidReconst.wlsCDeckMultiset m₁ w₁ L₁))       (MatroidReconst.cdeckHash (MatroidReconst.wlsCDeckMultiset m₂ w₂ L₂))",
+      "MatroidReconst.mem_lineOfNat": "∀ {m : Nat} {ℓ : List Nat} {y : Fin m},   Iff (SetLike.instMembership.mem (MatroidReconst.lineOfNat m ℓ) y) (List.instMembership.mem ℓ y.val)",
+      "MatroidReconst.classify_simple_m3": "∀ {L : Finset (Finset (Fin 3))},   MatroidReconst.IsRank3LineSys 3 L →     Exists fun k =>       And (instLTNat.lt k (MatroidReconst.modelsNat 3).length)         (MatroidReconst.LineSysIso L (MatroidReconst.modelLines 3 k))",
+      "MatroidReconst.classify_simple_m4": "∀ {L : Finset (Finset (Fin 4))},   MatroidReconst.IsRank3LineSys 4 L →     Exists fun k =>       And (instLTNat.lt k (MatroidReconst.modelsNat 4).length)         (MatroidReconst.LineSysIso L (MatroidReconst.modelLines 4 k))",
+      "MatroidReconst.classify_simple_m5": "∀ {L : Finset (Finset (Fin 5))},   MatroidReconst.IsRank3LineSys 5 L →     Exists fun k =>       And (instLTNat.lt k (MatroidReconst.modelsNat 5).length)         (MatroidReconst.LineSysIso L (MatroidReconst.modelLines 5 k))",
+      "MatroidReconst.classify_simple_m6": "∀ {L : Finset (Finset (Fin 6))},   MatroidReconst.IsRank3LineSys 6 L →     Exists fun k =>       And (instLTNat.lt k (MatroidReconst.modelsNat 6).length)         (MatroidReconst.LineSysIso L (MatroidReconst.modelLines 6 k))",
+      "MatroidReconst.classify_simple_m7_no6": "∀ {L : Finset (Finset (Fin 7))},   MatroidReconst.IsRank3LineSys 7 L →     (∀ (ℓ : Finset (Fin 7)), SetLike.instMembership.mem L ℓ → instLENat.le ℓ.card 5) →       Exists fun k =>         And (instLTNat.lt k (MatroidReconst.modelsNat 7).length)           (MatroidReconst.LineSysIso L (MatroidReconst.modelLines 7 k))",
+      "MatroidReconst.wls_cdeck_determines_iso_6": "∀ {m₁ m₂ : Nat} {w₁ : Fin m₁ → Nat} {L₁ : Finset (Finset (Fin m₁))} {w₂ : Fin m₂ → Nat} {L₂ : Finset (Finset (Fin m₂))},   MatroidReconst.IsColooplessWLS 6 m₁ w₁ L₁ →     MatroidReconst.IsColooplessWLS 6 m₂ w₂ L₂ →       Eq (MatroidReconst.wlsCDeckMultiset m₁ w₁ L₁) (MatroidReconst.wlsCDeckMultiset m₂ w₂ L₂) →         MatroidReconst.WLSIsomorphic w₁ L₁ w₂ L₂",
+      "MatroidReconst.wls_cdeck_determines_iso_7": "∀ {m₁ m₂ : Nat} {w₁ : Fin m₁ → Nat} {L₁ : Finset (Finset (Fin m₁))} {w₂ : Fin m₂ → Nat} {L₂ : Finset (Finset (Fin m₂))},   MatroidReconst.IsColooplessWLS 7 m₁ w₁ L₁ →     MatroidReconst.IsColooplessWLS 7 m₂ w₂ L₂ →       Eq (MatroidReconst.wlsCDeckMultiset m₁ w₁ L₁) (MatroidReconst.wlsCDeckMultiset m₂ w₂ L₂) →         MatroidReconst.WLSIsomorphic w₁ L₁ w₂ L₂",
+      "MatroidReconst.MatroidIso.rank2Sig_eq": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] {K₁ : Matroid α} {K₂ : Matroid β}   (e : MatroidReconst.MatroidIso K₁ K₂), Eq (MatroidReconst.rank2Sig K₁) (MatroidReconst.rank2Sig K₂)",
+      "MatroidReconst.all_matroids_le_7_minor_reconstructible": "∀ (n : Nat),   instLENat.le 2 n →     instLENat.le n 7 →       ∀ (M N : Matroid (Fin n)),         Eq M.E Set.univ →           Eq N.E Set.univ →             ∀ (s : Equiv (Fin n) (Fin n)),               MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N)",
+      "MatroidReconst.oxley_15_4_3_min_ground_size_eq_8": "And   (∀ (n : Nat),     instLENat.le 2 n →       instLTNat.lt n 8 →         ∀ (M N : Matroid (Fin n)),           Eq M.E Set.univ →             Eq N.E Set.univ →               ∀ (s : Equiv (Fin n) (Fin n)),                 MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N))   (Exists fun M =>     Exists fun N =>       And (Eq M.E Set.univ)         (And (Eq N.E Set.univ)           (And (Exists fun s => MatroidReconst.HasAlignedDeck M N s) (Not (Nonempty (MatroidReconst.MatroidIso M N))))))",
+      "MatroidReconst.prop_rank2_trunc_erc_complete": "And   (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β}     {s : Equiv α β},     Eq M.E Set.univ →       Eq N.E Set.univ →         instLENat.le 2 (Fintype.card α) →           instLEENat.le M.eRank 2 → MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N))   (And     (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β}       {s : Equiv α β},       Eq M.E Set.univ →         Eq N.E Set.univ →           instLENat.le 2 (Fintype.card α) →             instLEENat.le M.dual.eRank 2 →               MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N))     (And       (∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] {M : Matroid α} {N : Matroid β} {s : Equiv α β}         (hM : Eq M.E Set.univ) (hN : Eq N.E Set.univ) (h2 : instLENat.le 2 (Fintype.card α))         (hrM : instLEENat.le 2 M.eRank) (hdeck : MatroidReconst.HasAlignedDeck M N s),         MatroidReconst.HasAlignedDeck (MatroidReconst.truncate M ⋯) (MatroidReconst.truncate N ⋯) s)       (MatroidReconst.Rank3MinorReconstructible →         ∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V] [inst_3 : DecidableEq W]           {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj] [inst_5 : DecidableRel H.Adj],           MatroidReconst.NoIsolatedVertices G →             instLENat.le 4 G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → Nonempty (G.Iso H))))",
+      "MatroidReconst.prop_census_min_size_and_n8_pairs": "And   (∀ (n : Nat),     instLENat.le 2 n →       instLENat.le n 7 →         ∀ (M N : Matroid (Fin n)),           Eq M.E Set.univ →             Eq N.E Set.univ →               ∀ (s : Equiv (Fin n) (Fin n)),                 MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N))   (And (MatroidReconst.HasAlignedDeck MatroidReconst.M₁ MatroidReconst.M₂ MatroidReconst.sPerm)     (And (MatroidReconst.HasAlignedDeck MatroidReconst.matroidA MatroidReconst.matroidB (Equiv.refl (Fin 8)))       (And (MatroidReconst.HasAlignedDeck MatroidReconst.matroidC MatroidReconst.matroidD MatroidReconst.sCD)         (And           (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₁)) 1)             (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.M₂)) 4)               (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidA)) 32)                 (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidB)) 8)                   (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidC MatroidReconst.matroidC)) 3)                     (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidD MatroidReconst.matroidD)) 3))))))           (And (MatroidReconst.IsPointTransitive MatroidReconst.matroidA)             (MatroidReconst.IsPointTransitive MatroidReconst.matroidB))))))",
+      "MatroidReconst.matroidA_bases_card": "Eq (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_A B))) Finset.univ).card   62",
+      "MatroidReconst.matroidB_bases_card": "Eq (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_B B))) Finset.univ).card   62",
+      "MatroidReconst.matroidC_bases_card": "Eq (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_C B))) Finset.univ).card   63",
+      "MatroidReconst.matroidD_bases_card": "Eq (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_D B))) Finset.univ).card   63",
+      "MatroidReconst.paper_prop1_representability": "And (MatroidReconst.IsRepresentableOver Rat MatroidReconst.M₁)   (And     (∀ (F : Type u) [inst : Field F] [CharZero F],       MatroidReconst.IsVectorRep F MatroidReconst.M₁ (MatroidReconst.m1Vec F))     (And       (∀ (i₀ i₁ i₂ i₃ : Fin 8),         instLTFin.lt i₀ i₁ →           instLTFin.lt i₁ i₂ →             instLTFin.lt i₂ i₃ →               Iff                 (Eq                   (MatroidReconst.det4 (MatroidReconst.m1VecZ i₀) (MatroidReconst.m1VecZ i₁) (MatroidReconst.m1VecZ i₂)                     (MatroidReconst.m1VecZ i₃))                   0)                 (SetLike.instMembership.mem MatroidReconst.H₁ (MatroidReconst.quad i₀ i₁ i₂ i₃)))       (And         (And           (∀ (e : Fin 8),             SetLike.instMembership.mem (MatroidReconst.quad 0 1 2 3) e → Eq (MatroidReconst.m1PointZ e 2) 0)           (And             (∀ (e : Fin 8),               SetLike.instMembership.mem (MatroidReconst.quad 0 1 4 5) e → Eq (MatroidReconst.m1PointZ e 1) 0)             (And               (∀ (e : Fin 8),                 SetLike.instMembership.mem (MatroidReconst.quad 0 2 4 6) e → Eq (MatroidReconst.m1PointZ e 0) 0)               (And                 (∀ (e : Fin 8),                   SetLike.instMembership.mem (MatroidReconst.quad 1 2 4 7) e →                     Eq                       (instHAdd.hAdd                         (instHAdd.hAdd (instHMul.hMul 3 (MatroidReconst.m1PointZ e 0))                           (instHMul.hMul 2 (MatroidReconst.m1PointZ e 1)))                         (instHMul.hMul 3 (MatroidReconst.m1PointZ e 2)))                       6)                 (And                   (∀ (e : Fin 8),                     SetLike.instMembership.mem (MatroidReconst.quad 1 3 5 6) e →                       Eq                         (instHAdd.hAdd                           (instHAdd.hAdd (instHMul.hMul 2 (MatroidReconst.m1PointZ e 0)) (MatroidReconst.m1PointZ e 1))                           (MatroidReconst.m1PointZ e 2))                         4)                   (And                     (∀ (e : Fin 8),                       SetLike.instMembership.mem (MatroidReconst.quad 2 3 5 7) e →                         Eq                           (instHAdd.hAdd (instHAdd.hAdd (MatroidReconst.m1PointZ e 0) (MatroidReconst.m1PointZ e 1))                             (MatroidReconst.m1PointZ e 2))                           3)                     (∀ (e : Fin 8),                       SetLike.instMembership.mem (MatroidReconst.quad 3 4 6 7) e →                         Eq (instHAdd.hAdd (instHMul.hMul 2 (MatroidReconst.m1PointZ e 0)) (MatroidReconst.m1PointZ e 2))                           2)))))))         (∀ (F : Type u) [inst : Field F], Not (MatroidReconst.IsRepresentableOver F MatroidReconst.M₂)))))",
+      "MatroidReconst.paper_prop2_rank2_trunc_erc": "And   (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β}     {s : Equiv α β},     Eq M.E Set.univ →       Eq N.E Set.univ →         instLENat.le 2 (Fintype.card α) →           instLEENat.le M.eRank 2 → MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N))   (And     (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β}       {s : Equiv α β},       Eq M.E Set.univ →         Eq N.E Set.univ →           instLENat.le 2 (Fintype.card α) →             instLEENat.le M.dual.eRank 2 →               MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N))     (And       (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β}         {s : Equiv α β},         Eq M.E Set.univ →           Eq N.E Set.univ →             instLENat.le 2 (Fintype.card α) →               MatroidReconst.HasAlignedDeck M N s →                 (Exists fun e => M.IsLoop e) → Nonempty (MatroidReconst.MatroidIso M N))       (And         (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β}           {s : Equiv α β},           Eq M.E Set.univ →             Eq N.E Set.univ →               instLENat.le 2 (Fintype.card α) →                 MatroidReconst.HasAlignedDeck M N s →                   (Exists fun e => M.IsColoop e) → Nonempty (MatroidReconst.MatroidIso M N))         (And           (∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] {M : Matroid α} {N : Matroid β} {s : Equiv α β}             (hM : Eq M.E Set.univ) (hN : Eq N.E Set.univ) (h2 : instLENat.le 2 (Fintype.card α))             (hrM : instLEENat.le 2 M.eRank) (hdeck : MatroidReconst.HasAlignedDeck M N s),             MatroidReconst.HasAlignedDeck (MatroidReconst.truncate M ⋯) (MatroidReconst.truncate N ⋯) s)           (And             (∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V] [inst_3 : DecidableEq W]               {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj] [inst_5 : DecidableRel H.Adj],               MatroidReconst.NoIsolatedVertices G →                 instLENat.le 4 G.edgeFinset.card →                   MatroidReconst.HasSameEdgeDeck G H →                     And (MatroidReconst.NoIsolatedVertices H) (MatroidReconst.HasSameVertexDeck G H))             (And               (MatroidReconst.Rank3MinorReconstructible →                 ∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V] [inst_3 : DecidableEq W]                   {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj] [inst_5 : DecidableRel H.Adj],                   instLENat.le 2 G.edgeFinset.card →                     MatroidReconst.HasSameEdgeDeck G H → MatroidReconst.HasSameVertexDeck G H → Nonempty (G.Iso H))               (MatroidReconst.Rank3MinorReconstructible →                 ∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V] [inst_3 : DecidableEq W]                   {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj] [inst_5 : DecidableRel H.Adj],                   MatroidReconst.NoIsolatedVertices G →                     instLENat.le 4 G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → Nonempty (G.Iso H))))))))",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs": "And   (∀ (n : Nat),     instLENat.le 2 n →       instLENat.le n 7 →         ∀ (M N : Matroid (Fin n)),           Eq M.E Set.univ →             Eq N.E Set.univ →               ∀ (s : Equiv (Fin n) (Fin n)),                 MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N))   (And     (And (Eq MatroidReconst.M₁.eRank 4)       (And (Eq MatroidReconst.M₂.eRank 4)         (And (Eq MatroidReconst.matroidA.eRank 4)           (And (Eq MatroidReconst.matroidB.eRank 4)             (And (Eq MatroidReconst.matroidC.eRank 4) (Eq MatroidReconst.matroidD.eRank 4))))))     (And       (And (Eq MatroidReconst.H₁.card 7)         (And (Eq MatroidReconst.H₂.card 7)           (And (Eq MatroidReconst.H_A.card 8)             (And (Eq MatroidReconst.H_B.card 8) (And (Eq MatroidReconst.H_C.card 7) (Eq MatroidReconst.H_D.card 7))))))       (And         (And           (Eq             (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H₁ B)))                 Finset.univ).card             63)           (And             (Eq               (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H₂ B)))                   Finset.univ).card               63)             (And               (Eq                 (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_A B)))                     Finset.univ).card                 62)               (And                 (Eq                   (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_B B)))                       Finset.univ).card                   62)                 (And                   (Eq                     (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_C B)))                         Finset.univ).card                     63)                   (Eq                     (Finset.filter (fun B => And (Eq B.card 4) (Not (SetLike.instMembership.mem MatroidReconst.H_D B)))                         Finset.univ).card                     63))))))         (And           (And (MatroidReconst.HasAlignedDeck MatroidReconst.M₁ MatroidReconst.M₂ MatroidReconst.sPerm)             (And (MatroidReconst.HasAlignedDeck MatroidReconst.matroidA MatroidReconst.matroidB (Equiv.refl (Fin 8)))               (MatroidReconst.HasAlignedDeck MatroidReconst.matroidC MatroidReconst.matroidD MatroidReconst.sCD)))           (And             (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₂)))               (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidA)))                 (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidB)))                   (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidC)))                     (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidD)))                       (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidA)))                         (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidB)))                           (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidC)))                             (And (Not (Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidD)))                               (And                                 (Not                                   (Nonempty                                     (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidB)))                                 (And                                   (Not                                     (Nonempty                                       (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidC)))                                   (And                                     (Not                                       (Nonempty                                         (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidD)))                                     (And                                       (Not                                         (Nonempty                                           (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidC)))                                       (And                                         (Not                                           (Nonempty                                             (MatroidReconst.MatroidIso MatroidReconst.matroidB                                               MatroidReconst.matroidD)))                                         (Not                                           (Nonempty                                             (MatroidReconst.MatroidIso MatroidReconst.matroidC                                               MatroidReconst.matroidD)))))))))))))))))             (And               (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₁)) 1)                 (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.M₂)) 4)                   (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidA)) 32)                     (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidB)) 8)                       (And (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidC MatroidReconst.matroidC)) 3)                         (Eq (Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidD MatroidReconst.matroidD))                           3))))))               (And                 (And (MatroidReconst.IsPointTransitive MatroidReconst.matroidA)                   (MatroidReconst.IsPointTransitive MatroidReconst.matroidB))                 (And                   (∀ (I : Set (Fin 8)),                     And                       (Iff                         ((MatroidReconst.truncate MatroidReconst.M₁                               MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_1).Indep                           I)                         (instLEENat.le I.encard 3))                       (And                         (Iff                           ((MatroidReconst.truncate MatroidReconst.M₂                                 MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_2).Indep                             I)                           (instLEENat.le I.encard 3))                         (And                           (Iff                             ((MatroidReconst.truncate MatroidReconst.matroidA                                   MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_3).Indep                               I)                             (instLEENat.le I.encard 3))                           (And                             (Iff                               ((MatroidReconst.truncate MatroidReconst.matroidB                                     MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_4).Indep                                 I)                               (instLEENat.le I.encard 3))                             (And                               (Iff                                 ((MatroidReconst.truncate MatroidReconst.matroidC                                       MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_5).Indep                                   I)                                 (instLEENat.le I.encard 3))                               (Iff                                 ((MatroidReconst.truncate MatroidReconst.matroidD                                       MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_6).Indep                                   I)                                 (instLEENat.le I.encard 3)))))))                   (∀ {α β : Type} {M : Matroid α} {N : Matroid β} {s : Equiv α β},                     Iff (And (MatroidReconst.HasAlignedDeck M N s) (Not (Nonempty (MatroidReconst.MatroidIso M N))))                       (And (MatroidReconst.HasAlignedDeck M.dual N.dual s)                         (Not (Nonempty (MatroidReconst.MatroidIso M.dual N.dual)))))))))))))"
+    },
+    "trusted_definition_surface": [
+      "MatroidReconst.H_A (MatroidReconst.Counterexample)",
+      "MatroidReconst.H_B (MatroidReconst.Counterexample)",
+      "MatroidReconst.H_C (MatroidReconst.Counterexample)",
+      "MatroidReconst.H_D (MatroidReconst.Counterexample)",
+      "MatroidReconst.HasAlignedDeck (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.HasIsolatedOnePtVertex (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.HasOnePtDegGeThree (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.HasOnePtFourCycle (MatroidReconst.Defs)",
+      "MatroidReconst.HasSameEdgeDeck (MatroidReconst.MaxLeanGreenwell)",
+      "MatroidReconst.HasSameVertexDeck (MatroidReconst.MaxLeanGreenwell)",
+      "MatroidReconst.H₁ (MatroidReconst.Counterexample)",
+      "MatroidReconst.H₁._proof_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.H₂ (MatroidReconst.Counterexample)",
+      "MatroidReconst.IsColooplessWLS (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.IsPointTransitive (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.IsRank3LineSys (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.IsRepresentableOver (MatroidReconst.MaxLeanRep)",
+      "MatroidReconst.IsSparsePaving (MatroidReconst.Defs)",
+      "MatroidReconst.IsVectorRep (MatroidReconst.MaxLeanRep)",
+      "MatroidReconst.LineSysIso (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.MatroidIso (MatroidReconst.Defs)",
+      "MatroidReconst.MatroidIso.toEquiv (MatroidReconst.Defs)",
+      "MatroidReconst.M₁ (MatroidReconst.Counterexample)",
+      "MatroidReconst.M₂ (MatroidReconst.Counterexample)",
+      "MatroidReconst.N (MatroidReconst.Counterexample)",
+      "MatroidReconst.NoIsolatedVertices (MatroidReconst.MaxLeanGreenwell)",
+      "MatroidReconst.Rank3MinorReconstructible (MatroidReconst.MaxLeanERC)",
+      "MatroidReconst.Rank3MinorReconstructible._proof_1 (MatroidReconst.MaxLeanERC)",
+      "MatroidReconst.WLSIsomorphic (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.autExt8 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.autExt8._f (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.autExt8.match_1 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.autList8 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.cardHash (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.cdeckHash (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.checkPermQs (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.checkPermQs._proof_1 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.conPerm (MatroidReconst.Counterexample)",
+      "MatroidReconst.conPerm._proof_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.conPerm._proof_2 (MatroidReconst.Counterexample)",
+      "MatroidReconst.conPerm._proof_3 (MatroidReconst.Counterexample)",
+      "MatroidReconst.conPerm._proof_4 (MatroidReconst.Counterexample)",
+      "MatroidReconst.conPerm._proof_5 (MatroidReconst.Counterexample)",
+      "MatroidReconst.conPerm._proof_6 (MatroidReconst.Counterexample)",
+      "MatroidReconst.conPerm._proof_7 (MatroidReconst.Counterexample)",
+      "MatroidReconst.degQs (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.delPerm (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_10 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_11 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_2 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_3 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_4 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_5 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_6 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_7 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_8 (MatroidReconst.Counterexample)",
+      "MatroidReconst.delPerm._proof_9 (MatroidReconst.Counterexample)",
+      "MatroidReconst.det4 (MatroidReconst.MaxLeanRep)",
+      "MatroidReconst.det4._proof_1 (MatroidReconst.MaxLeanRep)",
+      "MatroidReconst.finOfNat (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.graphLines (MatroidReconst.MaxLeanERC)",
+      "MatroidReconst.graphMatroid (MatroidReconst.MaxLeanERC)",
+      "MatroidReconst.h1Adj (MatroidReconst.Counterexample)",
+      "MatroidReconst.h1Adj._proof_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.h1Row (MatroidReconst.Counterexample)",
+      "MatroidReconst.h1Row.match_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.lineOfEdge (MatroidReconst.MaxLeanERC)",
+      "MatroidReconst.lineOfEdge._proof_1 (MatroidReconst.MaxLeanERC)",
+      "MatroidReconst.lineOfNat (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.linesOfNat (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.lut8 (MatroidReconst.Counterexample)",
+      "MatroidReconst.lut8.match_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.m1PointZ (MatroidReconst.Counterexample)",
+      "MatroidReconst.m1Vec (MatroidReconst.MaxLeanRep)",
+      "MatroidReconst.m1VecZ (MatroidReconst.Counterexample)",
+      "MatroidReconst.matroidA (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.matroidB (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.matroidC (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.matroidD (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.memQuad (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.mkPerm8 (MatroidReconst.Counterexample)",
+      "MatroidReconst.modelLines (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.modelsNat (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.modelsNat.match_1 (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.pairQs (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.paper_prop2_rank2_trunc_erc._proof_1 (MatroidReconst.PaperDraft2)",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_1 (MatroidReconst.PaperDraft2)",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_2 (MatroidReconst.PaperDraft2)",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_3 (MatroidReconst.PaperDraft2)",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_4 (MatroidReconst.PaperDraft2)",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_5 (MatroidReconst.PaperDraft2)",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_6 (MatroidReconst.PaperDraft2)",
+      "MatroidReconst.prop_rank2_trunc_erc_complete._proof_1 (MatroidReconst.MaxLean)",
+      "MatroidReconst.quad (MatroidReconst.Counterexample)",
+      "MatroidReconst.quadMask (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.rank2Sig (MatroidReconst.MaxLeanCensus)",
+      "MatroidReconst.sCD (MatroidReconst.Counterexample)",
+      "MatroidReconst.sCD._proof_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.sCD._proof_2 (MatroidReconst.Counterexample)",
+      "MatroidReconst.sPerm (MatroidReconst.Counterexample)",
+      "MatroidReconst.sPerm._proof_1 (MatroidReconst.Counterexample)",
+      "MatroidReconst.sPerm._proof_2 (MatroidReconst.Counterexample)",
+      "MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_1 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_2 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_3 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_4 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_5 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.six_n8_matroids_truncate_eq_U38._proof_6 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.spanSubCount (MatroidReconst.MaxLeanGreenwell)",
+      "MatroidReconst.sparsePaving_fin8_rank4_truncate_uniform._proof_1 (MatroidReconst.MaxLeanPairs)",
+      "MatroidReconst.truncate (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate._proof_1 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate._proof_2 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate._proof_3 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate._proof_4 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate._proof_5 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate_contractElem_of_isLoop._proof_1 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate_contractElem_of_not_isLoop._proof_1 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.truncate_deleteElem_of_not_isColoop._proof_1 (MatroidReconst.MaxLeanStruct)",
+      "MatroidReconst.vertexSubCount (MatroidReconst.MaxLeanGreenwell)",
+      "MatroidReconst.wlsCDeckMultiset (MatroidReconst.MaxLeanCensusModels)",
+      "MatroidReconst.wlsPointCard (MatroidReconst.MaxLeanCensusModels)"
+    ],
+    "custom_definition_count": 123,
+    "spec_comparator_checked": 80,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "MatroidReconst.IsSparsePaving.exchangeProperty": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : ℕ} {H : Finset (Finset α)}, MatroidReconst.IsSparsePaving r H → Matroid.ExchangeProperty fun (B : Set α) => ∃ (F : Finset α), ↑F = B ∧ F.card = r ∧ F ∉ H",
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {r : ℕ} {H₁ H₂ : Finset (Finset α)} (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂) (e : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)), MatroidReconst.HasOnePtFourCycle H₁ ↔ MatroidReconst.HasOnePtFourCycle H₂",
+      "MatroidReconst.H₁_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H₁",
+      "MatroidReconst.H₂_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H₂",
+      "MatroidReconst.M₁_eRank": "MatroidReconst.M₁.eRank = 4",
+      "MatroidReconst.M₂_eRank": "MatroidReconst.M₂.eRank = 4",
+      "MatroidReconst.oxley_15_4_3_refuted": "∃ (M : Matroid (Fin 8)) (N : Matroid (Fin 8)), M.E = Set.univ ∧ N.E = Set.univ ∧ (∀ (e : Fin 8), Nonempty (MatroidReconst.MatroidIso (M.delete {e}) (N.delete {e})) ∧ Nonempty (MatroidReconst.MatroidIso (M.contract {e}) (N.contract {e}))) ∧ ¬Nonempty (MatroidReconst.MatroidIso M N)",
+      "MatroidReconst.HasAlignedDeck.eRank_eq": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [Fintype β] {M : Matroid α} {N : Matroid β} {s : α ≃ β}, M.E = Set.univ → N.E = Set.univ → 2 ≤ Fintype.card α → MatroidReconst.HasAlignedDeck M N s → M.eRank = N.eRank",
+      "MatroidReconst.truncate_indepAxioms": "∀ {α : Type u_1} [Fintype α] (M : Matroid α), 1 ≤ M.eRank → ∅.encard < M.eRank ∧ ∀ ⦃I J : Set α⦄, M.Indep I ∧ I.encard < M.eRank → ¬Maximal (fun (K : Set α) => M.Indep K ∧ K.encard < M.eRank) I → Maximal (fun (K : Set α) => M.Indep K ∧ K.encard < M.eRank) J → ∃ e ∈ J \\ I, M.Indep (insert e I) ∧ (insert e I).encard < M.eRank",
+      "MatroidReconst.H_A_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_A",
+      "MatroidReconst.H_B_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_B",
+      "MatroidReconst.matroidA_eRank": "MatroidReconst.matroidA.eRank = 4",
+      "MatroidReconst.matroidB_eRank": "MatroidReconst.matroidB.eRank = 4",
+      "MatroidReconst.H_C_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_C",
+      "MatroidReconst.H_D_isSparsePaving": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H_D",
+      "MatroidReconst.matroidC_eRank": "MatroidReconst.matroidC.eRank = 4",
+      "MatroidReconst.matroidD_eRank": "MatroidReconst.matroidD.eRank = 4",
+      "MatroidReconst.paper_prop1_representability": "MatroidReconst.IsRepresentableOver ℚ MatroidReconst.M₁ ∧ (∀ (F : Type u) [inst : Field F] [CharZero F], MatroidReconst.IsVectorRep F MatroidReconst.M₁ (MatroidReconst.m1Vec F)) ∧ (∀ (i₀ i₁ i₂ i₃ : Fin 8), i₀ < i₁ → i₁ < i₂ → i₂ < i₃ → (MatroidReconst.det4 (MatroidReconst.m1VecZ i₀) (MatroidReconst.m1VecZ i₁) (MatroidReconst.m1VecZ i₂) (MatroidReconst.m1VecZ i₃) = 0 ↔ MatroidReconst.quad i₀ i₁ i₂ i₃ ∈ MatroidReconst.H₁)) ∧ ((∀ e ∈ MatroidReconst.quad 0 1 2 3, MatroidReconst.m1PointZ e 2 = 0) ∧ (∀ e ∈ MatroidReconst.quad 0 1 4 5, MatroidReconst.m1PointZ e 1 = 0) ∧ (∀ e ∈ MatroidReconst.quad 0 2 4 6, MatroidReconst.m1PointZ e 0 = 0) ∧ (∀ e ∈ MatroidReconst.quad 1 2 4 7, 3 * MatroidReconst.m1PointZ e 0 + 2 * MatroidReconst.m1PointZ e 1 + 3 * MatroidReconst.m1PointZ e 2 = 6) ∧ (∀ e ∈ MatroidReconst.quad 1 3 5 6, 2 * MatroidReconst.m1PointZ e 0 + MatroidReconst.m1PointZ e 1 + MatroidReconst.m1PointZ e 2 = 4) ∧ (∀ e ∈ MatroidReconst.quad 2 3 5 7, MatroidReconst.m1PointZ e 0 + MatroidReconst.m1PointZ e 1 + MatroidReconst.m1PointZ e 2 = 3) ∧ ∀ e ∈ MatroidReconst.quad 3 4 6 7, 2 * MatroidReconst.m1PointZ e 0 + MatroidReconst.m1PointZ e 2 = 2) ∧ ∀ (F : Type u) [inst : Field F], ¬MatroidReconst.IsRepresentableOver F MatroidReconst.M₂",
+      "MatroidReconst.paper_prop2_rank2_trunc_erc": "(∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β} {s : α ≃ β}, M.E = Set.univ → N.E = Set.univ → 2 ≤ Fintype.card α → M.eRank ≤ 2 → MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N)) ∧ (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β} {s : α ≃ β}, M.E = Set.univ → N.E = Set.univ → 2 ≤ Fintype.card α → M✶.eRank ≤ 2 → MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N)) ∧ (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β} {s : α ≃ β}, M.E = Set.univ → N.E = Set.univ → 2 ≤ Fintype.card α → MatroidReconst.HasAlignedDeck M N s → (∃ (e : α), M.IsLoop e) → Nonempty (MatroidReconst.MatroidIso M N)) ∧ (∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] {M : Matroid α} {N : Matroid β} {s : α ≃ β}, M.E = Set.univ → N.E = Set.univ → 2 ≤ Fintype.card α → MatroidReconst.HasAlignedDeck M N s → (∃ (e : α), M.IsColoop e) → Nonempty (MatroidReconst.MatroidIso M N)) ∧ (∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] {M : Matroid α} {N : Matroid β} {s : α ≃ β} (hM : M.E = Set.univ) (hN : N.E = Set.univ) (h2 : 2 ≤ Fintype.card α) (hrM : 2 ≤ M.eRank) (hdeck : MatroidReconst.HasAlignedDeck M N s), MatroidReconst.HasAlignedDeck (MatroidReconst.truncate M ⋯) (MatroidReconst.truncate N ⋯) s) ∧ (∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V] [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj] [inst_5 : DecidableRel H.Adj], MatroidReconst.NoIsolatedVertices G → 4 ≤ G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → MatroidReconst.NoIsolatedVertices H ∧ MatroidReconst.HasSameVertexDeck G H) ∧ (MatroidReconst.Rank3MinorReconstructible → ∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V] [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj] [inst_5 : DecidableRel H.Adj], 2 ≤ G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → MatroidReconst.HasSameVertexDeck G H → Nonempty (G ≃g H)) ∧ (MatroidReconst.Rank3MinorReconstructible → ∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V] [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj] [inst_5 : DecidableRel H.Adj], MatroidReconst.NoIsolatedVertices G → 4 ≤ G.edgeFinset.card → MatroidReconst.HasSameEdgeDeck G H → Nonempty (G ≃g H))",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs": "(∀ (n : ℕ), 2 ≤ n → n ≤ 7 → ∀ (M N : Matroid (Fin n)), M.E = Set.univ → N.E = Set.univ → ∀ (s : Fin n ≃ Fin n), MatroidReconst.HasAlignedDeck M N s → Nonempty (MatroidReconst.MatroidIso M N)) ∧ (MatroidReconst.M₁.eRank = 4 ∧ MatroidReconst.M₂.eRank = 4 ∧ MatroidReconst.matroidA.eRank = 4 ∧ MatroidReconst.matroidB.eRank = 4 ∧ MatroidReconst.matroidC.eRank = 4 ∧ MatroidReconst.matroidD.eRank = 4) ∧ (MatroidReconst.H₁.card = 7 ∧ MatroidReconst.H₂.card = 7 ∧ MatroidReconst.H_A.card = 8 ∧ MatroidReconst.H_B.card = 8 ∧ MatroidReconst.H_C.card = 7 ∧ MatroidReconst.H_D.card = 7) ∧ ({B : Finset (Fin 8) | B.card = 4 ∧ B ∉ MatroidReconst.H₁}.card = 63 ∧ {B : Finset (Fin 8) | B.card = 4 ∧ B ∉ MatroidReconst.H₂}.card = 63 ∧ {B : Finset (Fin 8) | B.card = 4 ∧ B ∉ MatroidReconst.H_A}.card = 62 ∧ {B : Finset (Fin 8) | B.card = 4 ∧ B ∉ MatroidReconst.H_B}.card = 62 ∧ {B : Finset (Fin 8) | B.card = 4 ∧ B ∉ MatroidReconst.H_C}.card = 63 ∧ {B : Finset (Fin 8) | B.card = 4 ∧ B ∉ MatroidReconst.H_D}.card = 63) ∧ (MatroidReconst.HasAlignedDeck MatroidReconst.M₁ MatroidReconst.M₂ MatroidReconst.sPerm ∧ MatroidReconst.HasAlignedDeck MatroidReconst.matroidA MatroidReconst.matroidB (Equiv.refl (Fin 8)) ∧ MatroidReconst.HasAlignedDeck MatroidReconst.matroidC MatroidReconst.matroidD MatroidReconst.sCD) ∧ (¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₂) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidA) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidB) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidC) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.matroidD) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidA) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidB) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidC) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.matroidD) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidB) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidC) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidD) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidC) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidD) ∧ ¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidC MatroidReconst.matroidD)) ∧ (Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₁) = 1 ∧ Nat.card (MatroidReconst.MatroidIso MatroidReconst.M₂ MatroidReconst.M₂) = 4 ∧ Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidA) = 32 ∧ Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidB MatroidReconst.matroidB) = 8 ∧ Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidC MatroidReconst.matroidC) = 3 ∧ Nat.card (MatroidReconst.MatroidIso MatroidReconst.matroidD MatroidReconst.matroidD) = 3) ∧ (MatroidReconst.IsPointTransitive MatroidReconst.matroidA ∧ MatroidReconst.IsPointTransitive MatroidReconst.matroidB) ∧ (∀ (I : Set (Fin 8)), ((MatroidReconst.truncate MatroidReconst.M₁ MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_1).Indep I ↔ I.encard ≤ 3) ∧ ((MatroidReconst.truncate MatroidReconst.M₂ MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_2).Indep I ↔ I.encard ≤ 3) ∧ ((MatroidReconst.truncate MatroidReconst.matroidA MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_3).Indep I ↔ I.encard ≤ 3) ∧ ((MatroidReconst.truncate MatroidReconst.matroidB MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_4).Indep I ↔ I.encard ≤ 3) ∧ ((MatroidReconst.truncate MatroidReconst.matroidC MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_5).Indep I ↔ I.encard ≤ 3) ∧ ((MatroidReconst.truncate MatroidReconst.matroidD MatroidReconst.paper_prop3_min_size_and_n8_pairs._proof_6).Indep I ↔ I.encard ≤ 3)) ∧ ∀ {α β : Type} {M : Matroid α} {N : Matroid β} {s : α ≃ β}, MatroidReconst.HasAlignedDeck M N s ∧ ¬Nonempty (MatroidReconst.MatroidIso M N) ↔ MatroidReconst.HasAlignedDeck M✶ N✶ s ∧ ¬Nonempty (MatroidReconst.MatroidIso M✶ N✶)"
+    },
+    "statement_sha256": {
+      "MatroidReconst.IsSparsePaving.exchangeProperty": "358fd1b7d2b43a05f06dd7f68c1789fed5d8106c9c0f06161fe9db91dcec95fc",
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle": "24d000f742187ee845e73ba59f153111ac60c055f5a0755758acbd839f4ebfe6",
+      "MatroidReconst.H₁_isSparsePaving": "c2eb7298507280dab35bce7b77c1755f1be8dfa746248dc81b76bd6b803fda00",
+      "MatroidReconst.H₂_isSparsePaving": "ffc857ba95e8df61080a08422cea9a837b147690f71a119dcc3d8c1778f2f85b",
+      "MatroidReconst.M₁_eRank": "e31d7df80e8e942231179235e829b7d9aa8b08b6b2a1ebe6d135f9d2acee2690",
+      "MatroidReconst.M₂_eRank": "518c55f1780959829cee8e61a5f89c96e146bd1bb09182a464197208dd6a23fc",
+      "MatroidReconst.oxley_15_4_3_refuted": "25bc18f8ba396cbb8ece39b7748a4e1446f1215c3ba83a2e51e1b61614bd014f",
+      "MatroidReconst.HasAlignedDeck.eRank_eq": "24db3246ded35b0fcea39d4f92abbe31107d1f1800eba846bc1ce31025ae9ecd",
+      "MatroidReconst.truncate_indepAxioms": "310a0468d81a08a7ae1cbff88f43c39c4dab42b82ebb6a046e9212c9709beeba",
+      "MatroidReconst.H_A_isSparsePaving": "104b037ac19ac3d400e38d1be2751ebd6bda70d4090371ffc6e80f4c7ec8708e",
+      "MatroidReconst.H_B_isSparsePaving": "b51730257fe821288f49bcff225e2a4a659a148a46e20fb9b13df2d31872ab3c",
+      "MatroidReconst.matroidA_eRank": "a73fe1478e48dfb2673d8564704629aa875764b7ff731b02c5038d4ae0843d97",
+      "MatroidReconst.matroidB_eRank": "d97cf8ce86dec4903b4c30c54902c578fff45f179e4a83a28215e07746892719",
+      "MatroidReconst.H_C_isSparsePaving": "f9fecc47e37a9f8502721648ca0bbefc00aa1bf73adb7e1fbf8bc3dcb4f523b7",
+      "MatroidReconst.H_D_isSparsePaving": "1e8ef3393ad1e7fab2a64211140dc744ec23e01f7a458e11e99bf6673252f53c",
+      "MatroidReconst.matroidC_eRank": "911b2c2f45362f9fc30b6dc9abe801233043526070e0c793e237fbb6dcf93e35",
+      "MatroidReconst.matroidD_eRank": "dd1113c1661d60a3f8f4a9b2ce5ef24f0a53dde9cfd1ca0f20f04eb434871978",
+      "MatroidReconst.paper_prop1_representability": "6e25aa8e0a6dff37a03ba90187d121f6d73b97b6a5d14db842e1619b6d0d973a",
+      "MatroidReconst.paper_prop2_rank2_trunc_erc": "7ce266444d4e9a3c7ce3bb177bd1fe20e0257fbab0ed983da01563969774c0ec",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs": "bf62999337333b9cb2108f59035dba1eff6ec60a9c23f72b064956c873cbef6b"
+    },
+    "binders": {
+      "MatroidReconst.IsSparsePaving.exchangeProperty": 6,
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle": 9,
+      "MatroidReconst.H₁_isSparsePaving": 0,
+      "MatroidReconst.H₂_isSparsePaving": 0,
+      "MatroidReconst.M₁_eRank": 0,
+      "MatroidReconst.M₂_eRank": 0,
+      "MatroidReconst.oxley_15_4_3_refuted": 0,
+      "MatroidReconst.HasAlignedDeck.eRank_eq": 11,
+      "MatroidReconst.truncate_indepAxioms": 4,
+      "MatroidReconst.H_A_isSparsePaving": 0,
+      "MatroidReconst.H_B_isSparsePaving": 0,
+      "MatroidReconst.matroidA_eRank": 0,
+      "MatroidReconst.matroidB_eRank": 0,
+      "MatroidReconst.H_C_isSparsePaving": 0,
+      "MatroidReconst.H_D_isSparsePaving": 0,
+      "MatroidReconst.matroidC_eRank": 0,
+      "MatroidReconst.matroidD_eRank": 0,
+      "MatroidReconst.paper_prop1_representability": 0,
+      "MatroidReconst.paper_prop2_rank2_trunc_erc": 0,
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs": 0
+    },
+    "nonvacuity": {
+      "MatroidReconst.IsSparsePaving.exchangeProperty": "∃ (α : Type u_1) (inst : Fintype α) (inst_1 : DecidableEq α) (r : ℕ) (H : Finset (Finset α)) (_ : MatroidReconst.IsSparsePaving r H), True",
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle": "∃ (α : Type u_1) (inst : Fintype α) (inst_1 : DecidableEq α) (r : ℕ) (H₁ : Finset (Finset α)) (H₂ : Finset (Finset α)) (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂) (e : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)), True",
+      "MatroidReconst.H₁_isSparsePaving": "True",
+      "MatroidReconst.H₂_isSparsePaving": "True",
+      "MatroidReconst.M₁_eRank": "True",
+      "MatroidReconst.M₂_eRank": "True",
+      "MatroidReconst.oxley_15_4_3_refuted": "True",
+      "MatroidReconst.HasAlignedDeck.eRank_eq": "∃ (α : Type u_1) (β : Type u_2) (inst : Fintype α) (inst_1 : Fintype β) (M : Matroid α) (N : Matroid β) (s : α ≃ β) (_ : M.E = Set.univ) (_ : N.E = Set.univ) (_ : 2 ≤ Fintype.card α) (_ : MatroidReconst.HasAlignedDeck M N s), True",
+      "MatroidReconst.truncate_indepAxioms": "∃ (α : Type u_1) (inst : Fintype α) (M : Matroid α) (_ : 1 ≤ M.eRank), True",
+      "MatroidReconst.H_A_isSparsePaving": "True",
+      "MatroidReconst.H_B_isSparsePaving": "True",
+      "MatroidReconst.matroidA_eRank": "True",
+      "MatroidReconst.matroidB_eRank": "True",
+      "MatroidReconst.H_C_isSparsePaving": "True",
+      "MatroidReconst.H_D_isSparsePaving": "True",
+      "MatroidReconst.matroidC_eRank": "True",
+      "MatroidReconst.matroidD_eRank": "True",
+      "MatroidReconst.paper_prop1_representability": "True",
+      "MatroidReconst.paper_prop2_rank2_trunc_erc": "True",
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs": "True"
+    },
+    "witnesses": {
+      "MatroidReconst.H_A_isSparsePaving": [],
+      "MatroidReconst.H_B_isSparsePaving": [],
+      "MatroidReconst.H_C_isSparsePaving": [],
+      "MatroidReconst.H_D_isSparsePaving": [],
+      "MatroidReconst.HasAlignedDeck.eRank_eq": [
+        "MatroidReconst.eRank_eq_nonvacuous"
+      ],
+      "MatroidReconst.H₁_isSparsePaving": [],
+      "MatroidReconst.H₂_isSparsePaving": [],
+      "MatroidReconst.IsSparsePaving.exchangeProperty": [
+        "MatroidReconst.exchangeProperty_nonvacuous"
+      ],
+      "MatroidReconst.IsSparsePaving.iso_preserves_hasOnePtFourCycle": [
+        "MatroidReconst.iso_preserves_hasOnePtFourCycle_nonvacuous"
+      ],
+      "MatroidReconst.M₁_eRank": [],
+      "MatroidReconst.M₂_eRank": [],
+      "MatroidReconst.matroidA_eRank": [],
+      "MatroidReconst.matroidB_eRank": [],
+      "MatroidReconst.matroidC_eRank": [],
+      "MatroidReconst.matroidD_eRank": [],
+      "MatroidReconst.oxley_15_4_3_refuted": [],
+      "MatroidReconst.paper_prop1_representability": [],
+      "MatroidReconst.paper_prop2_rank2_trunc_erc": [],
+      "MatroidReconst.paper_prop3_min_size_and_n8_pairs": [],
+      "MatroidReconst.truncate_indepAxioms": [
+        "MatroidReconst.truncate_indepAxioms_nonvacuous"
+      ]
+    },
+    "surface": [
+      "MatroidReconst.IsSparsePaving",
+      "MatroidReconst.IsSparsePaving.mk",
+      "MatroidReconst.HasOnePtFourCycle",
+      "MatroidReconst.sparsePavingMatroid",
+      "MatroidReconst.MatroidIso",
+      "MatroidReconst.MatroidIso.mk",
+      "MatroidReconst.H₁",
+      "MatroidReconst.quad",
+      "MatroidReconst.H₂",
+      "MatroidReconst.M₁",
+      "MatroidReconst.M₂",
+      "MatroidReconst.HasAlignedDeck",
+      "MatroidReconst.H_A",
+      "MatroidReconst.H_B",
+      "MatroidReconst.matroidA",
+      "MatroidReconst.matroidB",
+      "MatroidReconst.H_C",
+      "MatroidReconst.H_D",
+      "MatroidReconst.matroidC",
+      "MatroidReconst.matroidD",
+      "MatroidReconst.m1PointZ",
+      "MatroidReconst.m1VecZ",
+      "MatroidReconst.det4",
+      "MatroidReconst.m1Vec",
+      "MatroidReconst.IsVectorRep",
+      "MatroidReconst.IsRepresentableOver",
+      "MatroidReconst.Rank3MinorReconstructible",
+      "MatroidReconst.HasSameVertexDeck",
+      "MatroidReconst.HasSameEdgeDeck",
+      "MatroidReconst.NoIsolatedVertices",
+      "MatroidReconst.truncate",
+      "MatroidReconst.IsPointTransitive",
+      "MatroidReconst.sCD",
+      "MatroidReconst.lut8",
+      "MatroidReconst.mkPerm8",
+      "MatroidReconst.sPerm"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "MatroidReconst.paper_prop3_min_size_and_n8_pairs",
+        "details": [
+          "Nat.card",
+          "Set.encard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "MatroidReconst.truncate",
+        "details": [
+          "Set.encard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "MatroidReconst.truncate_indepAxioms",
+        "details": [
+          "Set.encard"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.m1PointZ"
+        ],
+        "name": "MatroidReconst.sanity_m1PointZ_neg",
+        "statement": "MatroidReconst.m1PointZ 1 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_6",
+        "statement": "∀ (isLt : 5 < 8), MatroidReconst.m1VecZ ⟨5, isLt⟩ = ![1, 1, 0, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.HasSameEdgeDeck"
+        ],
+        "name": "MatroidReconst.sanity_hasSameEdgeDeck_pos",
+        "statement": "MatroidReconst.HasSameEdgeDeck ⊤ ⊤"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.H_B",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_B_neg",
+        "statement": "MatroidReconst.quad 0 4 5 7 ∉ MatroidReconst.H_B"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.IsPointTransitive",
+          "MatroidReconst.matroidA"
+        ],
+        "name": "MatroidReconst.sanity_isPointTransitive_pos",
+        "statement": "MatroidReconst.IsPointTransitive MatroidReconst.matroidA"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "MatroidReconst.truncate_indepAxioms_nonvacuous",
+        "statement": "∃ (α : Type) (x : Fintype α) (M : Matroid α) (_ : 1 ≤ M.eRank), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.H₂",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H₂_pos",
+        "statement": "MatroidReconst.quad 0 3 5 7 ∈ MatroidReconst.H₂"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.MatroidIso",
+          "MatroidReconst.matroidA",
+          "MatroidReconst.matroidB"
+        ],
+        "name": "MatroidReconst.sanity_matroidA_matroidB_neg",
+        "statement": "¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidA MatroidReconst.matroidB)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.sanity_m1VecZ_neg",
+        "statement": "MatroidReconst.m1VecZ 0 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.HasAlignedDeck"
+        ],
+        "name": "MatroidReconst.eRank_eq_nonvacuous",
+        "statement": "∃ (α : Type) (β : Type) (x : Fintype α) (x_1 : Fintype β) (M : Matroid α) (N : Matroid β) (s : α ≃ β) (_ : M.E = Set.univ) (_ : N.E = Set.univ) (_ : 2 ≤ Fintype.card α) (_ : MatroidReconst.HasAlignedDeck M N s), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.IsSparsePaving"
+        ],
+        "name": "MatroidReconst.exchangeProperty_nonvacuous",
+        "statement": "∃ (α : Type) (x : Fintype α) (x_1 : DecidableEq α) (r : ℕ) (H : Finset (Finset α)) (_ : MatroidReconst.IsSparsePaving r H), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.HasOnePtFourCycle",
+          "MatroidReconst.H₂"
+        ],
+        "name": "MatroidReconst.sanity_hasOnePtFourCycle_pos",
+        "statement": "MatroidReconst.HasOnePtFourCycle MatroidReconst.H₂"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.sCD"
+        ],
+        "name": "MatroidReconst.sanity_sCD_pos",
+        "statement": "MatroidReconst.sCD 2 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.H₁",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H₁_neg",
+        "statement": "MatroidReconst.quad 0 3 5 7 ∉ MatroidReconst.H₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.sparsePavingMatroid",
+          "MatroidReconst.H₁",
+          "MatroidReconst.H₁_isSparsePaving",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_sparsePavingMatroid_pos",
+        "statement": "(MatroidReconst.sparsePavingMatroid MatroidReconst.H₁_isSparsePaving).IsBase ↑(MatroidReconst.quad 0 1 2 4)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.MatroidIso",
+          "MatroidReconst.matroidC",
+          "MatroidReconst.matroidD"
+        ],
+        "name": "MatroidReconst.sanity_matroidC_matroidD_neg",
+        "statement": "¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.matroidC MatroidReconst.matroidD)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.mkPerm8",
+          "MatroidReconst.lut8",
+          "MatroidReconst.sanity_mkPerm8_pos._proof_1"
+        ],
+        "name": "MatroidReconst.sanity_mkPerm8_pos",
+        "statement": "(MatroidReconst.mkPerm8 (MatroidReconst.lut8 1 0 2 3 4 5 6 7) (MatroidReconst.lut8 1 0 2 3 4 5 6 7) MatroidReconst.sanity_mkPerm8_pos._proof_1 MatroidReconst.sanity_mkPerm8_pos._proof_1) 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.HasOnePtFourCycle",
+          "MatroidReconst.H₁"
+        ],
+        "name": "MatroidReconst.sanity_hasOnePtFourCycle_neg",
+        "statement": "¬MatroidReconst.HasOnePtFourCycle MatroidReconst.H₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.IsSparsePaving"
+        ],
+        "name": "MatroidReconst.sanity_isSparsePaving_rank1_neg",
+        "statement": "¬MatroidReconst.IsSparsePaving 1 {{0}, {1}}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.MatroidIso",
+          "MatroidReconst.M₁",
+          "MatroidReconst.M₂"
+        ],
+        "name": "MatroidReconst.sanity_matroidIso_neg",
+        "statement": "¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₂)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.lut8"
+        ],
+        "name": "MatroidReconst.sanity_lut8_pos",
+        "statement": "MatroidReconst.lut8 5 1 0 4 3 7 6 2 0 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.HasSameVertexDeck"
+        ],
+        "name": "MatroidReconst.sanity_hasSameVertexDeck_pos",
+        "statement": "MatroidReconst.HasSameVertexDeck ⊥ ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.MatroidIso",
+          "MatroidReconst.M₁",
+          "MatroidReconst.M₂"
+        ],
+        "name": "MatroidReconst.sanity_M₂_neg",
+        "statement": "¬Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₂)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.H₁",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H₁_pos",
+        "statement": "MatroidReconst.quad 2 3 5 7 ∈ MatroidReconst.H₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.M₂"
+        ],
+        "name": "MatroidReconst.sanity_M₂_pos",
+        "statement": "MatroidReconst.M₂.eRank = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.matroidD"
+        ],
+        "name": "MatroidReconst.sanity_matroidD_pos",
+        "statement": "MatroidReconst.matroidD.eRank = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1Vec",
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1Vec.eq_1",
+        "statement": "∀ (F : Type u_1) [inst : Field F] (e : Fin 8) (i : Fin 4), MatroidReconst.m1Vec F e i = ↑(MatroidReconst.m1VecZ e i)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_quad_neg",
+        "statement": "(MatroidReconst.quad 0 0 1 2).card ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.H_C",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_C_pos",
+        "statement": "MatroidReconst.quad 1 2 6 7 ∈ MatroidReconst.H_C"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.det4"
+        ],
+        "name": "MatroidReconst.sanity_det4_neg",
+        "statement": "MatroidReconst.det4 ![1, 0, 0, 0] ![1, 0, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1] ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.H_A",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_A_neg",
+        "statement": "MatroidReconst.quad 0 5 6 7 ∉ MatroidReconst.H_A"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.IsSparsePaving",
+          "MatroidReconst.MatroidIso",
+          "MatroidReconst.sparsePavingMatroid"
+        ],
+        "name": "MatroidReconst.iso_preserves_hasOnePtFourCycle_nonvacuous",
+        "statement": "∃ (α : Type) (x : Fintype α) (x_1 : DecidableEq α) (r : ℕ) (H₁ : Finset (Finset α)) (H₂ : Finset (Finset α)) (h₁ : MatroidReconst.IsSparsePaving r H₁) (h₂ : MatroidReconst.IsSparsePaving r H₂) (x : MatroidReconst.MatroidIso (MatroidReconst.sparsePavingMatroid h₁) (MatroidReconst.sparsePavingMatroid h₂)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.IsVectorRep",
+          "MatroidReconst.M₁",
+          "MatroidReconst.m1Vec"
+        ],
+        "name": "MatroidReconst.sanity_isVectorRep_pos",
+        "statement": "MatroidReconst.IsVectorRep ℚ MatroidReconst.M₁ (MatroidReconst.m1Vec ℚ)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.HasAlignedDeck"
+        ],
+        "name": "MatroidReconst.sanity_hasAlignedDeck_neg",
+        "statement": "¬MatroidReconst.HasAlignedDeck (Matroid.freeOn Set.univ) (Matroid.loopyOn Set.univ) (Equiv.refl (Fin 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.matroidC"
+        ],
+        "name": "MatroidReconst.sanity_matroidC_pos",
+        "statement": "MatroidReconst.matroidC.eRank = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.sCD"
+        ],
+        "name": "MatroidReconst.sanity_sCD_neg",
+        "statement": "MatroidReconst.sCD 2 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.HasSameVertexDeck"
+        ],
+        "name": "MatroidReconst.sanity_hasSameVertexDeck_neg",
+        "statement": "¬MatroidReconst.HasSameVertexDeck ⊥ ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.M₁"
+        ],
+        "name": "MatroidReconst.sanity_M₁_neg",
+        "statement": "¬MatroidReconst.M₁.IsLoop 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_3",
+        "statement": "∀ (isLt : 2 < 8), MatroidReconst.m1VecZ ⟨2, isLt⟩ = ![1, 0, 3, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_quad_pos",
+        "statement": "(MatroidReconst.quad 0 1 2 3).card = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.truncate",
+          "MatroidReconst.M₁",
+          "MatroidReconst.sanity_truncate_pos._proof_1"
+        ],
+        "name": "MatroidReconst.sanity_truncate_pos",
+        "statement": "(MatroidReconst.truncate MatroidReconst.M₁ MatroidReconst.sanity_truncate_pos._proof_1).Indep ↑{0, 1, 2}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.H_C",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_C_neg",
+        "statement": "MatroidReconst.quad 1 5 6 7 ∉ MatroidReconst.H_C"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.matroidB"
+        ],
+        "name": "MatroidReconst.sanity_matroidB_pos",
+        "statement": "MatroidReconst.matroidB.eRank = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.IsVectorRep",
+          "MatroidReconst.M₂",
+          "MatroidReconst.m1Vec"
+        ],
+        "name": "MatroidReconst.sanity_isVectorRep_neg",
+        "statement": "¬MatroidReconst.IsVectorRep ℚ MatroidReconst.M₂ (MatroidReconst.m1Vec ℚ)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.matroidA"
+        ],
+        "name": "MatroidReconst.sanity_matroidA_pos",
+        "statement": "MatroidReconst.matroidA.eRank = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.IsSparsePaving",
+          "MatroidReconst.H₁"
+        ],
+        "name": "MatroidReconst.sanity_isSparsePaving_pos",
+        "statement": "MatroidReconst.IsSparsePaving 4 MatroidReconst.H₁"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_5",
+        "statement": "∀ (isLt : 4 < 8), MatroidReconst.m1VecZ ⟨4, isLt⟩ = ![1, 0, 0, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.truncate",
+          "MatroidReconst.M₁",
+          "MatroidReconst.sanity_truncate_pos._proof_1",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_truncate_neg",
+        "statement": "¬(MatroidReconst.truncate MatroidReconst.M₁ MatroidReconst.sanity_truncate_pos._proof_1).Indep ↑(MatroidReconst.quad 0 1 2 4)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.H_D",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_D_pos",
+        "statement": "MatroidReconst.quad 1 5 6 7 ∈ MatroidReconst.H_D"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.IsRepresentableOver",
+          "MatroidReconst.M₂"
+        ],
+        "name": "MatroidReconst.sanity_isRepresentableOver_neg",
+        "statement": "¬MatroidReconst.IsRepresentableOver ℚ MatroidReconst.M₂"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_7",
+        "statement": "∀ (isLt : 6 < 8), MatroidReconst.m1VecZ ⟨6, isLt⟩ = ![1, 0, 2, 2]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1PointZ"
+        ],
+        "name": "MatroidReconst.sanity_m1PointZ_pos",
+        "statement": "MatroidReconst.m1PointZ 7 = ![2, 3, -2]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.sanity_m1VecZ_pos",
+        "statement": "MatroidReconst.m1VecZ 7 3 = -2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.lut8"
+        ],
+        "name": "MatroidReconst.sanity_lut8_neg",
+        "statement": "MatroidReconst.lut8 5 1 0 4 3 7 6 2 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.NoIsolatedVertices"
+        ],
+        "name": "MatroidReconst.sanity_noIsolatedVertices_neg",
+        "statement": "¬MatroidReconst.NoIsolatedVertices ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1Vec"
+        ],
+        "name": "MatroidReconst.sanity_m1Vec_pos",
+        "statement": "MatroidReconst.m1Vec ℚ 1 1 = 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_8",
+        "statement": "∀ (isLt : 7 < 8), MatroidReconst.m1VecZ ⟨7, isLt⟩ = ![1, 2, 3, -2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.H_B",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_B_pos",
+        "statement": "MatroidReconst.quad 0 5 6 7 ∈ MatroidReconst.H_B"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_4",
+        "statement": "∀ (isLt : 3 < 8), MatroidReconst.m1VecZ ⟨3, isLt⟩ = ![1, 1, 2, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.mkPerm8",
+          "MatroidReconst.lut8",
+          "MatroidReconst.sanity_mkPerm8_pos._proof_1"
+        ],
+        "name": "MatroidReconst.sanity_mkPerm8_neg",
+        "statement": "(MatroidReconst.mkPerm8 (MatroidReconst.lut8 1 0 2 3 4 5 6 7) (MatroidReconst.lut8 1 0 2 3 4 5 6 7) MatroidReconst.sanity_mkPerm8_pos._proof_1 MatroidReconst.sanity_mkPerm8_pos._proof_1) 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.det4"
+        ],
+        "name": "MatroidReconst.sanity_det4_pos",
+        "statement": "MatroidReconst.det4 ![1, 0, 0, 0] ![0, 1, 0, 0] ![0, 0, 1, 0] ![0, 0, 0, 1] = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.MatroidIso",
+          "MatroidReconst.M₁"
+        ],
+        "name": "MatroidReconst.sanity_matroidIso_pos",
+        "statement": "Nonempty (MatroidReconst.MatroidIso MatroidReconst.M₁ MatroidReconst.M₁)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.H_D",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_D_neg",
+        "statement": "MatroidReconst.quad 1 2 6 7 ∉ MatroidReconst.H_D"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.H_A",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H_A_pos",
+        "statement": "MatroidReconst.quad 0 4 5 7 ∈ MatroidReconst.H_A"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.m1Vec"
+        ],
+        "name": "MatroidReconst.sanity_m1Vec_neg",
+        "statement": "MatroidReconst.m1Vec ℚ 0 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.IsRepresentableOver",
+          "MatroidReconst.M₁"
+        ],
+        "name": "MatroidReconst.sanity_isRepresentableOver_pos",
+        "statement": "MatroidReconst.IsRepresentableOver ℚ MatroidReconst.M₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.IsSparsePaving",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_isSparsePaving_neg",
+        "statement": "¬MatroidReconst.IsSparsePaving 4 {MatroidReconst.quad 0 1 2 3, MatroidReconst.quad 0 1 2 4}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.IsPointTransitive",
+          "MatroidReconst.M₁"
+        ],
+        "name": "MatroidReconst.sanity_isPointTransitive_neg",
+        "statement": "¬MatroidReconst.IsPointTransitive MatroidReconst.M₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.HasSameEdgeDeck"
+        ],
+        "name": "MatroidReconst.sanity_hasSameEdgeDeck_neg",
+        "statement": "¬MatroidReconst.HasSameEdgeDeck ⊤ ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.M₁"
+        ],
+        "name": "MatroidReconst.sanity_M₁_pos",
+        "statement": "MatroidReconst.M₁.eRank = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.HasAlignedDeck",
+          "MatroidReconst.M₁",
+          "MatroidReconst.M₂",
+          "MatroidReconst.sPerm"
+        ],
+        "name": "MatroidReconst.sanity_hasAlignedDeck_pos",
+        "statement": "MatroidReconst.HasAlignedDeck MatroidReconst.M₁ MatroidReconst.M₂ MatroidReconst.sPerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.sPerm"
+        ],
+        "name": "MatroidReconst.sanity_sPerm_pos",
+        "statement": "MatroidReconst.sPerm 0 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.H₂",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_H₂_neg",
+        "statement": "MatroidReconst.quad 2 3 5 7 ∉ MatroidReconst.H₂"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_2",
+        "statement": "∀ (isLt : 1 < 8), MatroidReconst.m1VecZ ⟨1, isLt⟩ = ![1, 2, 0, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.sparsePavingMatroid",
+          "MatroidReconst.H₁",
+          "MatroidReconst.H₁_isSparsePaving",
+          "MatroidReconst.quad"
+        ],
+        "name": "MatroidReconst.sanity_sparsePavingMatroid_neg",
+        "statement": "¬(MatroidReconst.sparsePavingMatroid MatroidReconst.H₁_isSparsePaving).IsBase ↑(MatroidReconst.quad 0 1 2 3)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MatroidReconst.sPerm"
+        ],
+        "name": "MatroidReconst.sanity_sPerm_neg",
+        "statement": "MatroidReconst.sPerm 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.m1VecZ"
+        ],
+        "name": "MatroidReconst.m1VecZ.eq_1",
+        "statement": "∀ (isLt : 0 < 8), MatroidReconst.m1VecZ ⟨0, isLt⟩ = ![1, 0, 0, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MatroidReconst.NoIsolatedVertices"
+        ],
+        "name": "MatroidReconst.sanity_noIsolatedVertices_pos",
+        "statement": "MatroidReconst.NoIsolatedVertices ⊤"
+      }
+    ]
+  }
+}
