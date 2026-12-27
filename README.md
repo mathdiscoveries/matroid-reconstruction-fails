@@ -61,6 +61,13 @@ Comparator. `MatroidReconst/Sanity.lean` holds hypothesis-satisfiability witness
 - **Wendy P. Miller**, *"Techniques in matroid reconstruction"* (`doi:10.1016/0012-365x(95)00227-n`) — States the expected affirmative answer as the Minor Reconstruction Conjecture.
 - **D. L. Greenwell**, *"Reconstructing graphs"* (`doi:10.2307/2037710`) — Proves that the edge-deleted deck of a graph with no isolated vertices and at least 4 edges determines its vertex-deleted deck; proved again in Lean within `paper_prop2_rank2_trunc_erc`.
 - **Frank Harary**, *"On the reconstruction of a graph from a collection of subgraphs"* (1964, `zbmath:0161.43404`) — Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply.
+- Joseph E. Bonin, Joseph P. S. Kung, "The $\mathcal{G}$-invariant and catenary data of a matroid" ([arXiv:1510.00682](https://arxiv.org/abs/1510.00682)).
+- Guillermo Pineda-Villavicencio, Benjamin Schröter, "Reconstructibility of matroid polytopes" ([arXiv:2010.10227](https://arxiv.org/abs/2010.10227)).
+- Dillon Mayhew, Gordon F. Royle (2008), "Matroids with nine elements" ([arXiv:math/0702316](https://doi.org/10.1016/j.jctb.2007.07.005}{\nolinkurl{10.1016/j.jctb.2007.07.005)).
+- Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, David Bremner (2012), "Matroid Enumeration for Incidence Geometry" ([doi:10.1007/s00454-011-9388-y](https://doi.org/10.1007/s00454-011-9388-y}{\nolinkurl{10.1007/s00454-011-9388-y)).
+- Tom Brylawski (1975), "On the nonreconstructibility of combinatorial geometries" (`doi:10.1016/0095-8956(75)90074-x`).
+- William P. Miller (2003), "Unique representability and matroid reconstruction" (`doi:10.1016/s0196-8858(02)00500-6`).
+- Allan D. Mills (1994), "A Matroid Reconstruction Result" ([doi:10.1017/s0963548300001267](https://doi.org/10.1017/s0963548300001267}{\nolinkurl{10.1017/s0963548300001267)).
 
 ## Provenance and Review Status
 

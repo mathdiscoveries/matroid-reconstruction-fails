@@ -83,6 +83,75 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply."
+  - title: "The $\\mathcal{G}$-invariant and catenary data of a matroid"
+    authors:
+      - "Joseph E. Bonin"
+      - "Joseph P. S. Kung"
+    id: "arXiv:1510.00682"
+    type: paper
+    location: "https://arxiv.org/abs/1510.00682"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Reconstructibility of matroid polytopes"
+    authors:
+      - "Guillermo Pineda-Villavicencio"
+      - "Benjamin Schröter"
+    id: "arXiv:2010.10227"
+    type: paper
+    location: "https://arxiv.org/abs/2010.10227"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Matroids with nine elements"
+    authors:
+      - "Dillon Mayhew"
+      - "Gordon F. Royle"
+    id: "arXiv:math/0702316"
+    type: paper
+    location: "https://doi.org/10.1016/j.jctb.2007.07.005}{\\nolinkurl{10.1016/j.jctb.2007.07.005"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2008) surfaced in bib. Published/alternate record: doi:10.1016/j.jctb.2007.07.005."
+  - title: "Matroid Enumeration for Incidence Geometry"
+    authors:
+      - "Yoshitake Matsumoto"
+      - "Sonoko Moriyama"
+      - "Hiroshi Imai"
+      - "David Bremner"
+    id: "doi:10.1007/s00454-011-9388-y"
+    type: paper
+    location: "https://doi.org/10.1007/s00454-011-9388-y}{\\nolinkurl{10.1007/s00454-011-9388-y"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2012) surfaced in bib."
+  - title: "On the nonreconstructibility of combinatorial geometries"
+    authors:
+      - "Tom Brylawski"
+    id: "doi:10.1016/0095-8956(75)90074-x"
+    type: paper
+    location: "https://doi.org/10.1016/0095-8956(75)90074-x"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (1975) surfaced in bib."
+  - title: "Unique representability and matroid reconstruction"
+    authors:
+      - "William P. Miller"
+    id: "doi:10.1016/s0196-8858(02)00500-6"
+    type: paper
+    location: "https://doi.org/10.1016/s0196-8858(02)00500-6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2003) surfaced in bib, litsearch."
+  - title: "A Matroid Reconstruction Result"
+    authors:
+      - "Allan D. Mills"
+    id: "doi:10.1017/s0963548300001267"
+    type: paper
+    location: "https://doi.org/10.1017/s0963548300001267}{\\nolinkurl{10.1017/s0963548300001267"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (1994) surfaced in bib."
 
 related_formalizations: []
 
