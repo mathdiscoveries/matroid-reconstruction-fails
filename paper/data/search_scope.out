@@ -1,0 +1,38 @@
+== search log 1: primary prior-work sweep
+  arxiv            answered  8, refused  8
+  core             answered  1, refused  0
+  oeis             answered  5, refused  0
+  openalex         answered 10, refused  1
+  s2               answered  2, refused  7
+  se/math          answered  0, refused  1
+  se/mathoverflow  answered  0, refused  1
+  zbmath           answered  6, refused  0
+  logged searches: 32 answered, 18 refused
+  candidates read: 14 (irrelevant 6, relative 8)
+  sources read by hand (table rows): 18
+  "Not searched" items:
+    - Google Scholar (covered separately by 2026-11-22 sweep)
+    - Brylawski 1975 (JCTB 19) full text and Brylawski 1974 (Springer LNM 406) full text
+    - Brylawski 1986a ("Constructions", in Theory of Matroids, ed. N. White)
+    - Miller 1997 and Miller 2003 full texts (publisher HTTP 403), and Miller's 1995 thesis
+    - Mills 1994 full text (paywalled); Kocay 1987, Kocay and Lui 1988, and Kocay 2016 full texts (paywalled)
+    - MathSciNet reviews (subscription); zbMATH has no review text for Brylawski 1975
+    - Whether the implication "rank-3 minor reconstruction implies edge reconstruction of graphs" appears earlier in print
+
+== search log 2: independent secondary prior-work sweep
+  arxiv            answered 14, refused  0
+  oeis             answered  4, refused  0
+  openalex         answered  0, refused  3
+  s2               answered  2, refused  5
+  se/math          answered  1, refused  1
+  se/mathoverflow  answered  6, refused  1
+  zbmath           answered  6, refused  0
+  logged searches: 33 answered, 10 refused
+  candidates read: 10 (irrelevant 5, relative 5)
+  sources read by hand (table rows): 11
+  "Not searched" items:
+    - Google Scholar (covered separately by 2026-11-22 sweep)
+    - Paywalled publisher full texts listed above
+    - MathSciNet reviews (subscription)
+
+both logs: 65 logged searches answered, 28 refused

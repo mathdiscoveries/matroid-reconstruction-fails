@@ -1,0 +1,10 @@
+quote found: True  2..7: 4,8,17,38,98,306 / 0
+quote found: True  8: 1724 / 6 (rank 4)
+quote found: True  9: 383172 / 340 (170 rank 4, 170 rank 5)
+quote found: True  85 pairs of rank 4 and 85 of rank 5
+quote found: True  1, 4, 13, 38, 108, 325, 1275, 10037, 298491 and 31899134 by size
+quote found: True  all 32,209,426 rank-3
+rank-3 matroids on 3 to 12 elements, summed: 32,209,426
+pairs = matroids / 2: n=8 3, n=9 170
+all quotes and sums check: True
+wrote counts.png

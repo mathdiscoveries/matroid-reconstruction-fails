@@ -1,0 +1,498 @@
+{
+  "checks": [
+    {
+      "detail": "sparse paving and P_7 vs P_3 + C_4",
+      "name": "box1_instant_witness",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m1_m2_sparse_paving",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m1_m2_basis_exchange",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m1_not_iso_m2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m1_m2_1pt_graphs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_16_minor_cards",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "aut_m1_m2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ab_matroids",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ab_1pt_graphs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ab_point_transitive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cd_matroids",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cd_1pt_graphs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "aut_cd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "six_pairwise_noniso",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_six_truncate_u38",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m1_z3_coplanar_eq_h1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m1_seven_planes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m2_chart_extra_plane",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m2_three_term_syzygy",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m2_universal_poly_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m1_universal_poly_nonzero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "worked_card_e7_s2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "r3_sum_matches_quote",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n9_rank_split",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "search_scope_totals",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "census_rows": "2 & 4 & 0 (0) & --- & --- \\\\\n3 & 8 & 0 (0) & 1 & 0 \\\\\n4 & 17 & 0 (0) & 4 & 0 \\\\\n5 & 38 & 0 (0) & 13 & 0 \\\\\n6 & 98 & 0 (0) & 38 & 0 \\\\\n7 & 306 & 0 (0) & 108 & 0 \\\\\n8 & 1724 & 6 (3) & 325 & 0 \\\\\n9 & 383{,}172 & 340 (170) & 1275 & 0 \\\\\n10 & --- & --- & 10{,}037 & 0 \\\\\n11 & --- & --- & 298{,}491 & 0 \\\\\n12 & --- & --- & 31{,}899{,}134 & 0 \\\\",
+    "m1_coords_rows": "$x$ & $0$ & $2$ & $0$ & $1$ & $0$ & $1$ & $0$ & $2$ \\\\\n$y$ & $0$ & $0$ & $3$ & $2$ & $0$ & $0$ & $2$ & $3$ \\\\\n$z$ & $0$ & $0$ & $0$ & $0$ & $2$ & $2$ & $2$ & $-2$ \\\\",
+    "minor_perms_rows": "0 & 5 & $(5, 3, 0, 4, 1, 6, 7, 2)$ & $(5, 0, 1, 4, 3, 7, 6, 2)$ \\\\\n1 & 1 & $(2, 1, 0, 3, 4, 5, 6, 7)$ & $(0, 1, 2, 3, 4, 5, 6, 7)$ \\\\\n2 & 0 & $(2, 4, 0, 3, 1, 7, 6, 5)$ & $(2, 1, 0, 3, 4, 7, 6, 5)$ \\\\\n3 & 4 & $(0, 1, 5, 4, 3, 2, 7, 6)$ & $(3, 6, 7, 4, 5, 2, 0, 1)$ \\\\\n4 & 3 & $(5, 0, 1, 4, 3, 2, 6, 7)$ & $(0, 1, 5, 4, 3, 2, 7, 6)$ \\\\\n5 & 7 & $(2, 4, 0, 6, 1, 7, 3, 5)$ & $(0, 3, 1, 4, 5, 7, 6, 2)$ \\\\\n6 & 6 & $(2, 1, 0, 3, 4, 7, 6, 5)$ & $(0, 1, 2, 3, 4, 5, 6, 7)$ \\\\\n7 & 2 & $(3, 5, 6, 1, 7, 0, 4, 2)$ & $(5, 3, 0, 4, 1, 6, 7, 2)$ \\\\"
+  },
+  "values": {
+    "ab_bases": {
+      "auxiliary": false,
+      "key": "ab_bases",
+      "note": "Bases of point-transitive A and B",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "all_n4": {
+      "auxiliary": false,
+      "key": "all_n4",
+      "note": "All matroids on 4 elements (counts.out / OEIS A055545)",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "all_n5": {
+      "auxiliary": false,
+      "key": "all_n5",
+      "note": "All matroids on 5 elements (counts.out / OEIS A055545)",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "all_n6": {
+      "auxiliary": false,
+      "key": "all_n6",
+      "note": "All matroids on 6 elements (counts.out / OEIS A055545)",
+      "ratio": null,
+      "raw": "98",
+      "tex": "98",
+      "word": "ninety-eight"
+    },
+    "all_n7": {
+      "auxiliary": false,
+      "key": "all_n7",
+      "note": "All matroids on 7 elements (counts.out / OEIS A055545)",
+      "ratio": null,
+      "raw": "306",
+      "tex": "306",
+      "word": "three hundred six"
+    },
+    "all_n8": {
+      "auxiliary": false,
+      "key": "all_n8",
+      "note": "All matroids on 8 elements (counts.out / OEIS A055545)",
+      "ratio": null,
+      "raw": "1724",
+      "tex": "1724",
+      "word": "one thousand seven hundred twenty-four"
+    },
+    "all_n9": {
+      "auxiliary": false,
+      "key": "all_n9",
+      "note": "All matroids on 9 elements (counts.out / OEIS A055545)",
+      "ratio": null,
+      "raw": "383172",
+      "tex": "383{,}172",
+      "word": "three hundred eighty-three thousand one hundred seventy-two"
+    },
+    "aut_a": {
+      "auxiliary": true,
+      "key": "aut_a",
+      "note": "|Aut(A)|",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "aut_b": {
+      "auxiliary": true,
+      "key": "aut_b",
+      "note": "|Aut(B)|",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "aut_c": {
+      "auxiliary": true,
+      "key": "aut_c",
+      "note": "|Aut(C)|",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "aut_d": {
+      "auxiliary": true,
+      "key": "aut_d",
+      "note": "|Aut(D)|",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "aut_m1": {
+      "auxiliary": true,
+      "key": "aut_m1",
+      "note": "|Aut(M1)|",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "aut_m2": {
+      "auxiliary": true,
+      "key": "aut_m2",
+      "note": "|Aut(M2)|",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "bijections_8": {
+      "auxiliary": false,
+      "key": "bijections_8",
+      "note": "Total bijections 8! tested for M1 != M2",
+      "ratio": null,
+      "raw": "40320",
+      "tex": "40{,}320",
+      "word": "forty thousand three hundred twenty"
+    },
+    "fails_n89_pairs": {
+      "auxiliary": false,
+      "key": "fails_n89_pairs",
+      "note": "Total failing pairs on n in {8, 9} (counts.out)",
+      "ratio": null,
+      "raw": "173",
+      "tex": "173",
+      "word": "one hundred seventy-three"
+    },
+    "fails_n8_matroids": {
+      "auxiliary": false,
+      "key": "fails_n8_matroids",
+      "note": "Aligned failing matroids at n=8 (counts.out)",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "fails_n8_pairs": {
+      "auxiliary": false,
+      "key": "fails_n8_pairs",
+      "note": "Aligned failing pairs at n=8 (counts.out)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "fails_n9_matroids": {
+      "auxiliary": false,
+      "key": "fails_n9_matroids",
+      "note": "Aligned failing matroids at n=9 (counts.out)",
+      "ratio": null,
+      "raw": "340",
+      "tex": "340",
+      "word": "three hundred forty"
+    },
+    "fails_n9_pairs": {
+      "auxiliary": false,
+      "key": "fails_n9_pairs",
+      "note": "Aligned failing pairs at n=9 (counts.out)",
+      "ratio": null,
+      "raw": "170",
+      "tex": "170",
+      "word": "one hundred seventy"
+    },
+    "fails_n9_rk4": {
+      "auxiliary": false,
+      "key": "fails_n9_rk4",
+      "note": "Rank-4 failing pairs at n=9 (counts.out)",
+      "ratio": null,
+      "raw": "85",
+      "tex": "85",
+      "word": "eighty-five"
+    },
+    "fails_n9_rk5": {
+      "auxiliary": false,
+      "key": "fails_n9_rk5",
+      "note": "Rank-5 dual failing pairs at n=9 (counts.out)",
+      "ratio": null,
+      "raw": "85",
+      "tex": "85",
+      "word": "eighty-five"
+    },
+    "logs_ans_total": {
+      "auxiliary": false,
+      "key": "logs_ans_total",
+      "note": "Total answered prior-work queries across two logs (search_scope.out)",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "logs_cand_total": {
+      "auxiliary": false,
+      "key": "logs_cand_total",
+      "note": "Total candidate works read across two logs (search_scope.out)",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "logs_ref_total": {
+      "auxiliary": false,
+      "key": "logs_ref_total",
+      "note": "Total refused prior-work queries across two logs (search_scope.out)",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "m1_bases": {
+      "auxiliary": false,
+      "key": "m1_bases",
+      "note": "Bases of M1 and M2 (and C, D)",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    },
+    "m1_nonbases": {
+      "auxiliary": false,
+      "key": "m1_nonbases",
+      "note": "Non-bases of M1 and M2 (and C, D)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "m1_poly_deg": {
+      "auxiliary": true,
+      "key": "m1_poly_deg",
+      "note": "Degree of nonzero M1 comparison polynomial",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "m1_poly_terms": {
+      "auxiliary": true,
+      "key": "m1_poly_terms",
+      "note": "Terms in nonzero M1 comparison polynomial",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "m2_p7_x": {
+      "auxiliary": false,
+      "key": "m2_p7_x",
+      "note": "Forced x-coordinate of point 7 for M2 in M1 integer chart",
+      "ratio": null,
+      "raw": "4/5",
+      "tex": "4/5",
+      "word": null
+    },
+    "m2_p7_y": {
+      "auxiliary": false,
+      "key": "m2_p7_y",
+      "note": "Forced y-coordinate of point 7 for M2 in M1 integer chart",
+      "ratio": null,
+      "raw": "6/5",
+      "tex": "6/5",
+      "word": null
+    },
+    "m2_p7_z": {
+      "auxiliary": false,
+      "key": "m2_p7_z",
+      "note": "Forced z-coordinate of point 7 for M2 in M1 integer chart",
+      "ratio": null,
+      "raw": "2/5",
+      "tex": "2/5",
+      "word": null
+    },
+    "minor_cards_ratio": {
+      "auxiliary": true,
+      "key": "minor_cards_ratio",
+      "note": "16/16 verified minor cards",
+      "ratio": "16/16",
+      "raw": "16/16",
+      "tex": "16/16",
+      "word": null
+    },
+    "minor_cards_verified": {
+      "auxiliary": false,
+      "key": "minor_cards_verified",
+      "note": "Verified aligned minor cards (8 del + 8 con)",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "pairs_in_7": {
+      "auxiliary": false,
+      "key": "pairs_in_7",
+      "note": "Pairwise checks C(7, 2) for sparse paving",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "quads_total": {
+      "auxiliary": false,
+      "key": "quads_total",
+      "note": "Total 4-element subsets of Fin 8",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "r3_n12": {
+      "auxiliary": false,
+      "key": "r3_n12",
+      "note": "Rank-3 matroids on n=12 (counts.out / OEIS A058693)",
+      "ratio": null,
+      "raw": "31899134",
+      "tex": "31{,}899{,}134",
+      "word": null
+    },
+    "r3_sum_11": {
+      "auxiliary": false,
+      "key": "r3_sum_11",
+      "note": "Rank-3 matroids on 3 <= n <= 11 (counts.out)",
+      "ratio": null,
+      "raw": "310292",
+      "tex": "310{,}292",
+      "word": "three hundred ten thousand two hundred ninety-two"
+    },
+    "r3_sum_12": {
+      "auxiliary": false,
+      "key": "r3_sum_12",
+      "note": "Total rank-3 matroids on 3 <= n <= 12 (counts.out)",
+      "ratio": null,
+      "raw": "32209426",
+      "tex": "32{,}209{,}426",
+      "word": null
+    },
+    "six_pairs_count": {
+      "auxiliary": false,
+      "key": "six_pairs_count",
+      "note": "Pairwise non-isomorphisms C(6, 2) among the 6 failing n=8 matroids",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "u38_bases": {
+      "auxiliary": false,
+      "key": "u38_bases",
+      "note": "Bases C(8, 3) of uniform rank-3 truncation U_{3,8}",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    }
+  }
+}
