@@ -4,8 +4,8 @@
 Runs inside an isolated sandbox with zero access to manuscript files. Replays:
   1. Verbatim Section 1 Instant Witness Check (sparse paving + 1-point C_4 separation).
   2. Exhaustive verification of (M1, M2, N), point-transitive (A, B), and (C, D):
-     basis exchange, non-isomorphism over all 8! = 40,320 bijections, all 15 pairwise
-     separations, 1-point intersection graphs, all 16 explicit Lean minor permutations,
+     basis exchange, M1 != M2 over all 8! = 40,320 bijections, all 15 pairwise
+     separations (8 pairs differ in basis count; 7 test all 8! bijections each), 1-point intersection graphs, all 16 explicit Lean minor permutations,
      exact automorphism counts, point-transitivity of A and B, and U_{3,8} truncations.
   3. Geometric representability contrast: M1's Z^3 integer realization across all 70
      quadruples on 7 affine planes, M2's forced point (4/5, 6/5, 2/5), and the universal
@@ -426,8 +426,13 @@ def main() -> None:
     # All 15 pairwise non-isomorphisms among the 6 failing n = 8 matroids
     six_bases = [b1, b2, ba, bb, bc, bd]
     distinct_pairs = 0
+    size_rejects = 0
+    perms_total = 0
     for i, j in itertools.combinations(range(len(six_bases)), 2):
-        assert find_iso(six_bases[i], list(E8), six_bases[j], list(E8))[0] is None
+        iso, tested = find_iso(six_bases[i], list(E8), six_bases[j], list(E8))
+        assert iso is None
+        size_rejects += tested == 0
+        perms_total += tested
         distinct_pairs += 1
     em.check("six_pairwise_noniso", distinct_pairs == math.comb(len(six_bases), 2))
 
@@ -604,6 +609,12 @@ def main() -> None:
     em.emit("bijections_8", tested_perms, note="Total bijections 8! tested for M1 != M2")
     em.emit("minor_cards_verified", cards_ok, note="Verified aligned minor cards (8 del + 8 con)")
     em.emit_ratio("minor_cards_ratio", cards_ok, 2 * len(E8), sep="/", note="16/16 verified minor cards", auxiliary=True)
+    em.emit("six_pairs_size_rejects", size_rejects,
+            note="Pairs of the 6 rejected on unequal basis counts, no bijection tested")
+    em.emit("six_pairs_searched", distinct_pairs - size_rejects,
+            note="Pairs of the 6 with equal basis counts, each testing all 8! bijections")
+    em.emit("six_pairs_perms_total", perms_total,
+            note="Bijections tested over the 15 pairs (the M1, M2 search is separate)")
     em.emit("six_pairs_count", distinct_pairs, note="Pairwise non-isomorphisms C(6, 2) among the 6 failing n=8 matroids")
     em.emit("u38_bases", u38_expected, note="Bases C(8, 3) of uniform rank-3 truncation U_{3,8}")
     em.emit("m1_poly_terms", m1_poly_terms, note="Terms in nonzero M1 comparison polynomial", auxiliary=True)

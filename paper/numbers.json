@@ -485,6 +485,33 @@
       "tex": "15",
       "word": "fifteen"
     },
+    "six_pairs_perms_total": {
+      "auxiliary": false,
+      "key": "six_pairs_perms_total",
+      "note": "Bijections tested over the 15 pairs (the M1, M2 search is separate)",
+      "ratio": null,
+      "raw": "282240",
+      "tex": "282{,}240",
+      "word": "two hundred eighty-two thousand two hundred forty"
+    },
+    "six_pairs_searched": {
+      "auxiliary": false,
+      "key": "six_pairs_searched",
+      "note": "Pairs of the 6 with equal basis counts, each testing all 8! bijections",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "six_pairs_size_rejects": {
+      "auxiliary": false,
+      "key": "six_pairs_size_rejects",
+      "note": "Pairs of the 6 rejected on unequal basis counts, no bijection tested",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
     "u38_bases": {
       "auxiliary": false,
       "key": "u38_bases",
