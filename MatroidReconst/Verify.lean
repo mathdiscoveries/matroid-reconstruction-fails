@@ -101,7 +101,7 @@ A clean audit must show ONLY Lean's standard axioms (`propext`, `Classical.choic
 #print axioms MatroidReconst.deck_contractions_iso
 #print axioms MatroidReconst.oxley_15_4_3_refuted
 
--- MaxLeanRep.lean (Proposition 1: Representability Contrast)
+-- MaxLeanRep.lean (Proposition 4: Representability Contrast)
 #print axioms MatroidReconst.det4_eq_matrix_det
 #print axioms MatroidReconst.map_det4
 #print axioms MatroidReconst.linearIndependent_fin4_iff_det4_ne_zero
@@ -115,7 +115,7 @@ A clean audit must show ONLY Lean's standard axioms (`propext`, `Classical.choic
 #print axioms MatroidReconst.M₂_not_representable_over_any_field
 #print axioms MatroidReconst.prop_representability_complete
 
--- MaxLeanStruct.lean (Proposition 2, Parts 1 & 2: Structural Reconstructibility & Truncation)
+-- MaxLeanStruct.lean (Proposition 5, Parts 1 & 2: Structural Reconstructibility & Truncation)
 #print axioms MatroidReconst.MatroidIso.eRank_eq
 #print axioms MatroidReconst.MatroidIso.isLoop_iff
 #print axioms MatroidReconst.MatroidIso.loops_encard_eq
@@ -159,7 +159,7 @@ A clean audit must show ONLY Lean's standard axioms (`propext`, `Classical.choic
 #print axioms MatroidReconst.greenwell_noIsolated_of_edgeDeck
 #print axioms MatroidReconst.greenwell_1971_vertexDeck_of_edgeDeck
 
--- MaxLeanERC.lean (Proposition 2, Part 3: Rank-3 Minor Reconstruction => ERC)
+-- MaxLeanERC.lean (Proposition 5, Part 3: Rank-3 Minor Reconstruction => ERC)
 #print axioms MatroidReconst.lineOfEdge_card
 #print axioms MatroidReconst.lineOfEdge_injective
 #print axioms MatroidReconst.graphLines_isSparsePaving
@@ -171,7 +171,7 @@ A clean audit must show ONLY Lean's standard axioms (`propext`, `Classical.choic
 #print axioms MatroidReconst.rank3_reconstructible_implies_vertex_edge_reconstructible
 #print axioms MatroidReconst.rank3_reconstructible_implies_ERC
 
--- MaxLeanPairs.lean (Proposition 3: Three Explicit n=8 Pairs, |Aut|, Point-Transitivity, U_{3,8}, Duality)
+-- MaxLeanPairs.lean (Proposition 6: Three Explicit n=8 Pairs, |Aut|, Point-Transitivity, U_{3,8}, Duality)
 #print axioms MatroidReconst.MatroidIso.ext
 #print axioms MatroidReconst.sparsePaving_iso_maps_H
 #print axioms MatroidReconst.sparsePaving_iso_card_nonBases_eq
@@ -256,7 +256,7 @@ A clean audit must show ONLY Lean's standard axioms (`propext`, `Classical.choic
 #print axioms MatroidReconst.prop_rank2_trunc_erc_complete
 #print axioms MatroidReconst.prop_census_min_size_and_n8_pairs
 
--- PaperDraft2.lean (Proposition 1-3 bundles and exact basis counts)
+-- PaperDraft2.lean (Propositions 4-6 bundles and exact basis counts)
 #print axioms MatroidReconst.matroidA_bases_card
 #print axioms MatroidReconst.matroidB_bases_card
 #print axioms MatroidReconst.matroidC_bases_card

@@ -17,7 +17,7 @@ import Mathlib.Tactic
 /-!
 # Structural Reconstruction Theorems & Truncation Invariance (`MatroidReconst.MaxLeanStruct`)
 
-Unconditional pure-kernel Lean 4 formalization of Proposition 2, Parts 1 and 2
+Unconditional pure-kernel Lean 4 formalization of Proposition 5, Parts 1 and 2
 (`prop:rank2-trunc`), plus general loop/coloop minor-reconstructibility:
 
 1. **Matroid isomorphism invariants & duality (`MatroidIso.eRank_eq`, `MatroidIso.dual`,
@@ -26,10 +26,10 @@ Unconditional pure-kernel Lean 4 formalization of Proposition 2, Parts 1 and 2
    from aligned minor decks for any finite matroid on `n ≥ 2` elements.
 3. **Loop and coloop minor-reconstructibility**: any finite matroid on `n ≥ 2` elements with a
    loop or a coloop is minor-reconstructible.
-4. **Rank ≤ 2 and Corank ≤ 2 minor-reconstructibility (Proposition 2, Part 1)**:
+4. **Rank ≤ 2 and Corank ≤ 2 minor-reconstructibility (Proposition 5, Part 1)**:
    every finite matroid on `n ≥ 2` elements of rank `≤ 2` or corank `≤ 2` is
    minor-reconstructible.
-5. **Truncation and Truncation Invariance of Aligned Decks (Proposition 2, Part 2)**:
+5. **Truncation and Truncation Invariance of Aligned Decks (Proposition 5, Part 2)**:
    `truncate M hr` defines the truncation of any finite-ground matroid of rank `≥ 1`; deletion
    (coloop or non-coloop) and loop contraction hold for rank `≥ 1`, whereas commutation with
    nonloop contraction (`truncate_contractElem_of_not_isLoop`) requires rank `≥ 2` (since
@@ -556,7 +556,7 @@ theorem minor_reconstructible_of_exists_isColoop {α β : Type*} [Fintype α] [F
     hdeck.dual hloop
   exact ⟨by rw [← Matroid.dual_dual M, ← Matroid.dual_dual N]; exact φ.dual⟩
 
-/-! ## 4. Rank ≤ 2 and Corank ≤ 2 Minor-Reconstructibility (Proposition 2, Part 1) -/
+/-! ## 4. Rank ≤ 2 and Corank ≤ 2 Minor-Reconstructibility (Proposition 5, Part 1) -/
 
 /-- Helper: in a rank-2 matroid `M` on `Set.univ`, a set `B` is a basis iff `B = {x, y}` for two
 non-loops `x, y` with `M.closure {x} ≠ M.closure {y}`. -/
@@ -845,7 +845,7 @@ private theorem rank_one_loopless_isBase_iff {γ : Type*} [Fintype γ] {P : Matr
     apply hInd.isBase_of_eRk_ge (Set.finite_singleton x)
     rw [hInd.eRk_eq_encard, Set.encard_singleton, hP1]
 
-/-- **Rank ≤ 2 Minor-Reconstructibility (Proposition 2, Part 1)**:
+/-- **Rank ≤ 2 Minor-Reconstructibility (Proposition 5, Part 1)**:
 Every finite matroid on `n ≥ 2` elements of rank `≤ 2` is minor-reconstructible. -/
 theorem minor_reconstructible_of_eRank_le_two {α β : Type*} [Fintype α] [Fintype β]
     [DecidableEq α] [DecidableEq β]
@@ -933,7 +933,7 @@ theorem minor_reconstructible_of_eRank_le_two {α β : Type*} [Fintype α] [Fint
         have hpre : B = f.symm '' (f '' B) := by simp [Set.image_image]
         rw [hpre, hEq, Set.image_pair]
 
-/-- **Corank ≤ 2 Minor-Reconstructibility (Proposition 2, Part 1, dual half)**:
+/-- **Corank ≤ 2 Minor-Reconstructibility (Proposition 5, Part 1, dual half)**:
 Every finite matroid on `n ≥ 2` elements of corank `≤ 2` (`M✶.eRank ≤ 2`) is
 minor-reconstructible. -/
 theorem minor_reconstructible_of_corank_le_two {α β : Type*} [Fintype α] [Fintype β]
@@ -946,7 +946,7 @@ theorem minor_reconstructible_of_corank_le_two {α β : Type*} [Fintype α] [Fin
     hdeck.dual
   exact ⟨by rw [← Matroid.dual_dual M, ← Matroid.dual_dual N]; exact φ.dual⟩
 
-/-! ## 5. Truncation and Truncation Invariance of Aligned Decks (Proposition 2, Part 2) -/
+/-! ## 5. Truncation and Truncation Invariance of Aligned Decks (Proposition 5, Part 2) -/
 
 /-- The independence axioms of the truncation `truncate M hr`: the empty set is small enough,
 and the small independent sets of `M` (those of cardinality `< M.eRank`) satisfy augmentation. -/
@@ -1174,7 +1174,7 @@ theorem truncate_contractElem_of_isLoop {α : Type*} [Fintype α]
   rw [hEq]
   exact truncate_deleteElem_of_not_isColoop M hr hnotCol
 
-/-- **Truncation Invariance of Aligned Minor Decks (Proposition 2, Part 2)**:
+/-- **Truncation Invariance of Aligned Minor Decks (Proposition 5, Part 2)**:
 If `M₁` and `M₂` on finite ground sets of size `≥ 2` and rank `≥ 2` have aligned minor decks under
 `s`, then their truncations `truncate M₁` and `truncate M₂` have aligned minor decks under the
 **same** bijection `s`. -/

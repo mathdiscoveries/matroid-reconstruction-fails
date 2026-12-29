@@ -3,14 +3,6 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "86f498700b4275ffb4f687cc2d2232b5436688ae4769eec5e4a4109b5fc197af",
-      "source_lines": 51,
-      "reader_sha256": "716b25b6d22ab457c8ffc8fb3c33d08aaecd497a1b2adc4606a8d9e216f4d530",
-      "reader_lines": 86,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "Challenge.lean",
       "source_sha256": "c89586de277b18e8363370dc47562add3bf53ee91f481f7767d29aaf265755f1",
       "source_lines": 514,
@@ -249,12 +241,12 @@
     },
     {
       "path": "MatroidReconst/MaxLean.lean",
-      "source_sha256": "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
-      "source_lines": 105,
-      "reader_sha256": "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
-      "reader_lines": 105,
+      "source_sha256": "746b289d4dbfa09d1c762971e4ea9ebeb31023ade4b1345308319baa1deea8a9",
+      "source_lines": 109,
+      "reader_sha256": "746b289d4dbfa09d1c762971e4ea9ebeb31023ade4b1345308319baa1deea8a9",
+      "reader_lines": 109,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "815bb72fe82066a13c67b8d1190d99bacb8adc768ad7cf6e5de0cd6d11d2b622",
+      "dossier_sha256": "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
       "dossier_code_sha256": "064e69c81fdaf67d7b38f98a58c4a6d6baeb79076a2440faaa6cd463e6013513",
       "dossier_doc_slots": [
         [
@@ -272,16 +264,169 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "6b0877361da1e50f69a93c0f2271d70a0f5a72e7226e84061901513e09704c47",
+        "815bb72fe82066a13c67b8d1190d99bacb8adc768ad7cf6e5de0cd6d11d2b622"
+      ]
+    },
+    {
+      "path": "MatroidReconst/MaxLeanCensus.lean",
+      "source_sha256": "d41e7c8dd5d9de42a842c3749ed8655695ba47acb5248d0f853f3d24134b364c",
+      "source_lines": 1005,
+      "reader_sha256": "d41e7c8dd5d9de42a842c3749ed8655695ba47acb5248d0f853f3d24134b364c",
+      "reader_lines": 1005,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a7d8f87815db79d9bb9e2531fb657350f8b3e32fa542610465514fd429f1e532",
+      "dossier_code_sha256": "edaf2d025c2d4335a5fae3f73a730fe9ab6eb5ef4c6f2faeba1d1d62f10c5075",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          841,
+          false,
+          "mod_doc"
+        ],
+        [
+          870,
+          false,
+          "decl_doc"
+        ],
+        [
+          931,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MatroidReconst/MaxLeanERC.lean",
+      "source_sha256": "5a9602ba66f4592f6611b28992fde6213cbed934e8280bfda2565319a5a27fba",
+      "source_lines": 1807,
+      "reader_sha256": "5a9602ba66f4592f6611b28992fde6213cbed934e8280bfda2565319a5a27fba",
+      "reader_lines": 1807,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c0db2a879b5613db1d755170f55dfcf1cc53d80c5e40e695cc7430462f383949",
+      "dossier_code_sha256": "b3c7b7ae6f7b8993d399eede4dd7e7a248b57988f27a80beb58c5ad348f03bec",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "mod_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          861,
+          false,
+          "mod_doc"
+        ],
+        [
+          1619,
+          false,
+          "decl_doc"
+        ],
+        [
+          1640,
+          false,
+          "decl_doc"
+        ],
+        [
+          1644,
+          false,
+          "decl_doc"
+        ],
+        [
+          1686,
+          false,
+          "decl_doc"
+        ],
+        [
+          1702,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
       "path": "MatroidReconst/MaxLeanPairs.lean",
-      "source_sha256": "4f17d922a4b64d259f54a3cc863d0868f9444bd7a6a88a1c26724a1f48ba3af9",
+      "source_sha256": "a40f20f7fa64659dfa8fcffdcd615ec54a1b09155cff91016435f52157b1acfc",
       "source_lines": 1215,
-      "reader_sha256": "4f17d922a4b64d259f54a3cc863d0868f9444bd7a6a88a1c26724a1f48ba3af9",
+      "reader_sha256": "a40f20f7fa64659dfa8fcffdcd615ec54a1b09155cff91016435f52157b1acfc",
       "reader_lines": 1215,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "3ae3a25041f46a6250796fa8d7decec094598db6c64d4334beaf429dd7e33c1f",
+      "dossier_sha256": "4f17d922a4b64d259f54a3cc863d0868f9444bd7a6a88a1c26724a1f48ba3af9",
       "dossier_code_sha256": "191056175ca034430027db7ff915d86e46044f6ed96f76ccee8eecb529a56315",
       "dossier_doc_slots": [
         [
@@ -542,13 +687,150 @@
       ]
     },
     {
+      "path": "MatroidReconst/MaxLeanRep.lean",
+      "source_sha256": "1887c1aba80ffdc3c348977b9c554de8a0c6a95e986ef5045563f65667fc3472",
+      "source_lines": 618,
+      "reader_sha256": "1887c1aba80ffdc3c348977b9c554de8a0c6a95e986ef5045563f65667fc3472",
+      "reader_lines": 618,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4f4fae2d425599b36f2efb9b75e409289d24048bae44aa382c3295b9db430b3a",
+      "dossier_code_sha256": "123aec6aad9c335240eb3f526b7ff7b2e921ea79608db951b4adf9c78890348e",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "mod_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "MatroidReconst/MaxLeanStruct.lean",
-      "source_sha256": "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
+      "source_sha256": "c8343f5d4117a716cb8840873c4c648221bcab5905b7686a0a08d6005269d041",
       "source_lines": 1219,
-      "reader_sha256": "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
+      "reader_sha256": "c8343f5d4117a716cb8840873c4c648221bcab5905b7686a0a08d6005269d041",
       "reader_lines": 1219,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "8aeb0e56326357c3fa2197571a6f5889447e2d945be9684938eb40aaf15b14dd",
+      "dossier_sha256": "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
       "dossier_code_sha256": "cff592811a00a8977ef923b2de87af8211f05541115233d6ee60ec63a9031839",
       "dossier_doc_slots": [
         [
@@ -766,6 +1048,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "5a7bb1cdb3382b9690656933e1f24256a5327ecd9fc679096b883dbf9959115e",
+        "8aeb0e56326357c3fa2197571a6f5889447e2d945be9684938eb40aaf15b14dd"
       ]
     },
     {
@@ -894,9 +1180,9 @@
     },
     {
       "path": "MatroidReconst/Verify.lean",
-      "source_sha256": "7695cb4de6af9a7d800a748579382e45ef4c5063c9e70e38bde7aba685dd3dc8",
+      "source_sha256": "4056c174ce14638811df3f440632ff9e1d019019a22e8dc961da364d52fed06e",
       "source_lines": 266,
-      "reader_sha256": "7695cb4de6af9a7d800a748579382e45ef4c5063c9e70e38bde7aba685dd3dc8",
+      "reader_sha256": "4056c174ce14638811df3f440632ff9e1d019019a22e8dc961da364d52fed06e",
       "reader_lines": 266,
       "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "f44be459442d21216f7cc919cbf6f429a6451acbacfd86a097b4c30ba0e6fa21",
@@ -911,34 +1197,34 @@
     },
     {
       "path": "MatroidReconst/fidelity.json",
-      "source_sha256": "8786723d7978c5a7b7bc01a55a1adc123b5a3c8d3023fdd274de17f9836bd65a",
-      "source_lines": 432,
-      "reader_sha256": "0b4c34d33ec3a9ef2953e240fbba1a05e8afd6548e7901dea8fc2c9ddd5a452f",
-      "reader_lines": 358,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "d9edb1160dda5264dd8900eff434fa26559ed36df14c397d4abce6828bc2697b",
+      "source_lines": 280,
+      "reader_sha256": "6dd08950f47bd7d266887e407924b487a25a96fad75a8ef6757994f017196157",
+      "reader_lines": 262,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "MatroidReconst/receipt.json",
-      "source_sha256": "46bf09043bc4fd01322605eee54d29011995fa33a83ed1d2b6483f95eec487d4",
-      "source_lines": 3994,
-      "reader_sha256": "8a6b233268a0048ba93a40b55d236becabc2a081077049457b8b87de5e02aefc",
+      "source_sha256": "29b71d64cd7ec6cf95661ebbffc51a3e48c610e693b7b277a9059d39e47e3b4b",
+      "source_lines": 4027,
+      "reader_sha256": "41da16622c977c9f8f525f59abc54c662f4a7ea8a197de15409efa38bae8eb97",
       "reader_lines": 3568,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "a2a71cb02547f8f962b89b4d2abd041f6d101d4bcb106c7263639dc3215de054",
+      "source_sha256": "9bdd411c15a7cde017c627dd1f0a8b392727bd639ba0388b78b012050a92b946",
       "source_lines": 78,
-      "reader_sha256": "959c37f1b5bfc38ba52bedd9c57e8d3c19f6b00b1f63e18b449c0fc547bb181a",
+      "reader_sha256": "486c23a0cdad4f2f033cefee23e89164282c966e7b6b1ca5ae9ff1b85d96ecaf",
       "reader_lines": 80,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "3f19f717d250e64da2dc47205e8ca4cac426890de16fb56ccde52a73daf007b5",
-      "source_lines": 229,
-      "reader_sha256": "df109fb25b7118ba8edf135ce76e7f1a00904bbc595fbfd913827f945b7f3b13",
-      "reader_lines": 229,
+      "source_sha256": "cbf29e54dc78bd94e0f21ddfd27a8ff5e3612446474cac77b13e4cf9735d6955",
+      "source_lines": 230,
+      "reader_sha256": "42b800f520753a0f2cac898dc738376abab6c7357975bac8ccfae97c2c4bbc08",
+      "reader_lines": 230,
       "summary": "standalone reader metadata export"
     }
   ]

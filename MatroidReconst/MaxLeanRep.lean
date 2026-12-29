@@ -18,7 +18,7 @@ import Mathlib.Tactic
 /-!
 # Geometric Representability Contrast for `(M₁, M₂)` (`MatroidReconst.MaxLeanRep`)
 
-Unconditional pure-kernel Lean 4 formalization of Proposition 1 (`prop:representability`):
+Unconditional pure-kernel Lean 4 formalization of Proposition 4 (`prop:representability`):
 
 1. **Vector and matrix representability (`IsVectorRep`, `IsRepresentableOver`)**:
    A matroid `M` on `Set.univ` is represented by `v : α → V` over a field `F` iff
@@ -324,7 +324,7 @@ theorem M₁_isVectorRep_charZero (F : Type*) [Field F] [CharZero F] :
         (sparsePavingMatroid_isBase_coe H₁_isSparsePaving B).mpr ⟨hBcard, hBH⟩
       exact hBbase.indep.subset (Finset.coe_subset.mpr hSB)
 
-/-- **`M₁` is representable over `ℚ`** (Proposition 1, Part 1). -/
+/-- **`M₁` is representable over `ℚ`** (Proposition 4, Part 1). -/
 theorem M₁_representable_over_rat : IsRepresentableOver ℚ M₁ :=
   ⟨4, m1Vec ℚ, M₁_isVectorRep_charZero ℚ⟩
 
@@ -409,7 +409,7 @@ private def stdCoord {F : Type*} [Field F] (uRaw : Fin 8 → Fin 4 → F) : Fin 
   | k => uRaw k
 
 /-- **`M₂` admits NO vector representation in ANY vector space `V` over ANY field `F`**
-(characteristic-free universal non-representability, Proposition 1, Part 2). -/
+(characteristic-free universal non-representability, Proposition 4, Part 2). -/
 theorem M₂_not_isVectorRep (F : Type*) [Field F] (V : Type*) [AddCommGroup V] [Module F V]
     (v : Fin 8 → V) : ¬ IsVectorRep F M₂ v := by
   intro hv
@@ -601,15 +601,16 @@ theorem M₂_not_isVectorRep (F : Type*) [Field F] (V : Type*) [AddCommGroup V] 
     linear_combination hz
   exact mul_ne_zero ha2_ne hD_ne hD_zero
 
-/-- **`M₂` is NOT representable over ANY field `F`** (Proposition 1, Part 2). -/
+/-- **`M₂` is NOT representable over ANY field `F`** (Proposition 4, Part 2). -/
 theorem M₂_not_representable_over_any_field (F : Type*) [Field F] :
     ¬ IsRepresentableOver F M₂ := by
   rintro ⟨r, v, hv⟩
   exact M₂_not_isVectorRep F (Fin r → F) v hv
 
-/-- **Headline Representability Contrast (Proposition 1)**:
-`M₁` is representable over `ℚ` (and every characteristic-zero field), whereas `M₂` is
-representable over NO field `F` (of any characteristic). -/
+/-- **Headline Representability Contrast (Proposition 4)**:
+`M₁` is representable over `ℚ` (for every characteristic-zero field see
+`M₁_isVectorRep_charZero`), whereas `M₂` is representable over NO field `F` (of any
+characteristic). -/
 theorem prop_representability_complete :
     IsRepresentableOver ℚ M₁ ∧ ∀ (F : Type*) [Field F], ¬ IsRepresentableOver F M₂ :=
   ⟨M₁_representable_over_rat, fun F _ => M₂_not_representable_over_any_field F⟩

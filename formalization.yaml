@@ -11,10 +11,11 @@ project:
     matroids on 8 elements have the same aligned deck of deletions and contractions. It also
     proves the sparse paving basis exchange lemma and a one-point 4-cycle isomorphism
     invariant, the representability contrast (the first matroid is representable over every
-    field of characteristic 0 and the second over no field), minor-reconstructibility for
-    rank or corank at most 2 and in the presence of a loop or coloop, invariance under
-    truncation, Greenwell's 1971 theorem and the reduction of Harary's Edge Reconstruction
-    Conjecture to rank-3 minor reconstruction, minor-reconstructibility of every matroid on 2
+    field of characteristic 0 and the second over no field), minor-reconstructibility on
+    at least 2 elements for rank or corank <= 2, loops or coloops, truncation invariance
+    for rank >= 2, Greenwell's 1971 theorem and the reduction of Harary's Edge
+    Reconstruction Conjecture (for graphs without isolated vertices and with at least 4
+    edges) to rank-3 minor reconstruction, minor-reconstructibility of every matroid on 2
     to 7 elements, and three explicit failing pairs on 8 elements. Companion paper and
     verification archive:
     https://mathdiscoveries.org/results/matroid-reconstruction-fails
@@ -82,7 +83,7 @@ sources:
     location: "Theory of Graphs and its Applications (Proc. Symp. Smolenice 1963), Prague (1964), 47-52"
     relationship: background
     author_endorsement: not-contacted
-    note: "Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply."
+    note: "Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply for graphs with no isolated vertices and at least 4 edges."
   - title: "The $\\mathcal{G}$-invariant and catenary data of a matroid"
     authors:
       - "Joseph E. Bonin"
@@ -109,7 +110,7 @@ sources:
       - "Gordon F. Royle"
     id: "arXiv:math/0702316"
     type: paper
-    location: "https://doi.org/10.1016/j.jctb.2007.07.005}{\\nolinkurl{10.1016/j.jctb.2007.07.005"
+    location: "https://doi.org/10.1016/j.jctb.2007.07.005"
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference (2008) surfaced in bib. Published/alternate record: doi:10.1016/j.jctb.2007.07.005."
@@ -121,7 +122,7 @@ sources:
       - "David Bremner"
     id: "doi:10.1007/s00454-011-9388-y"
     type: paper
-    location: "https://doi.org/10.1007/s00454-011-9388-y}{\\nolinkurl{10.1007/s00454-011-9388-y"
+    location: "https://doi.org/10.1007/s00454-011-9388-y"
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference (2012) surfaced in bib."
@@ -148,7 +149,7 @@ sources:
       - "Allan D. Mills"
     id: "doi:10.1017/s0963548300001267"
     type: paper
-    location: "https://doi.org/10.1017/s0963548300001267}{\\nolinkurl{10.1017/s0963548300001267"
+    location: "https://doi.org/10.1017/s0963548300001267"
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference (1994) surfaced in bib."
@@ -196,7 +197,7 @@ alignment:
     - name: "paper_prop1_representability"
       informal: "Proposition 4: M1 is representable over Q and represented over every characteristic-0 field by the lifted integer points, whose determinant-0 quadruples are exactly H1 on 7 explicit affine planes, while M2 is representable over no field."
     - name: "paper_prop2_rank2_trunc_erc"
-      informal: "Proposition 5: matroids on at least 2 elements with rank or corank at most 2 or with a loop or coloop are minor-reconstructible; truncation preserves aligned decks; Greenwell's theorem holds; and rank-3 minor reconstruction implies edge reconstruction for graphs with at least 4 edges and no isolated vertices."
+      informal: "Proposition 5: matroids on at least 2 elements with rank or corank at most 2 or with a loop or coloop are minor-reconstructible; truncation preserves aligned decks for matroids on at least 2 elements when the rank is at least 2; Greenwell's theorem holds; and rank-3 minor reconstruction implies edge reconstruction for graphs with at least 4 edges and no isolated vertices."
     - name: "paper_prop3_min_size_and_n8_pairs"
       informal: "Proposition 6: every matroid on 2 to 7 elements is minor-reconstructible; the pairs (M1, M2) under sPerm, (A, B) under the identity, and (C, D) under sCD on 8 elements share aligned decks, are pairwise non-isomorphic, have rank 4, the stated non-basis and basis counts and automorphism orders 1, 4, 32, 8, 3, 3, truncate to U(3,8), and duality preserves failing pairs under the ambient-label HasAlignedDeck predicate (matching the ground-set deck on full-ground presentations)."
     - name: "H₁_isSparsePaving"

@@ -6,7 +6,7 @@
     }
   ],
   "title": "Matroid Minor Reconstruction Counterexample (Oxley Problem 15.4.3)",
-  "description": "Lean 4 + Mathlib formalization refuting Oxley's Problem 15.4.3 with two non-isomorphic rank-4 sparse paving matroids on 8 elements that share their aligned deck of single-element deletions and contractions, together with the representability contrast, minor-reconstructibility for rank or corank at most 2, loops, coloops and all matroids on 2 to 7 elements, truncation invariance, Greenwell's theorem, the reduction of Harary's Edge Reconstruction Conjecture to rank-3 minor reconstruction, and three explicit failing pairs on 8 elements (zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited MatroidReconst library; Challenge.lean holds 20 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization refuting Oxley's Problem 15.4.3 with two non-isomorphic rank-4 sparse paving matroids on 8 elements that share their aligned deck of single-element deletions and contractions, together with the representability contrast, minor-reconstructibility of matroids on at least 2 elements that have rank or corank at most 2, a loop or a coloop, and of all matroids on 2 to 7 elements, truncation invariance for matroids on at least 2 elements of rank at least 2, Greenwell's theorem, the reduction of Harary's Edge Reconstruction Conjecture, for graphs with no isolated vertices and at least 4 edges, to rank-3 minor reconstruction, and three explicit failing pairs on 8 elements (zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited MatroidReconst library; Challenge.lean holds 20 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -47,37 +47,27 @@
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1016/j.jctb.2007.07.005}{\\nolinkurl{10.1016/j.jctb.2007.07.005",
+      "identifier": "10.1016/j.jctb.2007.07.005",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1007/s00454-011-9388-y",
+      "identifier": "10.1007/s00454-011-9388-y",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1007/s00454-011-9388-y}{\\nolinkurl{10.1007/s00454-011-9388-y",
+      "identifier": "10.1016/0095-8956(75)90074-x",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1016/0095-8956(75)90074-x",
+      "identifier": "10.1016/s0196-8858(02)00500-6",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1016/s0196-8858(02)00500-6",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1017/s0963548300001267",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1017/s0963548300001267}{\\nolinkurl{10.1017/s0963548300001267",
+      "identifier": "10.1017/s0963548300001267",
       "relation": "references",
       "resource_type": "publication-article"
     }

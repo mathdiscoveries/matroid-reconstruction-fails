@@ -13,7 +13,7 @@ import Mathlib.Tactic
 /-!
 # Rank-3 Minor Reconstruction ⇒ Harary's Edge Reconstruction Conjecture (`MatroidReconst.MaxLeanERC`)
 
-Unconditional pure-kernel Lean 4 formalization of Proposition 2, Part 3 (`prop:rank2-trunc`),
+Unconditional pure-kernel Lean 4 formalization of Proposition 5, Part 3 (`prop:rank2-trunc`),
 combining our linear-space matroid construction `graphMatroid G` with our pure-kernel proof
 of Greenwell's Theorem (`MatroidReconst.MaxLeanGreenwell`):
 
@@ -1718,7 +1718,7 @@ theorem graphMatroid_alignedDeck {V W : Type*} [Fintype V] [Fintype W]
     exact ⟨graphMatroid_deleteVert_iso hG hH hEeq v (βV v) (hβV v).some,
       graphMatroid_contractVert_iso hG hH hVeq hEeq v (βV v) (hβV v).some⟩
 
-/-- Statement of Conjecture 1 (Rank-3 Minor Reconstruction): every rank-3 matroid on a finite
+/-- Statement of Conjecture 7 (Rank-3 Minor Reconstruction): every rank-3 matroid on a finite
 ground type `Fin k` is minor-reconstructible. -/
 def Rank3MinorReconstructible : Prop :=
   ∀ (k : ℕ) (M N : Matroid (Fin k)),
@@ -1770,7 +1770,7 @@ theorem Rank3MinorReconstructible.of_equiv
   obtain ⟨φ⟩ := hR3 k M' N' hM'E hN'E hM'r hdeck'
   exact ⟨hM'iso.trans (φ.trans hN'iso.symm)⟩
 
-/-- **Unconditional Combined-Deck Theorem (Proposition 2, Part 3, unconditional half)**:
+/-- **Unconditional Combined-Deck Theorem (Proposition 5, Part 3, unconditional half)**:
 If every rank-3 matroid is minor-reconstructible, then any two finite simple graphs `G, H` with
 at least 2 edges sharing both vertex-deleted and edge-deleted decks are isomorphic. -/
 theorem rank3_reconstructible_implies_vertex_edge_reconstructible
@@ -1790,7 +1790,7 @@ theorem rank3_reconstructible_implies_vertex_edge_reconstructible
     (graphMatroid_eRank G hE2) hs
   exact graphIso_of_graphMatroidIso hE2 hE2H φ
 
-/-- **Rank-3 Minor Reconstruction ⇒ Harary's Edge Reconstruction Conjecture (Proposition 2, Part 3,
+/-- **Rank-3 Minor Reconstruction ⇒ Harary's Edge Reconstruction Conjecture (Proposition 5, Part 3,
 100% UNCONDITIONAL via our pure-kernel proof of Greenwell 1971)**:
 If every rank-3 matroid is minor-reconstructible, then every finite simple graph `G` with at least
 4 edges and no isolated vertices is determined up to isomorphism by its edge-deleted deck alone. -/

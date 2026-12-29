@@ -14,7 +14,7 @@ import Mathlib.Tactic
 /-!
 # Complete Exhaustive Minor-Reconstructibility Census for All Matroids on `2 ≤ n ≤ 7` Elements
 
-Unconditional pure-kernel Lean 4 formalization establishing the `n ≤ 7` portion of Proposition 3
+Unconditional pure-kernel Lean 4 formalization establishing the `n ≤ 7` portion of Proposition 6
 (`prop:census`) and the exact minimality threshold `n = 8` for Oxley's Problem 15.4.3:
 
 1. **Isomorphism-invariant rank-2 contraction signature (`rank2Sig`)** recording `(loops, classSizes)`.

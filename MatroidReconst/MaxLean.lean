@@ -21,17 +21,20 @@ public import MatroidReconst.MaxLeanCensus
 Top-level facade uniting the refutation of Oxley Problem 15.4.3 (`MatroidReconst`)
 with the complete unconditional pure-kernel formalizations of all remaining propositions:
 
-- **Proposition 1 (`MaxLeanRep`):** `M₁` is representable over `ℚ` (and every `CharZero` field),
-  whereas `M₂` is representable over NO field `F` of any characteristic (`prop_representability_complete`).
-- **Proposition 2 (`MaxLeanStruct`, `MaxLeanGreenwell`, `MaxLeanERC`):**
+- **Proposition 4 (`MaxLeanRep`):** `M₁` is representable over `ℚ` (and every `CharZero` field,
+  `M₁_isVectorRep_charZero`), whereas `M₂` is representable over NO field `F` of any
+  characteristic (`prop_representability_complete`).
+- **Proposition 5 (`MaxLeanStruct`, `MaxLeanGreenwell`, `MaxLeanERC`):**
   1. Every finite matroid on `n ≥ 2` elements of rank `≤ 2` or corank `≤ 2` (or with a loop or
      coloop) is minor-reconstructible (`minor_reconstructible_of_eRank_le_two`,
      `minor_reconstructible_of_corank_le_two`).
-  2. Truncation preserves aligned minor decks (`HasAlignedDeck.truncate`).
-  3. Rank-3 minor reconstruction unconditionally implies Harary's Edge Reconstruction Conjecture
+  2. Truncation preserves aligned minor decks for rank `≥ 2` on `n ≥ 2` elements
+     (`HasAlignedDeck.truncate`).
+  3. Rank-3 minor reconstruction implies Harary's Edge Reconstruction Conjecture for finite
+     simple graphs with no isolated vertices and at least 4 edges
      (`rank3_reconstructible_implies_ERC`), via our self-contained pure-kernel proof of
      Greenwell's Theorem (1971) (`greenwell_1971_vertexDeck_of_edgeDeck`).
-- **Proposition 3 (`MaxLeanPairs`, `MaxLeanCensusModels`, `MaxLeanCensus`):**
+- **Proposition 6 (`MaxLeanPairs`, `MaxLeanCensusModels`, `MaxLeanCensus`):**
   1. All finite matroids on `2 ≤ n ≤ 7` elements of every rank are minor-reconstructible
      (`all_matroids_le_7_minor_reconstructible`), proving `n = 8` is the exact minimum ground-set
      cardinality (`oxley_15_4_3_min_ground_size_eq_8`).
@@ -46,8 +49,9 @@ namespace MatroidReconst
 
 @[expose] public section
 
-/-- **Complete Proposition 2 Headline Bundle** (Parts 1, 2, and 3 unconditionally in pure-kernel
-Lean 4): rank/corank `≤ 2` minor-reconstructibility, truncation invariance of aligned minor decks,
+/-- **Complete Proposition 5 Headline Bundle** (Parts 1, 2, and 3 unconditionally in pure-kernel
+Lean 4): rank/corank `≤ 2` minor-reconstructibility (on `n ≥ 2` elements), truncation invariance
+of aligned minor decks (for rank `≥ 2` on `n ≥ 2` elements),
 and `Rank3MinorReconstructible →` Harary's Edge Reconstruction Conjecture (for all finite simple
 graphs on `Fin` or arbitrary `Fintype` without isolated vertices and with at least 4 edges). -/
 theorem prop_rank2_trunc_erc_complete :
@@ -76,7 +80,7 @@ theorem prop_rank2_trunc_erc_complete :
    by intro hR3 V W _ _ _ _ G H _ _ hnoIso hE4 hEdge
       exact rank3_reconstructible_implies_ERC hR3 hnoIso hE4 hEdge⟩
 
-/-- **Proposition 3 Pure-Kernel Bundle**:
+/-- **Proposition 6 Pure-Kernel Bundle**:
 1. Exact minimality `n = 8`: every matroid on `2 ≤ n ≤ 7` elements is minor-reconstructible.
 2. Three explicit rank-4 failing pairs on eight elements `(M₁, M₂)`, `(matroidA, matroidB)`,
    `(matroidC, matroidD)` have aligned minor decks (pairwise non-isomorphism across all 6

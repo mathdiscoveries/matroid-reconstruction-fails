@@ -32,10 +32,11 @@ whose premise is the paper's open rank-3 Conjecture 7; Lean takes it as an expli
   one-point 4-cycle isomorphism invariant.
 - **Proposition 4** (`paper_prop1_representability`): `M₁` is representable over every field of
   characteristic 0 by 8 explicit integer points; `M₂` is representable over no field.
-- **Proposition 5** (`paper_prop2_rank2_trunc_erc`): rank or corank at most 2 and loops or
-  coloops force minor-reconstructibility; truncation preserves aligned decks; Greenwell's
-  theorem (1971); rank-3 minor reconstruction implies Harary's Edge Reconstruction Conjecture
-  for graphs with no isolated vertices and at least 4 edges.
+- **Proposition 5** (`paper_prop2_rank2_trunc_erc`): on at least 2 elements, rank or corank at
+  most 2 and loops or coloops force minor-reconstructibility, and truncation preserves aligned
+  decks when the rank is at least 2; Greenwell's theorem (1971); rank-3 minor reconstruction
+  implies Harary's Edge Reconstruction Conjecture for graphs with no isolated vertices and at
+  least 4 edges.
 - **Proposition 6** (`paper_prop3_min_size_and_n8_pairs`): every matroid on 2 to 7 elements is
   minor-reconstructible, and three explicit failing pairs on 8 elements are pairwise
   non-isomorphic with automorphism orders 1, 4, 32, 8, 3 and 3.
@@ -61,15 +62,14 @@ Comparator. `MatroidReconst/Sanity.lean` holds hypothesis-satisfiability witness
 - **Thomas Brylawski**, *"Constructions"*, in *Theory of Matroids* (`doi:10.1017/cbo9780511629563.010`) — Raises the minor reconstruction question recorded by Oxley as Problem 15.4.3.
 - **William P. Miller**, *"Techniques in matroid reconstruction"* (`doi:10.1016/0012-365x(95)00227-n`) — States the expected affirmative answer as the Minor Reconstruction Conjecture.
 - **D. L. Greenwell**, *"Reconstructing graphs"* (`doi:10.2307/2037710`) — Proves that the edge-deleted deck of a graph with no isolated vertices and at least 4 edges determines its vertex-deleted deck; proved again in Lean within `paper_prop2_rank2_trunc_erc`.
-- **Frank Harary**, *"On the reconstruction of a graph from a collection of subgraphs"* (1964, `zbmath:0161.43404`) — Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply.
+- **Frank Harary**, *"On the reconstruction of a graph from a collection of subgraphs"* (1964, `zbmath:0161.43404`) — Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply for graphs with no isolated vertices and at least 4 edges.
 - Joseph E. Bonin, Joseph P. S. Kung, "The $\mathcal{G}$-invariant and catenary data of a matroid" ([arXiv:1510.00682](https://arxiv.org/abs/1510.00682)).
 - Guillermo Pineda-Villavicencio, Benjamin Schröter, "Reconstructibility of matroid polytopes" ([arXiv:2010.10227](https://arxiv.org/abs/2010.10227)).
-- Dillon Mayhew, Gordon F. Royle (2008), "Matroids with nine elements" ([arXiv:math/0702316](https://doi.org/10.1016/j.jctb.2007.07.005}{\nolinkurl{10.1016/j.jctb.2007.07.005)).
-- Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, David Bremner (2012), "Matroid Enumeration for Incidence Geometry" ([doi:10.1007/s00454-011-9388-y](https://doi.org/10.1007/s00454-011-9388-y}{\nolinkurl{10.1007/s00454-011-9388-y)).
+- Dillon Mayhew, Gordon F. Royle (2008), "Matroids with nine elements" ([arXiv:math/0702316](https://arxiv.org/abs/math/0702316), [doi:10.1016/j.jctb.2007.07.005](https://doi.org/10.1016/j.jctb.2007.07.005)).
+- Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, David Bremner (2012), "Matroid Enumeration for Incidence Geometry" ([doi:10.1007/s00454-011-9388-y](https://doi.org/10.1007/s00454-011-9388-y)).
 - Tom Brylawski (1975), "On the nonreconstructibility of combinatorial geometries" (`doi:10.1016/0095-8956(75)90074-x`).
-- Dillon Mayhew, Gordon F. Royle (2008), "Matroids with nine elements" ([doi:10.1016/j.jctb.2007.07.005](https://doi.org/10.1016/j.jctb.2007.07.005}{\nolinkurl{10.1016/j.jctb.2007.07.005)).
 - William P. Miller (2003), "Unique representability and matroid reconstruction" (`doi:10.1016/s0196-8858(02)00500-6`).
-- Allan D. Mills (1994), "A Matroid Reconstruction Result" ([doi:10.1017/s0963548300001267](https://doi.org/10.1017/s0963548300001267}{\nolinkurl{10.1017/s0963548300001267)).
+- Allan D. Mills (1994), "A Matroid Reconstruction Result" ([doi:10.1017/s0963548300001267](https://doi.org/10.1017/s0963548300001267)).
 
 ## Provenance and Review Status
 

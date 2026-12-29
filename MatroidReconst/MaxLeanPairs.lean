@@ -14,7 +14,7 @@ import Mathlib.Tactic
 # Three Explicit 8-Element Counterexample Pairs, Automorphism Groups, Truncations, and Duality (`MatroidReconst.MaxLeanPairs`)
 
 Unconditional pure-kernel Lean 4 formalization of the `n = 8` counterexample family and structural
-properties in Proposition 3 (`prop:census`):
+properties in Proposition 6 (`prop:census`):
 
 1. **General sparse-paving invariants and automorphism correspondence**:
    - `sparsePaving_iso_maps_H`, `sparsePaving_iso_of_perm`, `sparsePavingAutEquiv`;
