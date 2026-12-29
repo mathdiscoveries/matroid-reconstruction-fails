@@ -21,8 +21,9 @@ These two matroids do not match at the identical label `e` (for instance `M₁ \
 ## Scope and Trust Boundary
 
 This package proves 20 compared theorems in `Solution.lean` and the audited `MatroidReconst` library (`zero sorry` outside `Challenge.lean`, `zero native_decide`,
-standard axioms `propext`, `Classical.choice`, `Quot.sound` only; `Challenge.lean` intentionally holds the Palomar Comparator `sorry` placeholders), covering all 6 of the 6 main
-results of the companion paper unconditionally:
+standard axioms `propext`, `Classical.choice`, `Quot.sound` only; `Challenge.lean` intentionally holds the Palomar Comparator `sorry` placeholders), covering all 6 main
+results of the companion paper. The last two graph statements of Proposition 5 are implications
+whose premise is the paper's open rank-3 Conjecture 7; Lean takes it as an explicit premise:
 
 - **Theorem 1** (`oxley_15_4_3_refuted`): the counterexample pair, with all 16 deletion and
   contraction cards matched and the two matroids non-isomorphic.
@@ -40,7 +41,7 @@ results of the companion paper unconditionally:
   non-isomorphic with automorphism orders 1, 4, 32, 8, 3 and 3.
 
 Matroids in the main theorems are Mathlib `Matroid` values with full ground set `Set.univ`. Matroid isomorphism (`MatroidIso`) is a bundled bijection of ground sets `M.E ≃ N.E` preserving independence, because Mathlib does not yet ship bundled matroid isomorphisms. The aligned minor-deck predicate `HasAlignedDeck M N s` quantifies over every ambient label `e : α` under a bijection `s : α ≃ β` of ambient types (`M \ {e} ≅ N \ {s e}` and `M / {e} ≅ N / {s e}`); this coincides with the ground-set aligned minor deck on full-ground presentations (`M.E = Set.univ`, `N.E = Set.univ`), while the unrestricted duality conjunct in Proposition 6 states equivalence for arbitrary `M : Matroid α`, `N : Matroid β` under this ambient-label predicate (where deleting an ambient label outside `M.E` leaves `M` unchanged). The companion paper's
-Proposition 8 (reported external computer censuses: uniqueness of the three aligned-deck failing pairs among all 1,724 matroids on 8 elements, the 170 failing pairs among all 383,172 matroids on 9 elements, and zero failures among rank-3 matroids on 3 to 12 elements)
+Remark 8 (reported external computer censuses: uniqueness of the three aligned-deck failing pairs among all 1,724 matroids on 8 elements, the 170 failing pairs among all 383,172 matroids on 9 elements, and zero failures among rank-3 matroids on 3 to 12 elements)
 and its open rank-3 Conjecture 7 are outside this package: on 8 elements the package proves
 that the three explicit pairs fail, not that they are the only failing pairs.
 
@@ -58,7 +59,7 @@ Comparator. `MatroidReconst/Sanity.lean` holds hypothesis-satisfiability witness
 
 - **James G. Oxley**, *Matroid Theory*, 2nd ed. (`doi:10.1093/acprof:oso/9780198566946.001.0001`), Problem 15.4.3, p. 592, and March 2020 errata — States Problem 15.4.3: are all matroids minor-reconstructible? The errata restrict it to matroids with at least two elements.
 - **Thomas Brylawski**, *"Constructions"*, in *Theory of Matroids* (`doi:10.1017/cbo9780511629563.010`) — Raises the minor reconstruction question recorded by Oxley as Problem 15.4.3.
-- **Wendy P. Miller**, *"Techniques in matroid reconstruction"* (`doi:10.1016/0012-365x(95)00227-n`) — States the expected affirmative answer as the Minor Reconstruction Conjecture.
+- **William P. Miller**, *"Techniques in matroid reconstruction"* (`doi:10.1016/0012-365x(95)00227-n`) — States the expected affirmative answer as the Minor Reconstruction Conjecture.
 - **D. L. Greenwell**, *"Reconstructing graphs"* (`doi:10.2307/2037710`) — Proves that the edge-deleted deck of a graph with no isolated vertices and at least 4 edges determines its vertex-deleted deck; proved again in Lean within `paper_prop2_rank2_trunc_erc`.
 - **Frank Harary**, *"On the reconstruction of a graph from a collection of subgraphs"* (1964, `zbmath:0161.43404`) — Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply.
 - Joseph E. Bonin, Joseph P. S. Kung, "The $\mathcal{G}$-invariant and catenary data of a matroid" ([arXiv:1510.00682](https://arxiv.org/abs/1510.00682)).
@@ -66,6 +67,7 @@ Comparator. `MatroidReconst/Sanity.lean` holds hypothesis-satisfiability witness
 - Dillon Mayhew, Gordon F. Royle (2008), "Matroids with nine elements" ([arXiv:math/0702316](https://doi.org/10.1016/j.jctb.2007.07.005}{\nolinkurl{10.1016/j.jctb.2007.07.005)).
 - Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, David Bremner (2012), "Matroid Enumeration for Incidence Geometry" ([doi:10.1007/s00454-011-9388-y](https://doi.org/10.1007/s00454-011-9388-y}{\nolinkurl{10.1007/s00454-011-9388-y)).
 - Tom Brylawski (1975), "On the nonreconstructibility of combinatorial geometries" (`doi:10.1016/0095-8956(75)90074-x`).
+- Dillon Mayhew, Gordon F. Royle (2008), "Matroids with nine elements" ([doi:10.1016/j.jctb.2007.07.005](https://doi.org/10.1016/j.jctb.2007.07.005}{\nolinkurl{10.1016/j.jctb.2007.07.005)).
 - William P. Miller (2003), "Unique representability and matroid reconstruction" (`doi:10.1016/s0196-8858(02)00500-6`).
 - Allan D. Mills (1994), "A Matroid Reconstruction Result" ([doi:10.1017/s0963548300001267](https://doi.org/10.1017/s0963548300001267}{\nolinkurl{10.1017/s0963548300001267)).
 
@@ -75,4 +77,4 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 Independent mechanical Lean checking and automated editorial review are performed through the
 Palomar submission pipeline.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.
