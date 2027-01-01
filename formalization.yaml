@@ -33,12 +33,12 @@ sources:
   - title: "A counterexample to matroid minor reconstruction"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/matroid-reconstruction-fails"
+    id: "https://doi.org/10.5281/zenodo.25877051"
     type: paper
-    location: "https://mathdiscoveries.org/results/matroid-reconstruction-fails"
+    location: "https://doi.org/10.5281/zenodo.25877051"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. This Lean 4 + Mathlib package proves all 6 of its proved main results (Theorem 1, Lemmas 2-3, Propositions 4-6) in pure-kernel Lean 4; the last two graph statements of Proposition 5 are implications whose premise is the open rank-3 Conjecture 7. Its Remark 8 (reported external computer censuses: uniqueness of the three aligned-deck failing pairs among all 1,724 matroids on 8 elements, the 170 failing pairs among all 383,172 matroids on 9 elements, and zero failures among rank-3 matroids on 3 to 12 elements) and its open rank-3 Conjecture 7 are outside the scope of this package; on 8 elements the package proves that the three explicit pairs fail, not that they are the only failing pairs. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. This Lean 4 + Mathlib package proves all 6 of its proved main results (Theorem 1, Lemmas 2-3, Propositions 4-6) in pure-kernel Lean 4; the last two graph statements of Proposition 5 are implications whose premise is the open rank-3 Conjecture 7. Its Remark 8 (reported external computer censuses: uniqueness of the three aligned-deck failing pairs among all 1,724 matroids on 8 elements, the 170 failing pairs among all 383,172 matroids on 9 elements, and zero failures among rank-3 matroids on 3 to 12 elements) and its open rank-3 Conjecture 7 are outside the scope of this package; on 8 elements the package proves that the three explicit pairs fail, not that they are the only failing pairs. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/matroid-reconstruction-fails."
   - title: "Matroid Theory (2nd ed.)"
     authors:
       - "James G. Oxley"
