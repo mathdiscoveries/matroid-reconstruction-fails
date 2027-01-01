@@ -1,4 +1,4 @@
-# Matroid Minor Reconstruction Counterexample (Oxley Problem 15.4.3)
+# A counterexample to matroid minor reconstruction
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 

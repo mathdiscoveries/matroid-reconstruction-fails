@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Matroid Minor Reconstruction Counterexample (Oxley Problem 15.4.3)"
+  name: "A counterexample to matroid minor reconstruction"
   description: >-
     Oxley's Problem 15.4.3 (with its March 2020 errata restriction to n >= 2 elements) asks
     whether every matroid on at least two elements is determined up to isomorphism by its
@@ -30,7 +30,7 @@ classification:
   msc2020: ["05B35", "05C60"]
 
 sources:
-  - title: "Matroid Reconstruction Fails: Explicit Non-Isomorphic Matroids with Identical Deletion and Contraction Decks"
+  - title: "A counterexample to matroid minor reconstruction"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/matroid-reconstruction-fails"
