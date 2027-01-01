@@ -9,14 +9,25 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 ## What rests on a program
 
-The paper's list of its claims ties no statement to a program.
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
+| --- | --- | --- |
+| Prop. 5: Rank/corank <= 2 and loop/coloop minor-reconstructibility, truncation invariance, pure-kernel Greenwell (1971), and rank-3 => Harary ERC | Lean proof assuming the rank-3 conjecture for its graph reconstruction part Unconditional pure-kernel Lean 4 + Mathlib proof (MaxLeanStruct.lean, MaxLeanGreenwell.lean proving Greenwell 1971 from scratch via Kelly's lemmas, and MaxLeanERC.lean); zero external hypotheses. | none named |
+
+The paper lists these external checks.
+
+- `paper/compute.py` checks the hypothesis Independent pure-Python replay of all three 8-element failing pairs (M1/M2, point-transitive A/B, and C/D), all 16 Lean minor-card permutations, the Z^3 integer realization of M1 (all 70 quadruples), the generic multivariate polynomial identity for M2, rank-3 truncations (U_{3,8}), and a reading of the class totals and of the failures for n <= 9 that data/counts.out quotes (the censuses of Remark 8 are reported, not replayed; raw compute logs not archived).
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. The `numbers.json` that they gave is the copy here, not the original that Checksums names beside it.
+The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-28-v10 of the paper.
+These files belong to the edition 2027-01-01-v11 of the paper.
+<!-- edition folder 2027-01-01-v11 -->
 
 ## Checksums
 
