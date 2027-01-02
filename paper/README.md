@@ -13,7 +13,7 @@ Programs may also serve as cross-checks. A cross-check repeats a result establis
 
 | Statement | Proof and assumptions | Program and role |
 | --- | --- | --- |
-| Prop. 5: Rank/corank <= 2 and loop/coloop minor-reconstructibility, truncation invariance, pure-kernel Greenwell (1971), and rank-3 => Harary ERC | Lean proof assuming the rank-3 conjecture for its graph reconstruction part Unconditional pure-kernel Lean 4 + Mathlib proof (MaxLeanStruct.lean, MaxLeanGreenwell.lean proving Greenwell 1971 from scratch via Kelly's lemmas, and MaxLeanERC.lean); zero external hypotheses. | none named |
+| Prop. 5: Rank/corank <= 2 and loop/coloop minor-reconstructibility, truncation invariance, pure-kernel Greenwell (1971), and rank-3 => Harary ERC | Lean proof assuming the rank-3 conjecture for its graph reconstruction part Lean proves without conditions: reconstruction for rank or corank at most 2 and with a loop or coloop, the invariance under truncation (MaxLeanStruct.lean), and Greenwell's theorem of 1971, that for a graph with at least four edges and no isolated vertex the edge deck determines the vertex deck (MaxLeanGreenwell.lean). The two results on reconstructing a graph are proved only under the assumption that every rank-3 matroid is minor-reconstructible, which is an open conjecture (MaxLeanERC.lean): from both decks for a graph with at least two edges, and from the edge deck alone for a graph with at least four edges and no isolated vertex. No other assumption is used. | none named |
 
 The paper lists these external checks.
 
@@ -31,7 +31,7 @@ These files belong to the edition 2027-01-01-v11 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files that were laid into this folder and its subfolders for the paper, except this `README.md` and `SHA256SUMS` itself. A file here that it does not list comes with the Lean package. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `6e9054ea8c68ef1441bb83dcdbf38b26f380d8bbd20a52f644f244a8fb6b79ac`; of this copy: `54a7c9e6d9d26d34db323172689508e6280d884599ea35b7ace8387c121eedb6`.
-- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and where no path is given the output goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.
