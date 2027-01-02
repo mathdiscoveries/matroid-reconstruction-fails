@@ -13,9 +13,10 @@ import Mathlib.Tactic
 /-!
 # Rank-3 Minor Reconstruction ⇒ Harary's Edge Reconstruction Conjecture (`MatroidReconst.MaxLeanERC`)
 
-Unconditional pure-kernel Lean 4 formalization of Proposition 5, Part 3 (`prop:rank2-trunc`),
-combining our linear-space matroid construction `graphMatroid G` with our pure-kernel proof
-of Greenwell's Theorem (`MatroidReconst.MaxLeanGreenwell`):
+Pure-kernel Lean 4 formalization of the conditional graph-reconstruction reductions in
+Proposition 5 (`prop:rank2-trunc`), combining our linear-space matroid construction
+`graphMatroid G` with our separate unconditional pure-kernel proof of Greenwell's Theorem (1971)
+(`MatroidReconst.MaxLeanGreenwell`, proved without Conjecture 7):
 
 1. **Cross-type sparse-paving minor isomorphism criteria** (`sparsePaving_deleteElem_iso_equiv`,
    `sparsePaving_contractElem_iso_equiv`).
@@ -26,11 +27,16 @@ of Greenwell's Theorem (`MatroidReconst.MaxLeanGreenwell`):
    `graphMatroid G ≃i graphMatroid H` implies `G ≃g H`.
 4. **Aligned minor deck construction** (`graphMatroid_alignedDeck`):
    matching vertex- and edge-deleted decks yield an aligned minor deck of `graphMatroid G`.
-5. **Rank-3 Minor Reconstruction ⇒ Harary's Edge Reconstruction Conjecture**:
-   - Unconditional combined-deck version (`rank3_reconstructible_implies_vertex_edge_reconstructible`,
-     for all `|E(G)| ≥ 2`);
-   - Full Harary Edge Reconstruction Conjecture implication (`rank3_reconstructible_implies_ERC`,
-     for all `|E(G)| ≥ 4` without isolated vertices, using `greenwell_1971_vertexDeck_of_edgeDeck`).
+5. **Conditional graph-reconstruction reductions assuming Conjecture 7 (`Rank3MinorReconstructible`)**:
+   - Combined-deck reconstruction (`rank3_reconstructible_implies_vertex_edge_reconstructible`):
+     assuming Conjecture 7, any two finite simple graphs with `|E(G)| ≥ 2` sharing both
+     edge-deleted and vertex-deleted decks are isomorphic;
+   - Edge-only reconstruction / Harary's Edge Reconstruction Conjecture
+     (`rank3_reconstructible_implies_ERC`): assuming Conjecture 7, any two finite simple graphs
+     where `G` has `|E(G)| ≥ 4` and no isolated vertices sharing their edge-deleted decks are
+     isomorphic, deduced by combining the combined-deck reduction above with our separate
+     unconditional proof of Greenwell's Theorem (1971) (`greenwell_1971_vertexDeck_of_edgeDeck`,
+     which does not assume Conjecture 7).
 -/
 
 @[expose] public section
@@ -1770,9 +1776,10 @@ theorem Rank3MinorReconstructible.of_equiv
   obtain ⟨φ⟩ := hR3 k M' N' hM'E hN'E hM'r hdeck'
   exact ⟨hM'iso.trans (φ.trans hN'iso.symm)⟩
 
-/-- **Unconditional Combined-Deck Theorem (Proposition 5, Part 3, unconditional half)**:
-If every rank-3 matroid is minor-reconstructible, then any two finite simple graphs `G, H` with
-at least 2 edges sharing both vertex-deleted and edge-deleted decks are isomorphic. -/
+/-- **Rank-3 minor reconstruction implies combined-deck reconstruction (Proposition 5)**:
+Assuming Conjecture 7 (`Rank3MinorReconstructible`: every full-ground rank-3 matroid on `Fin k`
+is minor-reconstructible), any two finite simple graphs `G, H` with at least 2 edges sharing
+both edge-deleted and vertex-deleted decks are isomorphic. -/
 theorem rank3_reconstructible_implies_vertex_edge_reconstructible
     (hR3 : Rank3MinorReconstructible)
     {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
@@ -1790,10 +1797,13 @@ theorem rank3_reconstructible_implies_vertex_edge_reconstructible
     (graphMatroid_eRank G hE2) hs
   exact graphIso_of_graphMatroidIso hE2 hE2H φ
 
-/-- **Rank-3 Minor Reconstruction ⇒ Harary's Edge Reconstruction Conjecture (Proposition 5, Part 3,
-100% UNCONDITIONAL via our pure-kernel proof of Greenwell 1971)**:
-If every rank-3 matroid is minor-reconstructible, then every finite simple graph `G` with at least
-4 edges and no isolated vertices is determined up to isomorphism by its edge-deleted deck alone. -/
+/-- **Rank-3 Minor Reconstruction ⇒ Harary's Edge Reconstruction Conjecture (Proposition 5)**:
+Assuming Conjecture 7 (`Rank3MinorReconstructible`: every full-ground rank-3 matroid on `Fin k`
+is minor-reconstructible), every finite simple graph `G` with at least 4 edges and no isolated
+vertices is determined up to isomorphism by its edge-deleted deck alone. This combines the
+conditional combined-deck reduction (`rank3_reconstructible_implies_vertex_edge_reconstructible`)
+with our separate unconditional pure-kernel proof of Greenwell's Theorem (1971)
+(`greenwell_1971_vertexDeck_of_edgeDeck`), which does not assume Conjecture 7. -/
 theorem rank3_reconstructible_implies_ERC
     (hR3 : Rank3MinorReconstructible)
     {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]

@@ -17,11 +17,12 @@ Unconditional pure-kernel Lean 4 formalization of the `n = 8` counterexample fam
 properties in Proposition 6 (`prop:census`):
 
 1. **General sparse-paving invariants and automorphism correspondence**:
-   - `sparsePaving_iso_maps_H`, `sparsePaving_iso_of_perm`, `sparsePavingAutEquiv`;
+   - `sparsePaving_iso_maps_H`, `sparsePaving_iso_of_equiv`, `sparsePavingAutEquiv`;
    - `HasIsolatedOnePtVertex` and `HasOnePtDegGeThree` (isomorphism-invariant 1-point graph
      obstructions complementing `HasOnePtFourCycle`);
-   - `IsPointTransitive` and a sound-and-complete pure-kernel pruned backtracking counter
-     `autCount8` computing exact automorphism group cardinalities on `Fin 8`.
+   - `IsPointTransitive`, and the pruned backtracking enumeration `autList8`, which uses `autExt8`.
+     Its length gives the order of the automorphism group of a rank-4 sparse paving matroid on
+     `Fin 8` by `sparsePaving_fin8_aut_card`, under the hypotheses there.
 2. **Three explicit 8-element aligned-deck failing pairs**:
    - `(M₁, M₂)` (`|H| = 7`, 63 bases, `|Aut(M₁)| = 1`, `|Aut(M₂)| = 4`);
    - `(matroidA, matroidB)` (`|H| = 8`, 62 bases, identity deck bijection `s = id`, BOTH

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "6d8ca0fa089cd3a193a4fe5a45480f0f6ef62e4a1ff1fd4fc654aab8805e2e95",
+  "sources_sha256": "a821fa35ea3beedc069c180264acf7dfa2286f74f9266f48e7b596b25c5fce83",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -258,5 +258,6 @@
       "justification": "Matches truncate_indepAxioms verbatim: for every finite type α and matroid M on α (without requiring M.E = Set.univ) with 1 ≤ M.eRank, proves (empty : Set α).encard < M.eRank and the augmentation axiom from any maximal J to any non-maximal I in {K | M.Indep K ∧ K.encard < M.eRank}, matching the exact scope noted in the backtranslation and the informal claim ledger."
     }
   ],
-  "external_hypotheses": []
+  "external_hypotheses": [],
+  "shipped_source_files": 16
 }

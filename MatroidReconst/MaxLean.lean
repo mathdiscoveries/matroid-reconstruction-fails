@@ -19,7 +19,10 @@ public import MatroidReconst.MaxLeanCensus
 # Full Pure-Kernel Formalization of `matroid-reconstruction-fails` (`MatroidReconst.MaxLean`)
 
 Top-level facade uniting the refutation of Oxley Problem 15.4.3 (`MatroidReconst`)
-with the complete unconditional pure-kernel formalizations of all remaining propositions:
+with the pure-kernel formalizations of Propositions 4–6 (Propositions 4 and 6, Proposition 5
+Parts 1–2, and Greenwell's Theorem (1971) are proved unconditionally; the two graph-reconstruction
+reductions in Proposition 5 take the open rank-3 Conjecture 7, `Rank3MinorReconstructible`, as an
+explicit premise):
 
 - **Proposition 4 (`MaxLeanRep`):** `M₁` is representable over `ℚ` (and every `CharZero` field,
   `M₁_isVectorRep_charZero`), whereas `M₂` is representable over NO field `F` of any
@@ -30,10 +33,17 @@ with the complete unconditional pure-kernel formalizations of all remaining prop
      `minor_reconstructible_of_corank_le_two`).
   2. Truncation preserves aligned minor decks for rank `≥ 2` on `n ≥ 2` elements
      (`HasAlignedDeck.truncate`).
-  3. Rank-3 minor reconstruction implies Harary's Edge Reconstruction Conjecture for finite
-     simple graphs with no isolated vertices and at least 4 edges
-     (`rank3_reconstructible_implies_ERC`), via our self-contained pure-kernel proof of
-     Greenwell's Theorem (1971) (`greenwell_1971_vertexDeck_of_edgeDeck`).
+  3. **Greenwell's Theorem (1971)** (`greenwell_1971_vertexDeck_of_edgeDeck`, proved
+     unconditionally without Conjecture 7): for finite simple graphs `G, H` where `G` has no
+     isolated vertices and at least 4 edges, equal edge-deleted decks imply that `H` has no
+     isolated vertices and `G, H` have the same vertex-deleted deck.
+  4. **Conditional graph-reconstruction reductions assuming Conjecture 7
+     (`Rank3MinorReconstructible`)**: any two finite simple graphs with at least 2 edges sharing
+     both edge-deleted and vertex-deleted decks are isomorphic
+     (`rank3_reconstructible_implies_vertex_edge_reconstructible`), and any two finite simple
+     graphs where `G` has no isolated vertices and at least 4 edges sharing their edge-deleted
+     decks are isomorphic (`rank3_reconstructible_implies_ERC`, Harary's Edge Reconstruction
+     Conjecture in that range).
 - **Proposition 6 (`MaxLeanPairs`, `MaxLeanCensusModels`, `MaxLeanCensus`):**
   1. All finite matroids on `2 ≤ n ≤ 7` elements of every rank are minor-reconstructible
      (`all_matroids_le_7_minor_reconstructible`), proving `n = 8` is the exact minimum ground-set
@@ -49,11 +59,14 @@ namespace MatroidReconst
 
 @[expose] public section
 
-/-- **Complete Proposition 5 Headline Bundle** (Parts 1, 2, and 3 unconditionally in pure-kernel
-Lean 4): rank/corank `≤ 2` minor-reconstructibility (on `n ≥ 2` elements), truncation invariance
-of aligned minor decks (for rank `≥ 2` on `n ≥ 2` elements),
-and `Rank3MinorReconstructible →` Harary's Edge Reconstruction Conjecture (for all finite simple
-graphs on `Fin` or arbitrary `Fintype` without isolated vertices and with at least 4 edges). -/
+/-- **Selected results from Proposition 5**. The full statement — including loops, coloops,
+Greenwell's Theorem (1971) (proved unconditionally without Conjecture 7), and the combined-deck
+reduction for graphs with at least 2 edges (assuming Conjecture 7) — is
+`paper_prop2_rank2_trunc_erc` in `PaperDraft2.lean`.
+The results bundled here are: rank/corank `≤ 2` minor-reconstructibility (on `n ≥ 2` elements),
+truncation invariance of aligned minor decks (for rank `≥ 2` on `n ≥ 2` elements), and, assuming
+Conjecture 7 (`Rank3MinorReconstructible`), Harary's Edge Reconstruction Conjecture for all finite
+simple graphs without isolated vertices and with at least 4 edges. -/
 theorem prop_rank2_trunc_erc_complete :
     (∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
       {M : Matroid α} {N : Matroid β} {s : α ≃ β},

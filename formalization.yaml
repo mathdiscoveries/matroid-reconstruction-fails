@@ -8,16 +8,16 @@ project:
     whether every matroid on at least two elements is determined up to isomorphism by its
     single-element deletions and contractions, matched element by element. This Lean 4 +
     Mathlib formalization answers it in the negative: two non-isomorphic rank-4 sparse paving
-    matroids on 8 elements have the same aligned deck of deletions and contractions. It also
-    proves the sparse paving basis exchange lemma and a one-point 4-cycle isomorphism
-    invariant, the representability contrast (the first matroid is representable over every
-    field of characteristic 0 and the second over no field), minor-reconstructibility on
-    at least 2 elements for rank or corank <= 2, loops or coloops, truncation invariance
-    for rank >= 2, Greenwell's 1971 theorem and the reduction of Harary's Edge
-    Reconstruction Conjecture (for graphs without isolated vertices and with at least 4
-    edges) to rank-3 minor reconstruction, minor-reconstructibility of every matroid on 2
-    to 7 elements, and three explicit failing pairs on 8 elements. Companion paper and
-    verification archive:
+    matroids on 8 elements have the same aligned minor deck. It also proves sparse paving basis
+    exchange, a one-point 4-cycle invariant, the representability contrast (first matroid
+    representable over every characteristic-0 field, second over no field),
+    minor-reconstructibility on >= 2 elements for rank or corank <= 2, loops, or coloops,
+    truncation invariance (rank >= 2, >= 2 elements), Greenwell's 1971 theorem unconditionally
+    (adapting Kelly's counting method; graphs with >= 4 edges, no isolated vertices), and,
+    assuming Conjecture 7 (rank-3 minor reconstruction), combined-deck reconstruction (graphs
+    with >= 2 edges) and Harary's Edge Reconstruction Conjecture (>= 4 edges, no isolated
+    vertices), plus minor-reconstructibility of every matroid on 2 to 7 elements and three
+    explicit failing 8-element pairs. Companion paper and verification archive:
     https://mathdiscoveries.org/results/matroid-reconstruction-fails
   authors:
     - "Tyler B. Hughes"
@@ -56,7 +56,7 @@ sources:
     location: "Theory of Matroids (N. White, ed.), Encyclopedia Math. Appl. 26, Cambridge University Press (1986), 127-223"
     relationship: background
     author_endorsement: not-contacted
-    note: "Raises the minor reconstruction question recorded by Oxley as Problem 15.4.3."
+    note: "Raises the minor reconstruction question recorded by Oxley as Problem 15.4.3. Original text not read in full; only bibliographic record and Oxley's attribution checked."
   - title: "Techniques in matroid reconstruction"
     authors:
       - "William P. Miller"
@@ -65,7 +65,7 @@ sources:
     location: "Discrete Math. 170 (1997), 173-183"
     relationship: background
     author_endorsement: not-contacted
-    note: "States the expected affirmative answer as the Minor Reconstruction Conjecture."
+    note: "States the expected affirmative answer as the Minor Reconstruction Conjecture. Original text not read in full; only bibliographic record and abstract checked."
   - title: "Reconstructing graphs"
     authors:
       - "D. L. Greenwell"
@@ -74,7 +74,16 @@ sources:
     location: "Proc. Amer. Math. Soc. 30 (1971), 431-433"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Proves that the edge-deleted deck of a graph with no isolated vertices and at least 4 edges determines its vertex-deleted deck; proved again in Lean within paper_prop2_rank2_trunc_erc."
+    note: "Proves that the edge-deleted deck of a finite simple graph with no isolated vertices and at least 4 edges determines absence of isolated vertices and its vertex-deleted deck; proved independently and unconditionally without Conjecture 7 in MatroidReconst/MaxLeanGreenwell.lean (greenwell_1971_vertexDeck_of_edgeDeck, the Greenwell conjunct of paper_prop2_rank2_trunc_erc). Original text not read in full; only bibliographic record and abstract checked."
+  - title: "A congruence theorem for trees"
+    authors:
+      - "Paul J. Kelly"
+    id: "doi:10.2140/pjm.1957.7.961"
+    type: paper
+    location: "Pacific J. Math. 7 (1957), no. 1, 961-968"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Introduces the subgraph double-counting lemma for vertex-deleted decks. MatroidReconst/MaxLeanGreenwell.lean adapts this counting method to edge-deleted decks in kelly_spanSubCount (double-counting pairs of a spanning subgraph S <= G isomorphic to K and an edge e in E(G) \\ E(S)) and kelly_vertexSubCount (summing over vertices v, splitting edges incident to v from those avoiding v, and applying kelly_spanSubCount to G - v) to recover spanning and vertex-deleted subgraph counts from the edge-deleted deck whenever |E(K)| < |E(G)|, driving the unconditional proof of the Greenwell conjunct of paper_prop2_rank2_trunc_erc. Original text not read in full; only bibliographic metadata checked."
   - title: "On the reconstruction of a graph from a collection of subgraphs"
     authors:
       - "Frank Harary"
@@ -83,7 +92,7 @@ sources:
     location: "Theory of Graphs and its Applications (Proc. Symp. Smolenice 1963), Prague (1964), 47-52"
     relationship: background
     author_endorsement: not-contacted
-    note: "Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction is shown to imply for graphs with no isolated vertices and at least 4 edges."
+    note: "Poses the Edge Reconstruction Conjecture, which rank-3 minor reconstruction (Conjecture 7) is shown to imply for finite simple graphs with no isolated vertices and at least 4 edges. Original text not read in full; only bibliographic record checked."
   - title: "The $\\mathcal{G}$-invariant and catenary data of a matroid"
     authors:
       - "Joseph E. Bonin"
@@ -134,7 +143,7 @@ sources:
     location: "https://doi.org/10.1016/0095-8956(75)90074-x"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (1975) surfaced in bib."
+    note: "Background prior-work reference (1975) surfaced in bib. Original text not read in full; only bibliographic record and abstract checked."
   - title: "Unique representability and matroid reconstruction"
     authors:
       - "William P. Miller"
@@ -143,7 +152,7 @@ sources:
     location: "https://doi.org/10.1016/s0196-8858(02)00500-6"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (2003) surfaced in bib, litsearch."
+    note: "Background prior-work reference (2003) surfaced in bib, litsearch. Original text not read in full; only bibliographic record and abstract checked."
   - title: "A Matroid Reconstruction Result"
     authors:
       - "Allan D. Mills"
@@ -152,12 +161,12 @@ sources:
     location: "https://doi.org/10.1017/s0963548300001267"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (1994) surfaced in bib."
+    note: "Background prior-work reference (1994) surfaced in bib. Original text not read in full; only bibliographic record and abstract checked."
 
 related_formalizations: []
 
 status:
-  scope: "Pure-kernel Lean 4 + Mathlib formalization over Mathlib's Matroid API: Solution.lean and the audited MatroidReconst library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 20 intentional Palomar Comparator sorry placeholders (Palomar Comparator checks Solution.lean against Challenge.lean after submission). Covers all 6 proved main results of the companion paper in pure-kernel Lean 4, the last two graph statements of Proposition 5 as implications whose premise is the open rank-3 Conjecture 7: the refutation of Oxley Problem 15.4.3 (oxley_15_4_3_refuted), the sparse paving basis exchange lemma, the one-point 4-cycle invariant, the representability contrast, the rank/corank at most 2, loop/coloop, truncation and Edge Reconstruction reduction results, and minimality of n = 8 with three explicit failing pairs. The paper's Remark 8 (reported external computer censuses: uniqueness of the three aligned-deck failing pairs among all 1,724 matroids on 8 elements, the 170 failing pairs among all 383,172 matroids on 9 elements, and zero failures among rank-3 matroids on 3 to 12 elements) and its open rank-3 Conjecture 7 are outside this package; on 8 elements the package proves that the three explicit pairs fail, not that they are the only failing pairs."
+  scope: "Pure-kernel Lean 4 + Mathlib formalization over Mathlib's Matroid API: Solution.lean and the audited MatroidReconst library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 20 intentional Palomar Comparator sorry placeholders (Palomar Comparator checks Solution.lean against Challenge.lean after submission). Covers all 6 proved main results of the companion paper in pure-kernel Lean 4 — proving Greenwell's theorem (1971) unconditionally without Conjecture 7, while the last two graph statements of Proposition 5 (combined-deck reconstruction for graphs with at least 2 edges, and edge-only reconstruction / Harary's Edge Reconstruction Conjecture for graphs with no isolated vertices and at least 4 edges) are implications whose premise is the open rank-3 Conjecture 7: the refutation of Oxley Problem 15.4.3 (oxley_15_4_3_refuted), the sparse paving basis exchange lemma, the one-point 4-cycle invariant, the representability contrast, the rank/corank at most 2, loop/coloop, truncation, Greenwell, and conditional graph-reconstruction reduction results, and minimality of n = 8 with three explicit failing pairs. The paper's Remark 8 (reported external computer censuses: uniqueness of the three aligned-deck failing pairs among all 1,724 matroids on 8 elements, the 170 failing pairs among all 383,172 matroids on 9 elements, and zero failures among rank-3 matroids on 3 to 12 elements) and its open rank-3 Conjecture 7 are outside this package; on 8 elements the package proves that the three explicit pairs fail, not that they are the only failing pairs."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -197,7 +206,7 @@ alignment:
     - name: "paper_prop1_representability"
       informal: "Proposition 4: M1 is representable over Q and represented over every characteristic-0 field by the lifted integer points, whose determinant-0 quadruples are exactly H1 on 7 explicit affine planes, while M2 is representable over no field."
     - name: "paper_prop2_rank2_trunc_erc"
-      informal: "Proposition 5: matroids on at least 2 elements with rank or corank at most 2 or with a loop or coloop are minor-reconstructible; truncation preserves aligned decks for matroids on at least 2 elements when the rank is at least 2; Greenwell's theorem holds; and rank-3 minor reconstruction implies edge reconstruction for graphs with at least 4 edges and no isolated vertices."
+      informal: "Proposition 5: matroids on at least 2 elements with rank or corank at most 2 or with a loop or coloop are minor-reconstructible; truncation preserves aligned decks for matroids on at least 2 elements when the rank is at least 2; Greenwell's theorem (1971) holds unconditionally without Conjecture 7 (for finite simple graphs G, H where G has no isolated vertices and at least 4 edges, equal edge-deleted decks force H to have no isolated vertices and equal vertex-deleted decks); and assuming Conjecture 7 (rank-3 minor reconstruction), both combined-deck reconstruction for finite simple graphs with at least 2 edges and edge-only reconstruction (Harary's Edge Reconstruction Conjecture) for finite simple graphs with at least 4 edges and no isolated vertices hold."
     - name: "paper_prop3_min_size_and_n8_pairs"
       informal: "Proposition 6: every matroid on 2 to 7 elements is minor-reconstructible; the pairs (M1, M2) under sPerm, (A, B) under the identity, and (C, D) under sCD on 8 elements share aligned decks, are pairwise non-isomorphic, have rank 4, the stated non-basis and basis counts and automorphism orders 1, 4, 32, 8, 3, 3, truncate to U(3,8), and duality preserves failing pairs under the ambient-label HasAlignedDeck predicate (matching the ground-set deck on full-ground presentations)."
     - name: "H₁_isSparsePaving"

@@ -17,12 +17,25 @@ import Mathlib.Tactic
 # Kelly's Edge-Deletion Lemma and Greenwell's Theorem (1971) (`MatroidReconst.MaxLeanGreenwell`)
 
 Unconditional, self-contained pure-kernel Lean 4 proof of Greenwell's Theorem (1971)
-("Reconstructing graphs", *Proc. Amer. Math. Soc.* 30 (1971), 431–433):
+("Reconstructing graphs", *Proc. Amer. Math. Soc.* 30 (1971), 431–433, `doi:10.2307/2037710`),
+proved independently from scratch without assuming Conjecture 7 (`Rank3MinorReconstructible`),
+adapting the subgraph double-counting method of Paul J. Kelly ("A congruence theorem for trees",
+*Pacific J. Math.* 7 (1957), no. 1, 961–968, `doi:10.2140/pjm.1957.7.961`) from vertex-deleted
+decks to edge-deleted decks (neither original paper was read in full; only bibliographic metadata
+and, for Greenwell, the abstract were checked):
 
-1. **Kelly's Edge-Deletion Lemma** (`kelly_spanSubCount`, `kelly_vertexSubCount`):
-   for any finite simple graph `G` and target `K` with `|E(K)| < |E(G)|`, both the spanning
-   subgraph count and the vertex-deleted subgraph count of `K` in `G` are determined by `G`'s
-   edge-deleted deck.
+1. **Adaptation of Kelly's counting method to edge-deleted decks** (`kelly_spanSubCount`,
+   `kelly_vertexSubCount`):
+   - `kelly_spanSubCount` double-counts pairs `(S, e)` with `S ≤ G`, `S ≃g K`, and
+     `e ∈ E(G) \ E(S)` to give `(|E(G)| - |E(K)|) * spanSubCount K G = ∑ e ∈ E(G), spanSubCount K (G - e)`,
+     recovering spanning subgraph counts from the edge-deleted deck whenever `|E(K)| < |E(G)|`
+     (`spanSubCount_eq_of_edgeDeck`).
+   - `kelly_vertexSubCount` sums over vertices `v` and splits edges of `G` into edges incident to
+     `v` (whose deletion leaves `G - v` unchanged) and edges avoiding `v` (applying
+     `kelly_spanSubCount` to `G - v`) to give
+     `(|E(G)| - |E(K)|) * vertexSubCount K G = ∑ e ∈ E(G), vertexSubCount K (G - e)`,
+     recovering vertex-deleted subgraph counts from the edge-deleted deck whenever
+     `|E(K)| < |E(G)|`.
 2. **Core Greenwell Theorem** (`greenwell_vertexDeck_of_noIsolated`):
    for finite simple graphs `G, H` with `|E(G)| ≥ 1` and no isolated vertices, equal edge-deleted
    decks imply equal vertex-deleted decks (by upper-triangular inversion on `|E(K)|`).
@@ -1748,7 +1761,7 @@ theorem greenwell_noIsolated_of_edgeDeck {V W : Type*}
     exact hw₀ y ((H.mem_neighborFinset w₀ y).mp hy)
   omega
 
-/-- **Full Unconditional Greenwell's Theorem (1971)**:
+/-- **Full Unconditional Greenwell's Theorem (1971)** (proved without Conjecture 7):
 For any finite simple graph `G` with `|E(G)| ≥ 4` and no isolated vertices, every graph `H`
 with the same edge-deleted deck also has no isolated vertices and has the same vertex-deleted deck. -/
 theorem greenwell_1971_vertexDeck_of_edgeDeck {V W : Type*}

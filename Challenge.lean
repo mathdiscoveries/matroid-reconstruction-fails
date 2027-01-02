@@ -398,7 +398,8 @@ end Pairs
 /-- **Proposition 4 of the companion paper (representability contrast)**:
 1. `M₁` is representable over `ℚ` (and every `CharZero` field `F`) via the 8 explicit integer
    points `m1PointZ` in `ℤ³` lifted to `m1Vec F`, whose coplanar quadruples (`det4 = 0`) are
-   precisely the 7 non-bases `H₁` lying on the 7 explicit affine planes of Table 2.
+   precisely the 7 non-bases `H₁` lying on the 7 explicit affine planes in the proof
+   of Proposition 4 for the points of Table 2.
 2. `M₂` is not representable over any field `F` of any characteristic. -/
 theorem paper_prop1_representability.{u} :
     IsRepresentableOver ℚ M₁ ∧
@@ -414,15 +415,20 @@ theorem paper_prop1_representability.{u} :
      (∀ e ∈ quad 3 4 6 7, 2 * m1PointZ e 0 + m1PointZ e 2 = 2)) ∧
     (∀ (F : Type u) [Field F], ¬ IsRepresentableOver F M₂) := sorry
 
-/-- **Proposition 5 of the companion paper (structural boundaries, truncation invariance and the
-ERC reduction)**:
+/-- **Proposition 5 of the companion paper (structural boundaries, truncation invariance,
+Greenwell's theorem, and ERC reductions)**:
 1. Every finite matroid on `n ≥ 2` elements of rank `≤ 2`, corank `≤ 2`, or containing a loop or
    coloop is minor-reconstructible from its aligned minor deck.
-2. Truncation preserves aligned minor decks under the same ground bijection `s` (rank `≥ 2`).
-3. Greenwell's theorem (1971): for finite simple graphs with no isolated vertices and at least
-   4 edges, the edge-deleted deck determines the vertex-deleted deck. Consequently, if every
-   rank-3 matroid is minor-reconstructible, then Harary's Edge Reconstruction Conjecture holds
-   for every finite simple graph without isolated vertices and with at least 4 edges. -/
+2. Truncation preserves aligned minor decks under the same ground bijection `s` (for rank `≥ 2`
+   and `n ≥ 2` elements).
+3. Greenwell's theorem (1971), proved unconditionally without Conjecture 7: for finite simple
+   graphs `G, H` where `G` has no isolated vertices and at least 4 edges, equal edge-deleted decks
+   imply that `H` has no isolated vertices and `G, H` have the same vertex-deleted deck.
+4. Conditional graph-reconstruction reductions assuming Conjecture 7 (`Rank3MinorReconstructible`):
+   any two finite simple graphs `G, H` with at least 2 edges sharing both edge-deleted and
+   vertex-deleted decks are isomorphic, and any two finite simple graphs `G, H` where `G` has no
+   isolated vertices and at least 4 edges sharing their edge-deleted decks are isomorphic
+   (Harary's Edge Reconstruction Conjecture in that range). -/
 theorem paper_prop2_rank2_trunc_erc :
     (∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
       {M : Matroid α} {N : Matroid β} {s : α ≃ β},

@@ -26,7 +26,8 @@ Unconditional pure-kernel Lean 4 formalization of Proposition 4 (`prop:represent
 2. **`M₁` is representable over `ℚ` (and every characteristic-zero field `F`)**:
    Explicit integer coordinates in `ℤ³` lifted to `4`-vectors `(1, x, y, z)` realize `M₁`
    exactly across all `C(8, 4) = 70` quadruples (7 coplanar non-bases on the 7 affine
-   planes of Table 2, and 63 non-coplanar bases).
+   planes listed in the proof of Proposition 4 for the points of Table 2, and 63 non-coplanar
+   bases).
 3. **`M₂` is NOT representable over ANY field `F` (in ANY `F`-vector space `V`)**:
    Pure characteristic-free algebraic proof via standard form on the basis `{0, 1, 2, 4}`
    and a 3-term polynomial determinant syzygy showing `a₂ · det(v₂, v₅, v₆, v₇) = 0`,
@@ -203,7 +204,8 @@ theorem m1VecZ_det4_zero_iff (i₀ i₁ i₂ i₃ : Fin 8)
   rw [← inH1Sorted_iff i₀ i₁ i₂ i₃ h01 h12 h23,
     ← m1VecZ_det4_zero_iff_bool i₀ i₁ i₂ i₃ h01 h12 h23, decide_eq_true_eq]
 
-/-- Verification of all 7 affine plane equations from Table 2 on `m1PointZ`. -/
+/-- Verification of the seven affine plane equations in the proof of Proposition 4 on the points
+`m1PointZ` of Table 2. -/
 theorem m1PointZ_seven_planes :
     (∀ e ∈ quad 0 1 2 3, m1PointZ e 2 = 0) ∧
     (∀ e ∈ quad 0 1 4 5, m1PointZ e 1 = 0) ∧

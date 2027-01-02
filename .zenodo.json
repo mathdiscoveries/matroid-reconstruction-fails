@@ -6,7 +6,7 @@
     }
   ],
   "title": "A counterexample to matroid minor reconstruction",
-  "description": "Lean 4 + Mathlib formalization refuting Oxley's Problem 15.4.3 with two non-isomorphic rank-4 sparse paving matroids on 8 elements that share their aligned deck of single-element deletions and contractions, together with the representability contrast, minor-reconstructibility of matroids on at least 2 elements that have rank or corank at most 2, a loop or a coloop, and of all matroids on 2 to 7 elements, truncation invariance for matroids on at least 2 elements of rank at least 2, Greenwell's theorem, the reduction of Harary's Edge Reconstruction Conjecture, for graphs with no isolated vertices and at least 4 edges, to rank-3 minor reconstruction, and three explicit failing pairs on 8 elements (zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited MatroidReconst library; Challenge.lean holds 20 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization refuting Oxley's Problem 15.4.3 with two non-isomorphic rank-4 sparse paving matroids on 8 elements that share their aligned deck of single-element deletions and contractions, together with the representability contrast, minor-reconstructibility of matroids on at least 2 elements that have rank or corank at most 2, a loop or a coloop, and of all matroids on 2 to 7 elements, truncation invariance for matroids on at least 2 elements of rank at least 2, Greenwell's theorem (proved unconditionally without Conjecture 7, adapting Kelly's counting method), the reductions assuming rank-3 minor reconstruction (Conjecture 7) of combined-deck graph reconstruction (at least 2 edges) and Harary's Edge Reconstruction Conjecture (at least 4 edges, no isolated vertices), and three explicit failing pairs on 8 elements (zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited MatroidReconst library; Challenge.lean holds 20 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -48,6 +48,11 @@
     },
     {
       "identifier": "10.2307/2037710",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.2140/pjm.1957.7.961",
       "relation": "references",
       "resource_type": "publication-article"
     },
